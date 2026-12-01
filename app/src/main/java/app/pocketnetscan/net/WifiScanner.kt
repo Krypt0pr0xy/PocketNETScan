@@ -131,7 +131,7 @@ class WifiScanner(private val ctx: Context) {
     @Suppress("DEPRECATION")
     private fun publish(fresh: Boolean) {
         refreshFlags()
-        val results = try { wifi.scanResults } catch (_: SecurityException) { emptyList() }
+        val results: List<android.net.wifi.ScanResult> = try { wifi.scanResults ?: emptyList() } catch (_: SecurityException) { emptyList() }
         val connected = try { wifi.connectionInfo?.bssid?.lowercase() } catch (_: SecurityException) { null }
         val aps = results.map { it.toAp(connected) }.sortedByDescending { it.rssi }
         if (fresh) { val now = System.currentTimeMillis(); aps.forEach { record(it.bssid, it.rssi, now) } }

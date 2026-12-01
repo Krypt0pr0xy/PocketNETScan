@@ -2,7 +2,17 @@
 
 Netzwerk-Werkzeugkasten für Android: für Systemtechniker und ITler, die vor dem Rack stehen und nur das Handy dabeihaben. WLAN direkt im Handy, kabelgebundenes LAN über einen USB-C-Netzwerkadapter (OTG).
 
-Version 1.0.0 · Android 9+ · Deutsch/English · Projektplan: [docs/ROADMAP.md](docs/ROADMAP.md) · Bedienung: [docs/BEDIENUNGSANLEITUNG.md](docs/BEDIENUNGSANLEITUNG.md) · Funktionen und Tests: [docs/FUNKTIONSLISTE.md](docs/FUNKTIONSLISTE.md) · Gerätetest: [docs/GERAETETEST.md](docs/GERAETETEST.md)
+Version 1.5.0 · Android 9+ · Deutsch/English · Projektplan: [docs/ROADMAP.md](docs/ROADMAP.md) · Bedienung: [docs/BEDIENUNGSANLEITUNG.md](docs/BEDIENUNGSANLEITUNG.md) · Funktionen und Tests: [docs/FUNKTIONSLISTE.md](docs/FUNKTIONSLISTE.md) · Gerätetest: [docs/GERAETETEST.md](docs/GERAETETEST.md)
+
+<p>
+  <img src="docs/screens/01_wlan.png" width="19%" alt="WLAN">
+  <img src="docs/screens/02_netzwerk.png" width="19%" alt="Netzwerk">
+  <img src="docs/screens/03_ports.png" width="19%" alt="Ports">
+  <img src="docs/screens/04_karte.png" width="19%" alt="Karte">
+  <img src="docs/screens/05_werkzeuge.png" width="19%" alt="Werkzeuge">
+</p>
+
+Download: APK unter [Releases](https://github.com/Krypt0pr0xy/PocketNETScan/releases).
 
 ## Funktionen
 
@@ -11,7 +21,7 @@ Version 1.0.0 · Android 9+ · Deutsch/English · Projektplan: [docs/ROADMAP.md]
 | **WLAN** | alle Netze (Signal, Kanal, Band, Breite, Standard, Verschlüsselung, Hersteller), Kanal-Grafik und -Empfehlung, Signalverlauf, „Signal verfolgen“ mit Ton |
 | **Karte** | WLAN-Ausleuchtung: Grundriss in Metern (Räume aufziehen, Wände, Türen, Materialien, Foto vom Fluchtplan als Vorlage), an Punkten messen, Farbkarte mit Wanddämpfung, Pläne, Bild teilen |
 | **Netzwerk** | Netzwerke des Handys und eigene Adapter; Gerätesuche mit Name, MAC, Hersteller, Typ, Bonjour, SNMP, UPnP, Notizen |
-| **LAN** | eigener USB-LAN-Treiber (AX88179/179B, CDC-ECM/NCM) mit eigenem IP-Stack: DHCP/feste IP, VLAN, LLDP/CDP-Switch-Port, DHCP-Test, ARP-Scan, doppelte IPs, pcap-Mitschnitt, mehrere Adapter |
+| **LAN** | eigener USB-LAN-Treiber (AX88179/179B, CDC-ECM/NCM) mit eigenem IP-Stack (IPv4 und IPv6 mit SLAAC/DHCPv6): DHCP/feste IP, VLAN, LLDP/CDP-Switch-Port, DHCP-Test, ARP-Scan, doppelte IPs, pcap-Mitschnitt, mehrere Adapter |
 | **Ports** | TCP-Portscan mit Vorlagen, Dienstnamen, Banner |
 | **Werkzeuge** | Konsole (USB-Seriell, SSH, Telnet), Ping, Internet-Check, Traceroute, MTU, iperf3 (Client/Server), DNS, Web/TLS, SNMP-Port-Tabelle, Subnetz-Rechner, Wake-on-LAN |
 | **Mehr (⚙)** | Profile pro Kunde/Standort, CSV- und PDF-Export, Sprache, Lizenzen |
@@ -21,6 +31,7 @@ Version 1.0.0 · Android 9+ · Deutsch/English · Projektplan: [docs/ROADMAP.md]
 ```
 ./gradlew :app:testDebugUnitTest      # JUnit: WLAN, IPv4, Ports, Erkennung, DNS, Web/TLS, Traceroute/MTU-Logik …
 tests/run_all.sh                      # echtes ICMP (Ping, Traceroute, MTU) in einem privaten Testnetz mit Router
+./gradlew :app:testDebugUnitTest --tests '*GalleryTest*' -Proborazzi.test.record=true   # Bilder in docs/screens
 ./gradlew :app:assembleRelease        # -> app/build/outputs/apk/release/app-release.apk
 ```
 
