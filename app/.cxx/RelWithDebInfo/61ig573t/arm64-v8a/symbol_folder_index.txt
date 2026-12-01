@@ -1,0 +1,1 @@
+/root/PocketNETScan/PocketNETScan/app/build/intermediates/cxx/RelWithDebInfo/61ig573t/obj/arm64-v8a

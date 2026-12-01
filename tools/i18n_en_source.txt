@@ -1,0 +1,630 @@
+# German UI text <TAB> English. Technical texts that stay the same need no line (tools/i18n_build.py copies them).
+Mehr	More
+Karte	Map
+Netzwerk	Network
+Werkzeuge	Tools
+Ungültiger Bereich. Beispiele: 192.168.1.0/24 oder 10.0.0.1-50	Invalid range. Examples: 192.168.1.0/24 or 10.0.0.1-50
+Bereich zu groß ({0} Adressen). Höchstens {1}, z. B. /20.	Range too large ({0} addresses). At most {1}, e.g. /20.
+Ping und TCP	Ping and TCP
+Namen	Names
+Ungültige Portliste. Beispiel: 22,80,443,8000-8100	Invalid port list. Example: 22,80,443,8000-8100
+Bitte ein Ziel eingeben (IP-Adresse oder Name).	Please enter a target (IP address or name).
+Name nicht gefunden: {0}	Name not found: {0}
+Verbindung abgebrochen (keine Bestätigung)	Connection lost (no acknowledgement)
+listen: StackServer benutzen	listen: use StackServer
+accept: StackServer benutzen	accept: use StackServer
+1000BASE-T Halbduplex	1000BASE-T half duplex
+1000BASE-T Vollduplex	1000BASE-T full duplex
+100BASE-TX Vollduplex	100BASE-TX full duplex
+100BASE-TX Halbduplex	100BASE-TX half duplex
+10BASE-T Vollduplex	10BASE-T full duplex
+10BASE-T Halbduplex	10BASE-T half duplex
+Telefon	Phone
+Keine freien Ports	No free ports
+Subnetzmaske	Subnet mask
+Domäne	Domain
+Herstellerspezifisch	Vendor specific
+Lease-Dauer	Lease time
+Nachrichtentyp	Message type
+Erneuern (T1)	Renew (T1)
+Neu binden (T2)	Rebind (T2)
+Hersteller-Klasse	Vendor class
+Bootdatei	Boot file
+Suchdomänen	Search domains
+Statische Routen	Static routes
+DHCP: frage nach Adresse …	DHCP: requesting address …
+DHCP: kein Server antwortet (nochmals in 10 s)	DHCP: no server answers (retrying in 10 s)
+Bulk-Endpunkte nicht gefunden	Bulk endpoints not found
+USB-Gerät lässt sich nicht öffnen	Cannot open the USB device
+USB-Netzwerkadapter	USB network adapters
+Mit dem eigenen Treiber gehen feste IP, VLAN, LLDP/CDP, ARP-Scan, DHCP-Test und Mitschnitt. Android gibt den Adapter dafür ab; WLAN bleibt aktiv.	With the built-in driver you get static IP, VLAN, LLDP/CDP, ARP scan, DHCP test and capture. Android releases the adapter for this; Wi-Fi stays on.
+Kein USB-Gerät eingesteckt. USB-C-Netzwerkadapter anschließen (OTG muss am Handy erlaubt sein).	No USB device plugged in. Connect a USB-C network adapter (OTG must be allowed on the phone).
+Treiber: {0}	Driver: {0}
+kein Netzwerk-Treiber	no network driver
+Übernehmen	Take over
+USB-Protokoll	USB log
+Protokoll teilen	Share log
+ halb	 half
+kein Kabel	no cable
+Rahmen	Frames
+{0} empfangen · {1} gesendet	{0} received · {1} sent
+Adresskonflikt: {0}	Address conflict: {0}
+Feste IP	Static IP
+Setzen	Set
+IP-Adresse	IP address
+Präfix	Prefix
+IP-Adresse oder Präfix ungültig	IP address or prefix invalid
+Switch-Port: warte auf LLDP/CDP (Switches senden alle 30–60 s) …	Switch port: waiting for LLDP/CDP (switches send every 30–60 s) …
+Im Netzwerk-Tab scannen	Scan in the Network tab
+Freigeben	Release
+VLAN (nativ)	VLAN (native)
+VLAN-Namen	VLAN names
+Port-Modus	Port mode
+Fähigkeiten	Capabilities
+Plattform	Platform
+LAN-Werkzeuge	LAN tools
+DHCP-Test	DHCP test
+ARP-Scan	ARP scan
+Doppelte IPs	Duplicate IPs
+Kein DHCP-Server antwortet.	No DHCP server answers.
+1 DHCP-Server antwortet.	1 DHCP server answers.
+{0} DHCP-Server antworten – möglicherweise ein fremder (Rogue-)Server!	{0} DHCP servers answer – possibly a rogue server!
+Angebot	Offer
+Keine doppelten IP-Adressen gefunden.	No duplicate IP addresses found.
+{0} wird von {1} benutzt	{0} is used by {1}
+{0} Geräte per ARP	{0} devices via ARP
+Ist diese IP frei?	Is this IP free?
+Prüfen	Check
+Mitschnitt (pcap)	Capture (pcap)
+Alle Rahmen (Promiscuous)	All frames (promiscuous)
+Mitschnitt starten	Start capture
+Mitschnitt	Capture
+Teilen ({0} KB)	Share ({0} KB)
+Hinweis: Am Switch-Port sieht man ohne Port-Spiegelung nur Broadcasts, Multicasts und den eigenen Verkehr.	Note: without port mirroring a switch port only shows broadcasts, multicasts and your own traffic.
+Alles	All
+Eine IP	One IP
+Netzwerke des Handys	Networks of this phone
+Keine Netzwerkverbindung. WLAN verbinden oder USB-LAN-Adapter einstecken.	No network connection. Connect to Wi-Fi or plug in a USB LAN adapter.
+USB-Geräte	USB devices
+Geräte im Netz suchen	Find devices on the network
+Bereich	Range
+Stopp	Stop
+Scan starten	Start scan
+{0} / {1} geprüft · {2} gefunden	{0} / {1} checked · {2} found
+{0} · {1} gefunden	{0} · {1} found
+{0} Geräte gefunden	{0} devices found
+über {0}	via {0}
+MAC-Adressen: Dieses Android lässt Apps die ARP-Tabelle nicht lesen. MACs kommen hier nur von Windows-PCs und NAS (NetBIOS). Vollständiger ARP-Scan: USB-Adapter im Tab LAN übernehmen.	MAC addresses: this Android does not let apps read the ARP table. MACs only come from Windows PCs and NAS here (NetBIOS). Full ARP scan: take over a USB adapter in the LAN tab.
+Nur Netze scannen, für die du berechtigt bist.	Only scan networks you are authorised to scan.
+{0} Mbit/s · Kanal {1}	{0} Mbit/s · channel {1}
+Netz	Network
+{0} ({1} Adressen)	{0} ({1} addresses)
+Hinweis: Android erlaubt am USB-LAN-Adapter nur DHCP. Für feste IP, VLAN und LLDP den Adapter im Tab LAN übernehmen.	Note: Android only allows DHCP on a USB LAN adapter. For static IP, VLAN and LLDP take over the adapter in the LAN tab.
+dieses Handy	this phone
+private (zufällige) MAC	private (random) MAC
+Gefunden per	Found by
+TCP-Port {0} {1}	TCP port {0} {1}
+Typ	Type
+ (vermutet)	 (guessed)
+Antwortzeit	Response time
+ (privat)	 (private)
+Hersteller	Manufacturer
+{0} (Arbeitsgruppe {1})	{0} (workgroup {1})
+Modell	Model
+Apple-Modell	Apple model
+SNMP-Name	SNMP name
+Standort	Location
+Dienste (Bonjour)	Services (Bonjour)
+Eigener Name	Own name
+Notiz	Note
+Merken	Save
+USB-Gerät	USB device
+Chip nicht in der Liste. Bitte die Kennung {0} melden.	Chip not in the list. Please report the id {0}.
+Portscanner	Port scanner
+Ziel (IP oder Name)	Target (IP or name)
+{0} offen	{0} open
+{0} geschlossen	{0} closed
+{0} gefiltert	{0} filtered
+Keine Antwort auf allen Ports: Gerät aus, falsche Adresse oder eine Firewall verwirft alles.	No answer on any port: device off, wrong address or a firewall drops everything.
+Nur Geräte scannen, für die du berechtigt bist.	Only scan devices you are authorised to scan.
+Android zeigt WLAN-Netze nur mit Standort-Berechtigung. Die App speichert und sendet keinen Standort.	Android only shows Wi-Fi networks with location permission. The app does not store or send your location.
+Berechtigung erteilen	Grant permission
+Der Standort ist ausgeschaltet. Ohne Standort liefert Android keine WLAN-Liste.	Location is off. Without location Android returns no Wi-Fi list.
+Standort einschalten	Turn on location
+WLAN ist ausgeschaltet.	Wi-Fi is off.
+Scanne …	Scanning …
+Scannen	Scan
+{0} Netze	{0} networks
+vor {0} s	{0} s ago
+Android hat den Scan abgelehnt (höchstens 4 Scans in 2 Minuten). Angezeigt werden die letzten Ergebnisse. Abschalten: Entwickleroptionen → „WLAN-Scan-Drosselung“.	Android refused the scan (at most 4 scans in 2 minutes). Showing the last results. To switch off: developer options → "Wi-Fi scan throttling".
+Alle	All
+Liste	List
+Kanäle	Channels
+Sortierung: {0}	Sort: {0}
+Empfohlene Kanäle (am wenigsten belegt): {0}	Recommended channels (least used): {0}
+‹verstecktes Netz›	‹hidden network›
+Kanal {0} · {1} · {2} MHz	Channel {0} · {1} · {2} MHz
+ (vermutet, abgeleitete BSSID)	 (guessed, derived BSSID)
+Frequenz	Frequency
+{0} MHz (Mitte {1} MHz)	{0} MHz (centre {1} MHz)
+Kanalbreite	Channel width
+Sicherheit	Security
+Rohdaten	Raw data
+Signalverlauf	Signal history
+Signal verfolgen (beim Herumgehen)	Follow signal (while walking)
+Signal verfolgen	Follow signal
+Verbundenes Netz: Messung zweimal pro Sekunde.	Connected network: measured twice a second.
+Fremdes Netz: Werte kommen aus WLAN-Scans (Android erlaubt nur wenige pro Minute).	Other network: values come from Wi-Fi scans (Android allows only a few per minute).
+Ton	Sound
+Beenden	Stop
+Name oder IP-Adresse	Name or IP address
+DNS-Server (leer = {0})	DNS server (empty = {0})
+vom Netz	from the network
+Abfragen	Query
+Abfrage	Query
+Keine Einträge.	No records.
+Antwort	Answer
+Zuständig	Authority
+Zusätzlich	Additional
+Adresse (z. B. 192.168.1.1, https://firma.ch)	Address (e.g. 192.168.1.1, https://example.com)
+Titel	Title
+Inhalt	Content
+Zertifikat gültig	Certificate valid
+Zertifikat NICHT gültig	Certificate NOT valid
+Für	For
+Aussteller	Issuer
+Gültig	Valid
+{0} bis {1}	{0} to {1}
+Restlaufzeit	Remaining
+{0} Tage	{0} days
+abgelaufen seit {0} Tagen	expired {0} days ago
+Schlüssel	Key
+Verschlüsselung	Cipher
+Selbst signiert (typisch für Router, Switches, Drucker).	Self-signed (typical for routers, switches, printers).
+Der Name passt nicht zum Zertifikat.	The name does not match the certificate.
+Nicht vertrauenswürdig: {0}	Not trusted: {0}
+Läuft bald ab.	Expires soon.
+Kette	Chain
+Community gilt auch für den Netzwerkscan.	The community is also used by the network scan.
+Kontakt	Contact
+Laufzeit	Uptime
+Ports ({0} up / {1})	Ports ({0} up / {1})
+nur aktive	active only
+abgeschaltet	disabled
+Misst den TCP-Durchsatz gegen einen iperf3-Server (z. B. auf einem PC: iperf3 -s) oder gegen ein zweites Handy mit PocketNETScan als Server.	Measures TCP throughput against an iperf3 server (e.g. on a PC: iperf3 -s) or a second phone running PocketNETScan as server.
+Sekunden	Seconds
+Upload (Handy sendet)	Upload (phone sends)
+Test starten	Start test
+Als Server	As server
+Mbit/s pro Sekunde	Mbit/s per second
+Richtung	Direction
+Download (Server → Handy)	Download (server → phone)
+Upload (Handy → Server)	Upload (phone → server)
+Gesendet	Sent
+Empfangen	Received
+Dauer	Duration
+Nur TCP. Über WLAN oder einen USB-Adapter (eigener Treiber: Durchsatz durch den Handy-Prozessor begrenzt).	TCP only. Over Wi-Fi or a USB adapter (built-in driver: throughput limited by the phone's CPU).
+Adresse/Präfix oder Adresse Maske	Address/prefix or address mask
+Eingabe nicht erkannt.	Input not recognised.
+Sendet das „Magic Packet“ an das ganze Netz (Broadcast, Port 9 und 7). Im BIOS/UEFI und am Netzwerkadapter muss Wake-on-LAN aktiv sein.	Sends the "magic packet" to the whole network (broadcast, ports 9 and 7). Wake-on-LAN must be enabled in BIOS/UEFI and on the network adapter.
+MAC-Adresse	MAC address
+Name (zum Speichern)	Name (to save)
+Gesendet an {0}	Sent to {0}
+Ungültige MAC-Adresse	Invalid MAC address
+Aufwecken	Wake up
+Gespeichert	Saved
+Speichern	Save
+Gespeicherte Geräte	Saved devices
+Fehler	Error
+Löschen	Delete
+Profile (Kunde / Standort)	Profiles (customer / site)
+Ein Profil speichert feste IP, VLAN, SNMP-Community, Notizen und Gerätenotizen. Aktivieren setzt die Werte auf den LAN-Adapter (eigener Treiber).	A profile stores static IP, VLAN, SNMP community, notes and device notes. Activating applies the values to the LAN adapter (built-in driver).
+{0} Gerätenotizen	{0} device notes
+aktiv	active
+Aktivieren	Activate
+Neues Profil	New profile
+Anlegen	Create
+Beim Aktivieren feste IP und VLAN auf den LAN-Adapter setzen	Set static IP and VLAN on the LAN adapter when activating
+Kein Profil aktiv	No active profile
+Bericht und Export	Report and export
+Geräte (CSV)	Devices (CSV)
+Netzwerkbericht	Network report
+Bericht als PDF	Report as PDF
+Der Bericht enthält die Netzwerke des Handys, LAN-Adapter mit Switch-Port, den letzten Netzwerk- und Portscan und die WLAN-Liste.	The report contains the phone's networks, LAN adapters with switch port, the last network and port scan and the Wi-Fi list.
+Sprache	Language
+Über	About
+Netzwerk-Werkzeugkasten für Systemtechniker: WLAN, Netzwerk- und Portscan, eigener USB-LAN-Treiber mit LLDP/CDP, VLAN und DHCP-Test, Konsole, Durchsatztest.	Network toolbox for system engineers: Wi-Fi, network and port scan, built-in USB LAN driver with LLDP/CDP, VLAN and DHCP test, console, throughput test.
+Internet wird nur für Werkzeuge benutzt, die es prüfen (Internet-Check: Cloudflare 1.1.1.1 und Google für Erreichbarkeit). Keine Werbung, keine Analyse, keine Daten an Dritte.	The internet is only used by tools that test it (internet check: Cloudflare 1.1.1.1 and Google for reachability). No ads, no analytics, no data to third parties.
+Lizenzen	Licences
+Notizen	Notes
+Feste IP (leer = DHCP)	Static IP (empty = DHCP)
+Gerätenotizen	Device notes
+IP-Adresse ungültig	Invalid IP address
+Seriell (USB)	Serial (USB)
+Kein USB-Seriell-Adapter gefunden (FTDI, CP210x, CH340, PL2303, CDC-ACM). Konsolenkabel einstecken.	No USB serial adapter found (FTDI, CP210x, CH340, PL2303, CDC-ACM). Plug in the console cable.
+gewählt	selected
+wählen	select
+Neu suchen	Search again
+Verbinden	Connect
+Host (IP oder Name)	Host (IP or name)
+Benutzer	User
+Passwort	Password
+Privater Schlüssel (optional, PEM/OpenSSH)	Private key (optional, PEM/OpenSSH)
+Speichern als	Save as
+Konsolen-Mitschnitt	Console log
+Letzten Mitschnitt teilen	Share last log
+Log teilen	Share log
+Leeren	Clear
+Trennen	Disconnect
+Leer	Space
+Befehl	Command
+Senden	Send
+Zurück	Back
+Läuft …	Running …
+Dauer-Ping	Continuous
+4 Pakete	4 packets
+{0} gesendet	{0} sent
+{0} % Verlust	{0} % loss
+Min / Mittel / Max	Min / avg / max
+System (TTL)	System (TTL)
+Linux, macOS, Android, iOS oder Gerät (Start-TTL 64), {0} Router dazwischen	Linux, macOS, Android, iOS or device (initial TTL 64), {0} routers in between
+Windows (Start-TTL 128), {0} Router dazwischen	Windows (initial TTL 128), {0} routers in between
+Netzwerkgerät, z. B. Switch/Router (Start-TTL 255), {0} Router dazwischen	Network device, e.g. switch/router (initial TTL 255), {0} routers in between
+Antwortzeit (Skala bis {0} ms)	Response time (scale up to {0} ms)
+Prüft Schritt für Schritt, wo die Verbindung abbricht. Die öffentliche IP wird bei Cloudflare (1.1.1.1) abgefragt.	Checks step by step where the connection breaks. The public IP is looked up at Cloudflare (1.1.1.1).
+Prüfen	Check
+Ziel nach {0} Stationen erreicht.	Target reached after {0} hops.
+Abbruch: {0}	Stopped: {0}
+Ziel nicht erreicht (nach {0} Stationen).	Target not reached (after {0} hops).
+Sucht das größte Paket, das mit „nicht fragmentieren“ beim Ziel ankommt. Typisch: 1500 (Ethernet), 1492 (PPPoE/DSL), weniger bei VPN.	Finds the largest packet that reaches the target with "don't fragment". Typical: 1500 (Ethernet), 1492 (PPPoE/DSL), less over VPN.
+Testen	Test
+Pfad-MTU: {0} Bytes	Path MTU: {0} bytes
+Ping-Größe	Ping size
+{0} Bytes Nutzdaten (ping -s)	{0} bytes payload (ping -s)
+{0} Bytes	{0} bytes
+Begrenzt durch	Limited by
+Versuche	Probes
+Konsole	Console
+Durchsatz (iperf3)	Throughput (iperf3)
+DNS-Abfrage	DNS lookup
+Web und Zertifikat	Web and certificate
+Subnetz-Rechner	Subnet calculator
+Seriell (USB), SSH und Telnet für Switches und Router	Serial (USB), SSH and Telnet for switches and routers
+Einzeln oder dauernd, mit Grafik, Verlust und Jitter	Single or continuous, with graph, loss and jitter
+Gateway, DNS, Internet, Anmeldeseite, öffentliche IP	Gateway, DNS, internet, login page, public IP
+Alle Router bis zum Ziel	All routers up to the target
+Größtes Paket ohne Fragmentierung	Largest packet without fragmentation
+Client und Server, kompatibel zu iperf3	Client and server, compatible with iperf3
+A, AAAA, MX, TXT, PTR … mit wählbarem Server	A, AAAA, MX, TXT, PTR … with a chosen server
+HTTP-Status, Weiterleitungen, Titel, TLS-Zertifikat	HTTP status, redirects, title, TLS certificate
+Systeminfo und Port-Tabelle von Switches, Routern, Druckern	System info and port table of switches, routers, printers
+IPv4 und IPv6	IPv4 and IPv6
+Geräte über das Netz einschalten	Switch devices on over the network
+Plan {0}	Plan {0}
+Messe … Handy ruhig halten	Measuring … hold the phone still
+Nicht mit einem WLAN verbunden – die Karte misst das verbundene Netz.	Not connected to Wi-Fi – the map measures the connected network.
+WLAN-Karte	Wi-Fi map
+1. Grundriss mit Linien zeichnen (Wände). 2. Im Modus „Messen“ an verschiedenen Stellen auf den Plan tippen – das Handy misst dort das verbundene WLAN. 3. Aus den Messungen entsteht eine Farbkarte der Signalstärke.	1. Draw the floor plan with lines (walls). 2. In "Measure" mode tap the plan at different spots – the phone measures the connected Wi-Fi there. 3. The measurements become a colour map of the signal strength.
+Name, z. B. Erdgeschoss	Name, e.g. ground floor
+Neuer Plan	New plan
+Gespeicherte Pläne	Saved plans
+Öffnen	Open
+Pläne	Plans
+Rückgängig	Undo
+Teilen	Share
+Zeichnen	Draw
+Messen	Measure
+Farbkarte	Colour map
+Wand:	Wall:
+Linie ziehen = Wand. Enden rasten an bestehenden Wänden ein.	Drag a line = wall. Ends snap to existing walls.
+An die Stelle gehen, an der du stehst, und dort auf den Plan tippen.	Tap the plan at the spot where you are standing.
+Auf eine Wand oder einen Messpunkt tippen, um ihn zu löschen.	Tap a wall or measuring point to delete it.
+Jetzt: {0} dBm · {1}	Now: {0} dBm · {1}
+Nicht mit WLAN verbunden	Not connected to Wi-Fi
+Häufige Ports	Common ports
+Netzwerkgeräte	Network devices
+Alle (1–65535)	All (1–65535)
+FTP-Daten	FTP data
+Drucker (RAW)	Printer (RAW)
+Router / Gateway	Router / gateway
+Switch / Access Point	Switch / access point
+Drucker	Printer
+NAS / Speicher	NAS / storage
+Kamera	Camera
+TV / Medien	TV / media
+Windows-PC	Windows PC
+Handy / Tablet	Phone / tablet
+Linux / Server	Linux / server
+Virtuelle Maschine	Virtual machine
+unbekannt	unknown
+privat (RFC 1918)	private (RFC 1918)
+Link-Local (APIPA, kein DHCP)	Link-local (APIPA, no DHCP)
+Dokumentation (TEST-NET)	Documentation (TEST-NET)
+dieses Netz	this network
+öffentlich	public
+Unique Local (privat, fc00::/7)	Unique local (private, fc00::/7)
+Global Unicast (öffentlich)	Global unicast (public)
+andere	other
+reserviert	reserved
+Drucker (IPP)	Printer (IPP)
+Drucker (IPPS)	Printer (IPPS)
+Drucker (LPD)	Printer (LPD)
+Drucker (RAW 9100)	Printer (RAW 9100)
+Matter (Einrichtung)	Matter (setup)
+Windows-Freigabe (SMB)	Windows share (SMB)
+Apple-Freigabe (AFP)	Apple share (AFP)
+Arbeitsplatz	Workstation
+Geräte-Info	Device info
+Apple-Gerät	Apple device
+Apple-Mobilgerät	Apple mobile device
+Bonjour-Schlafproxy	Bonjour sleep proxy
+Bildschirmfreigabe (VNC)	Screen sharing (VNC)
+iTunes-Mediathek	iTunes library
+Axis-Kamera	Axis camera
+Apple-Ereignisse	Apple events
+iTunes-Fernbedienung	iTunes remote
+Apple-Fernbedienung	Apple remote
+Offen	Open
+Ungültige Adresse	Invalid address
+Netz nicht erreichbar	Network unreachable
+Host nicht erreichbar	Host unreachable
+Protokoll nicht erreichbar	Protocol unreachable
+Port nicht erreichbar	Port unreachable
+administrativ gesperrt (Firewall)	administratively prohibited (firewall)
+iperf-Server ist belegt (Zugriff verweigert)	iperf server is busy (access denied)
+iperf-Server meldet einen Fehler	iperf server reports an error
+UDP-Tests werden nicht unterstützt	UDP tests are not supported
+Datenverbindung fehlt	Data connection missing
+falsches Cookie	wrong cookie
+Kein Gateway in diesem Netz	No gateway in this network
+Kein DNS-Server eingetragen	No DNS server configured
+Name auflösen	Resolve name
+google.ch nicht gefunden	google.ch not found
+keine Verbindung	no connection
+Öffentliche IP	Public IP
+nicht ermittelt	not determined
+antwortet	answers
+antwortet nicht auf Ping (manche Router blockieren das)	does not answer ping (some routers block it)
+keine Antwort	no answer
+frei	open
+Eingabegerät	Input device
+Speicher	Storage
+herstellerspezifisch	vendor specific
+ARP-Tabelle	ARP table
+Mobilfunk	Mobile data
+LAN (eigener Treiber)	LAN (built-in driver)
+Andere	Other
+Seite {0}	Page {0}
+Erstellt	Created
+Profil	Profile
+LAN-Adapter: {0}	LAN adapter: {0}
+Treiber	Driver
+Geräte ({0}) im Bereich {1}	Devices ({0}) in range {1}
+Offene Ports auf {0}	Open ports on {0}
+WLAN ({0} Netze)	Wi-Fi ({0} networks)
+Empfohlene Kanäle {0}: {1}	Recommended channels {0}: {1}
+sehr gut	very good
+gut (auch für Telefonie/Video)	good (also for calls/video)
+mäßig	fair
+schwach	weak
+kaum nutzbar	barely usable
+Zeitüberschreitung	Timeout
+{0} (von {1})	{0} (from {1})
+TTL abgelaufen bei {0}	TTL expired at {0}
+Fehler {0}	Error {0}
+{0} Bytes: passt	{0} bytes: fits
+{0} Bytes: zu groß, {1} meldet MTU {2}	{0} bytes: too large, {1} reports MTU {2}
+{0} Bytes: größer als die eigene MTU	{0} bytes: larger than the own MTU
+{0} Bytes: keine Antwort	{0} bytes: no answer
+{0} Bytes: {1}	{0} bytes: {1}
+Kein DNS-Server bekannt. Bitte einen eingeben, z. B. 1.1.1.1.	No DNS server known. Please enter one, e.g. 1.1.1.1.
+Ungültiger DNS-Server: {0}	Invalid DNS server: {0}
+Keine Antwort. SNMP aus, falsche Community oder Version, oder eine Firewall blockt UDP 161.	No answer. SNMP off, wrong community or version, or a firewall blocks UDP 161.
+Server läuft: iperf3 -c {0}	Server running: iperf3 -c {0}
+DHCP-Test …	DHCP test …
+ARP-Scan …	ARP scan …
+Suche doppelte Adressen …	Looking for duplicate addresses …
+Prüfe {0} …	Checking {0} …
+Feste Adresse gesetzt	Static address set
+Achtung: Adresse wird schon benutzt	Warning: the address is already in use
+Keine Berechtigung für den USB-Adapter	No permission for the USB adapter
+Adapter nicht mehr da	Adapter is gone
+Verbindung beendet	Connection closed
+Paket größer als MTU {0}	Packet larger than MTU {0}
+Keine ARP-Antwort für das Ziel oder Gateway	No ARP answer from target or gateway
+Seriell {0}	Serial {0}
+Signal	Signal
+Sortierung	Sort
+Name	Name
+Kanal	Channel
+PoE möglich, aus	PoE capable, off
+kein PoE	no PoE
+PoE aktiv	PoE on
+Kein Treiber für %04x:%04x	No driver for %04x:%04x
+Neuer Host-Schlüssel gespeichert:\n	New host key saved:\n
+Binär (Maske)	Binary (mask)
+Zertifikat nicht vertrauenswürdig: Seite nicht abgerufen	Certificate not trusted: page not fetched
+Adresse	Address
+Maske	Mask
+Erste Adresse	First address
+Letzte Adresse	Last address
+Nutzbare Adressen	Usable addresses
+Art	Kind
+Adressen	Addresses
+/64-Netze darin	/64 networks inside
+Gefunden per	Found by
+Zu viele Weiterleitungen	Too many redirects
+Keine Antwort vom Server	No answer from the server
+Ziel antwortet nicht auf Ping	Target does not answer ping
+abgebrochen	aborted
+Anmeldeseite / Proxy dazwischen (HTTP {0})	Login page / proxy in between (HTTP {0})
+Web (HTTP)	Web (HTTP)
+Name auflösen	Resolve name
+WLAN	Wi-Fi
+Halbduplex	half duplex
+Vollduplex	full duplex
+Stopp ({0})	Stop ({0})
+2,4 GHz	2.4 GHz
+Realtek RTL8156 (2,5 Gbit/s)	Realtek RTL8156 (2.5 Gbit/s)
+WLAN (CSV)	Wi-Fi (CSV)
+SNMP / Switch-Ports	SNMP / switch ports
+SNMP-Ports	SNMP ports
+Internet-Check	Internet check
+MTU-Test	MTU test
+# WLAN map editor (1.1)
+Ein Plan mit diesem Namen existiert schon.	A plan with this name already exists.
+Ziehe mit dem Finger diagonal, um einen Raum zu zeichnen.	Drag diagonally with your finger to draw a room.
+Ziehe eine Linie über eine Strecke, deren Länge du kennst (z. B. eine Wand oder Tür).	Drag a line over a distance whose length you know (e.g. a wall or door).
+Raum {0} × {1} hinzugefügt	Room {0} × {1} added
+Wand {0}	Wall {0}
+Hier ist schon eine Tür. Zum Entfernen: Bearbeiten → Tür antippen → Löschen.	There already is a door. To remove it: Edit → tap the door → Delete.
+Tür eingesetzt (0,90 m)	Door inserted (0.90 m)
+Länge auf {0} gesetzt	Length set to {0}
+Wand gelöscht	Wall deleted
+Messpunkt gelöscht	Measurement point deleted
+Alle Messpunkte gelöscht	All measurement points deleted
+Alle Wände gelöscht	All walls deleted
+Maßstab gesetzt: alles um Faktor {0} skaliert	Scale set: everything scaled by {0}
+Bild wird geladen …	Loading picture …
+Bild konnte nicht geladen werden.	The picture could not be loaded.
+Bild geladen. Jetzt mit „Maßstab“ eine bekannte Strecke nachziehen (z. B. eine Tür = 0,90 m).	Picture loaded. Now trace a known distance with "Scale" (e.g. a door = 0.90 m).
+Bild entfernt	Picture removed
+Raum	Room
+Wand	Wall
+Tür	Door
+Bearbeiten	Edit
+Maßstab	Scale
+Bild	Picture
+Keine App zum Auswählen von Bildern gefunden.	No app found to pick pictures.
+Keine Kamera-App gefunden.	No camera app found.
+So geht's	How it works
+Grundriss anlegen: Räume als Rechtecke aufziehen – oder ein Foto vom Fluchtplan als Vorlage nehmen.	Create the floor plan: drag rooms as rectangles – or use a photo of the escape plan as a template.
+Messen: an verschiedene Stellen gehen und dort auf den Plan tippen.	Measure: walk to different spots and tap that spot on the plan.
+Die Farbkarte zeigt, wo das WLAN gut (grün) oder schwach (rot) ist.	The colour map shows where the Wi-Fi is good (green) or weak (red).
+{0} Wände · {1} Messpunkte	{0} walls · {1} measurement points
+Womit beginnen?	How do you want to start?
+Leer – selbst zeichnen	Empty – draw it yourself
+Bild als Vorlage (Grundriss, Fluchtplan)	Picture as template (floor plan, escape plan)
+Foto aufnehmen (z. B. Fluchtplan an der Wand)	Take a photo (e.g. escape plan on the wall)
+Abbrechen	Cancel
+Plan löschen?	Delete plan?
+Wiederholen	Redo
+Bild als Vorlage laden …	Load picture as template …
+Foto als Vorlage aufnehmen …	Take photo as template …
+Vorlage-Bild entfernen	Remove template picture
+Maße anzeigen	Show dimensions
+Farbkarte anzeigen	Show colour map
+Als Bild teilen	Share as picture
+Umbenennen	Rename
+Alle Messpunkte löschen	Delete all measurement points
+Alle Wände löschen	Delete all walls
+Fertig	Done
+Deckkraft	Opacity
+Entfernen	Remove
+Ganzen Plan zeigen	Show whole plan
+Plan umbenennen	Rename plan
+Länge der Wand	Wall length
+Die Wand und die Wände daran werden gestreckt, rechte Winkel bleiben.	The wall and the walls joined to it are stretched; right angles are kept.
+Wie lang ist diese Strecke wirklich?	How long is this distance really?
+Gezeichnet: {0}. Der ganze Plan (Wände, Messpunkte, Bild) wird auf die echte Länge umgerechnet.	Drawn: {0}. The whole plan (walls, measurement points, picture) is rescaled to the real length.
+Alle Messpunkte löschen?	Delete all measurement points?
+Alle Wände löschen?	Delete all walls?
+Von Ecke zu Ecke diagonal ziehen = Raum. Zwei Finger: verschieben und zoomen.	Drag diagonally from corner to corner = room. Two fingers: pan and zoom.
+Nächste Ecke antippen – oder „Fertig“. Endet automatisch an einer bestehenden Ecke.	Tap the next corner – or "Done". Ends automatically at an existing corner.
+Ziehen = eine Wand. Oder Ecke für Ecke antippen. Rastet an Ecken, Wänden und 90° ein.	Drag = one wall. Or tap corner by corner. Snaps to corners, walls and 90°.
+Auf eine Wand tippen, um dort eine Tür (0,90 m) einzusetzen.	Tap a wall to insert a door (0.90 m) there.
+Antippen = auswählen (Länge, Material, Löschen). Ecken ziehen = verschieben. Ausgewählte Wand oder Messpunkt ziehen = verschieben.	Tap = select (length, material, delete). Drag corners = move. Drag the selected wall or point = move.
+Dort auf den Plan tippen, wo du gerade stehst. An vielen Stellen messen – je mehr Punkte, desto genauer.	Tap the plan where you are standing. Measure at many spots – the more points, the more accurate.
+Linie über eine Strecke ziehen, deren Länge du kennst, dann die echte Länge eingeben.	Drag a line over a distance you know, then enter the real length.
+Ein Finger verschiebt das Bild, zwei Finger vergrößern oder verkleinern es.	One finger moves the picture, two fingers enlarge or shrink it.
+Zu klein – diagonal über die ganze Raumfläche ziehen.	Too small – drag diagonally across the whole room.
+Für einen Raum mit dem Finger diagonal ziehen (von Ecke zu Ecke).	For a room, drag diagonally with your finger (corner to corner).
+Startpunkt gesetzt – jetzt die nächste Ecke antippen.	Start point set – now tap the next corner.
+Genauer auf eine Wand tippen.	Tap more precisely on a wall.
+{0} dB Dämpfung	{0} dB attenuation
+Schließen	Close
+Länge eingeben	Enter length
+Min {0} / Max {1} dBm · {2} Messungen · {3}	Min {0} / max {1} dBm · {2} samples · {3}
+Neu messen	Measure again
+Tipp: Ohne Grundriss geht es auch – einfach messen. Wände machen die Farbkarte aber genauer.	Tip: it also works without a floor plan – just measure. Walls make the colour map more accurate, though.
+Länge	Length
+Leichtbau/Holz	Drywall/wood
+Mauer	Brick wall
+Beton	Concrete
+Glas	Glass
+Metall	Metal
+Bild wählen	Choose picture
+Foto aufnehmen	Take photo
+Anderes Bild	Other picture
+Optional: ein Bild als Hintergrund (Grundriss, Foto vom Fluchtplan). Danach mit „Maßstab“ die Länge festlegen.	Optional: a picture as background (floor plan, photo of the escape plan). Then set the length with "Scale".
+Bild angepasst: Faktor {0}	Picture adjusted: factor {0}
+Nur das Bild anpassen (Wände stimmen schon)	Adjust only the picture (walls are already right)
+Maße eingeben	Enter size
+Breite der Tür	Width of the door
+Die Wand wird nach {0} verlängert oder gekürzt, angeschlossene Wände ziehen mit, rechte Winkel bleiben.	The wall is lengthened or shortened to the {0}, connected walls follow, right angles stay.
+Stattdessen nach {0} ändern	Change to the {0} instead
+Diagonal ziehen = Raum. Oder antippen und Maße eintippen. Maßzahl antippen = Länge ändern.	Drag diagonally = room. Or tap and type the size. Tap a dimension = change length.
+Nächste Ecke antippen oder „Länge eingeben“. „Fertig“ beendet den Zug.	Tap the next corner or "Enter length". "Done" ends the line.
+Ziehen = eine Wand. Oder Startpunkt antippen, dann Ecke für Ecke oder mit Längen weiter. Maßzahl antippen = Länge ändern.	Drag = one wall. Or tap a start point, then continue corner by corner or with lengths. Tap a dimension = change length.
+Maßzahl antippen = Länge eingeben. Wand antippen = Material, Löschen. Ecken ziehen = verschieben. Ausgewählte Wand ziehen = verschieben.	Tap a dimension = enter length. Tap a wall = material, delete. Drag corners = move. Drag the selected wall = move.
+z. B. 4,5 oder 450 cm	e.g. 4.5 or 450 cm
+Raum mit Maßen	Room with dimensions
+Breite (waagrecht) und Tiefe (senkrecht) eingeben. Die linke obere Ecke liegt dort, wo du getippt hast.	Enter width (horizontal) and depth (vertical). The top left corner is where you tapped.
+Nächste Wand	Next wall
+Richtung wählen und Länge eingeben.	Choose the direction and enter the length.
+links	left
+rechts	right
+oben	top
+unten	bottom
+Breite	Width
+Tiefe	Depth
+Raum anlegen	Create room
+Wand zeichnen	Draw wall
+1. Auf den Plan tippen, wo du stehst. 2. „Hier messen“ drücken. Messpunkt antippen = Details, neu messen.	1. Tap the plan where you stand. 2. Press "Measure here". Tap a point = details, measure again.
+Stimmt der Punkt? Sonst nochmals antippen oder den Punkt ziehen.	Is the spot right? Otherwise tap again or drag the marker.
+Tippe auf die Stelle im Plan, an der du gerade stehst.	Tap the spot on the plan where you are standing now.
+Hier messen	Measure here
+Messe …	Measuring …
+Handy ruhig halten, etwa 2 Sekunden.	Hold the phone still, about 2 seconds.
+IPv6 lokal	IPv6 local
+IPv6-Router	IPv6 router
+Dieses Netz	This network
+Keine IPv6-Adresse: In diesem Netz ist IPv6 aus.	No IPv6 address: IPv6 is off in this network.
+öffentlich (Internet)	public (internet)
+lokal (ULA)	local (ULA)
+Link-lokal	link-local
+DNS (IPv6)	DNS (IPv6)
+Nur Link-lokale/lokale Adressen: kein IPv6-Internet. Der Router verteilt kein öffentliches Präfix.	Only link-local/local addresses: no IPv6 internet. The router hands out no public prefix.
+Sucht Geräte mit IPv6 im lokalen Netz: ein Ping an alle Geräte (ff02::1) und alle Router (ff02::2). Bei Adressen mit EUI-64 steht auch die MAC-Adresse drin.	Finds IPv6 devices in the local network: one ping to all nodes (ff02::1) and all routers (ff02::2). EUI-64 addresses also contain the MAC address.
+Nachbarn suchen	Find neighbours
+{0} Geräte antworten	{0} devices answer
+Antippen = Ping an dieses Gerät.	Tap = ping this device.
+Eigene Adressen, Router, Geräte im Netz (Nachbarn)	Own addresses, router, devices in the network (neighbours)
+kein IPv6-Standard-Router	no IPv6 default router
+keine öffentliche IPv6-Adresse: dieses Netz hat nur IPv4	no public IPv6 address: this network has IPv4 only
+nur lokale IPv6 (fd…), kein IPv6-Internet	only local IPv6 (fd…), no IPv6 internet
+Öffentliche IPv6	Public IPv6
+IPv6 geht nur über WLAN oder ein von Android erkanntes Netz, nicht über den eigenen USB-Treiber.	IPv6 works only over Wi-Fi or a network Android recognises, not over the own USB driver.
+Keine IPv6-Adresse für {0} gefunden.	No IPv6 address found for {0}.
+Paket zu groß, {0} meldet MTU {1}	Packet too big, {0} reports MTU {1}
+größer als die eigene MTU	larger than the own MTU
+Keine Antwort. Manche Netze (Gäste-WLAN, Client-Isolation) blocken das, oder IPv6 ist aus.	No answer. Some networks (guest Wi-Fi, client isolation) block this, or IPv6 is off.
+IPv6-Adresse	IPv6 address
+Cloudflare IPv6	Cloudflare IPv6
+Google IPv6	Google IPv6
+Router	Router
+dieses Handy	this phone
+IPv6: kein Router meldet sich (keine Router-Ankündigung). Das Netz hat wohl nur IPv4.	IPv6: no router announces itself (no router advertisement). The network is probably IPv4 only.
+Router-Ankündigung ohne automatisches Präfix: keine öffentliche IPv6-Adresse.	Router advertisement without an automatic prefix: no public IPv6 address.
+Kein Netz gewählt.	No network selected.
+IPv6-MTU	IPv6 MTU
+IPv6-Adresskonflikt: {0}	IPv6 address conflict: {0}
+Adresse {0}	Address {0}
+DNS-Server erhalten	DNS servers received
+Antwort ohne DNS-Server	Reply without DNS servers
+Router meldet DHCPv6, aber kein DHCPv6-Server antwortet.	Router announces DHCPv6, but no DHCPv6 server answers.
+DHCPv6-Server gibt keine Adresse: {0}	DHCPv6 server gives no address: {0}
+DHCPv6-Fehler: {0}	DHCPv6 error: {0}
+DHCPv6 läuft …	DHCPv6 running …
+Keine IPv6-Adresse am eigenen Adapter (kein Router-Angebot)	No IPv6 address on the own adapter (no router advertisement)
+Keine Antwort auf die Nachbar-Anfrage (NDP)	No answer to the neighbour solicitation (NDP)

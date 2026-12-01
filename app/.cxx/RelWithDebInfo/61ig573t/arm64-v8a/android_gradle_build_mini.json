@@ -1,0 +1,27 @@
+{
+  "buildFiles": [
+    "/root/PocketNETScan/PocketNETScan/app/src/main/cpp/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/opt/android-sdk/cmake/3.22.1/bin/ninja",
+      "-C",
+      "/root/PocketNETScan/PocketNETScan/app/.cxx/RelWithDebInfo/61ig573t/arm64-v8a",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/opt/android-sdk/cmake/3.22.1/bin/ninja",
+    "-C",
+    "/root/PocketNETScan/PocketNETScan/app/.cxx/RelWithDebInfo/61ig573t/arm64-v8a",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "pnsnative::@6890427a1f51a3e7e1df": {
+      "artifactName": "pnsnative",
+      "abi": "arm64-v8a",
+      "output": "/root/PocketNETScan/PocketNETScan/app/build/intermediates/cxx/RelWithDebInfo/61ig573t/obj/arm64-v8a/libpnsnative.so",
+      "runtimeFiles": []
+    }
+  }
+}

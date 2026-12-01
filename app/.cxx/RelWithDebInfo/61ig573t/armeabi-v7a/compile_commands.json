@@ -1,0 +1,17 @@
+[
+{
+  "directory": "/root/PocketNETScan/PocketNETScan/app/.cxx/RelWithDebInfo/61ig573t/armeabi-v7a",
+  "command": "/opt/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=armv7-none-linux-androideabi28 --sysroot=/opt/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Dpnsnative_EXPORTS -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -march=armv7-a -mthumb -Wformat -Werror=format-security  -O2 -g -DNDEBUG -fPIC -Wall -Wextra -Werror -O2 -o CMakeFiles/pnsnative.dir/icmp.c.o -c /root/PocketNETScan/PocketNETScan/app/src/main/cpp/icmp.c",
+  "file": "/root/PocketNETScan/PocketNETScan/app/src/main/cpp/icmp.c"
+},
+{
+  "directory": "/root/PocketNETScan/PocketNETScan/app/.cxx/RelWithDebInfo/61ig573t/armeabi-v7a",
+  "command": "/opt/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=armv7-none-linux-androideabi28 --sysroot=/opt/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Dpnsnative_EXPORTS -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -march=armv7-a -mthumb -Wformat -Werror=format-security  -O2 -g -DNDEBUG -fPIC -Wall -Wextra -Werror -O2 -o CMakeFiles/pnsnative.dir/icmp6.c.o -c /root/PocketNETScan/PocketNETScan/app/src/main/cpp/icmp6.c",
+  "file": "/root/PocketNETScan/PocketNETScan/app/src/main/cpp/icmp6.c"
+},
+{
+  "directory": "/root/PocketNETScan/PocketNETScan/app/.cxx/RelWithDebInfo/61ig573t/armeabi-v7a",
+  "command": "/opt/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=armv7-none-linux-androideabi28 --sysroot=/opt/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Dpnsnative_EXPORTS -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D__BIONIC_NO_PAGE_SIZE_MACRO -D_FORTIFY_SOURCE=2 -march=armv7-a -mthumb -Wformat -Werror=format-security  -O2 -g -DNDEBUG -fPIC -Wall -Wextra -Werror -O2 -o CMakeFiles/pnsnative.dir/jni.c.o -c /root/PocketNETScan/PocketNETScan/app/src/main/cpp/jni.c",
+  "file": "/root/PocketNETScan/PocketNETScan/app/src/main/cpp/jni.c"
+}
+]

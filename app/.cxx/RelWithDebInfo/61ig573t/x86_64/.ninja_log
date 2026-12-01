@@ -1,0 +1,8 @@
+# ninja log v5
+1	58	1796069025117245824	CMakeFiles/pnsnative.dir/jni.c.o	471123256162e209
+106	129	1796069025192247689	/root/PocketNETScan/PocketNETScan/app/build/intermediates/cxx/RelWithDebInfo/61ig573t/obj/x86_64/libpnsnative.so	7ca4dd8bd159e9eb
+0	105	1796069025166247043	CMakeFiles/pnsnative.dir/icmp.c.o	e8804220960a6504
+6	47	1796124341257204901	CMakeFiles/pnsnative.dir/jni.c.o	471123256162e209
+2	129	1796124341339206840	CMakeFiles/pnsnative.dir/icmp6.c.o	d3c92439d3e12e10
+1	173	1796124341382207857	CMakeFiles/pnsnative.dir/icmp.c.o	e8804220960a6504
+173	196	1796124341407208448	/root/PocketNETScan/PocketNETScan/app/build/intermediates/cxx/RelWithDebInfo/61ig573t/obj/x86_64/libpnsnative.so	5ab80d0090e46f87
