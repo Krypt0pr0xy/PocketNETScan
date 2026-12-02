@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -51,13 +52,13 @@ import androidx.compose.material.icons.outlined.Timeline
 import androidx.compose.material.icons.outlined.WifiFind
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.material3.Text
@@ -67,6 +68,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -180,6 +182,7 @@ private sealed interface Dlg {
     data object ClearWalls : Dlg
 }
 
+/** Map tab: floor plans, drawing walls and measuring the Wi-Fi signal into a heatmap. */
 @Composable
 fun HeatmapScreen(app: AppState) {
     val hc = app.heatmap
@@ -187,7 +190,8 @@ fun HeatmapScreen(app: AppState) {
     val ctx = LocalContext.current
     // launchers live here: they must survive the switch from the plan list to the editor
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri -> if (uri != null) hc.importImage(uri, 12f) }
-    val photoUri = remember { FileProvider.getUriForFile(ctx, ctx.packageName + ".files", File(Share.dir(ctx), "plan_photo.jpg")) }
+    // the camera writes into a shared cache file; the URI is created only when a photo is taken
+    val photoUri by lazy { FileProvider.getUriForFile(ctx, ctx.packageName + ".files", File(Share.dir(ctx), "plan_photo.jpg")) }
     val shoot = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok -> if (ok) hc.importImage(photoUri, 12f) }
     val pickImage = { try { pick.launch("image/*") } catch (_: Exception) { hc.hint(tr("Keine App zum Auswählen von Bildern gefunden.")) } }
     val takePhoto = { try { shoot.launch(photoUri) } catch (_: Exception) { hc.hint(tr("Keine Kamera-App gefunden.")) } }
@@ -814,7 +818,7 @@ private fun BottomPanel(hc: HeatmapController, st: HeatmapController.State, plan
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     for (m in Material.entries) Chip(tr(m.label), w.mat == m) { hc.setWallMaterial(m) }
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ChipRow(spacing = 8.dp) {
                     OutlinedButton(onLength) { Text(tr("Länge eingeben")) }
                     OutlinedButton({ hc.deleteSelection() }) { Icon(Icons.Filled.Delete, null, tint = C.bad); Spacer(Modifier.width(4.dp)); Text(tr("Löschen"), color = C.bad) }
                 }
@@ -827,7 +831,7 @@ private fun BottomPanel(hc: HeatmapController, st: HeatmapController.State, plan
                 Text(tr("Min {0} / Max {1} dBm · {2} Messungen · {3}", p.min, p.max, p.samples, SimpleDateFormat("dd.MM. HH:mm", Locale.GERMANY).format(Date(p.time))),
                     color = C.dim, fontSize = 12.sp)
                 if (p.ssid.isNotEmpty() || p.bssid.isNotEmpty()) Text(listOf(p.ssid, p.bssid).filter { it.isNotEmpty() }.joinToString(" · "), color = C.dim, fontSize = 12.sp, fontFamily = Mono)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ChipRow(spacing = 8.dp) {
                     OutlinedButton({ hc.measure(p.x, p.y, st.sel.point) }, enabled = !st.measuring) { Text(tr("Neu messen")) }
                     OutlinedButton({ hc.deleteSelection() }) { Icon(Icons.Filled.Delete, null, tint = C.bad); Spacer(Modifier.width(4.dp)); Text(tr("Löschen"), color = C.bad) }
                 }
@@ -836,11 +840,13 @@ private fun BottomPanel(hc: HeatmapController, st: HeatmapController.State, plan
                 Text(st.live?.let { tr("Jetzt: {0} dBm · {1}", it, st.liveSsid) } ?: tr("Nicht mit WLAN verbunden"),
                     color = st.live?.let { C.signal(it) } ?: C.bad, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Button({ hc.measureTarget() }, Modifier.weight(1f).height(52.dp), enabled = !st.measuring) {
+                    // big measure button; the label shrinks instead of wrapping on narrow screens
+                    Button({ hc.measureTarget() }, Modifier.weight(1f).heightIn(min = 52.dp), enabled = !st.measuring) {
                         Icon(Icons.Outlined.WifiFind, null); Spacer(Modifier.width(8.dp))
-                        Text(if (st.measuring) tr("Messe …") else tr("Hier messen"), fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                        FitText(if (st.measuring) tr("Messe …") else tr("Hier messen"), fontSize = 17.sp, fontWeight = FontWeight.Bold)
                     }
-                    if (!st.measuring) OutlinedButton({ hc.setTarget(null) }, Modifier.height(52.dp)) { Text(tr("Abbrechen")) }
+                    // cancel as a compact icon button, so "Hier messen" keeps its room on small screens
+                    if (!st.measuring) OutlinedIconButton({ hc.setTarget(null) }, Modifier.size(52.dp)) { Icon(Icons.Filled.Close, tr("Abbrechen"), tint = C.dim) }
                 }
                 Text(if (st.measuring) tr("Handy ruhig halten, etwa 2 Sekunden.") else tr("Stimmt der Punkt? Sonst nochmals antippen oder den Punkt ziehen."), color = C.dim, fontSize = 12.sp)
             }
@@ -874,9 +880,7 @@ private fun NumberDialog(title: String, text: String, initial: Float?, onDismiss
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(text, color = C.dim, fontSize = 13.sp)
                 LengthField(f, { f = it }, tr("Länge"), initial, isError = f.text.isNotEmpty() && v == null, focus = true) { v?.let { onOk(it, opt) } }
-                if (option != null) Row(Modifier.clickable { opt = !opt }, verticalAlignment = Alignment.CenterVertically) {
-                    Checkbox(opt, { opt = it }); Text(option, color = C.text, fontSize = 13.sp)
-                }
+                if (option != null) LabeledToggle(option, opt, { opt = it }, checkbox = true, color = C.text)
             }
         },
         confirmButton = { TextButton({ v?.let { onOk(it, opt) } }, enabled = v != null) { Text("OK") } },
@@ -927,7 +931,7 @@ private var lastDir = 0f
 @Composable
 private fun WallDialog(onDismiss: () -> Unit, onOk: (Float, Float) -> Unit) {
     var f by remember { mutableStateOf(TextFieldValue("")) }
-    var dir by remember { mutableStateOf(lastDir) }
+    var dir by remember { mutableFloatStateOf(lastDir) }
     val v = HeatmapMath.parseLength(f.text)
     val ok = { v?.let { lastDir = dir; onOk(it, dir) } }
     AlertDialog(onDismissRequest = onDismiss, title = { Text(tr("Nächste Wand")) },

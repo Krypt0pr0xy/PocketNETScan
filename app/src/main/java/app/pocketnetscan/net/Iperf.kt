@@ -52,6 +52,7 @@ object Json {
 /** Accepts TCP connections (java.net.ServerSocket or the own stack). */
 interface Acceptor : java.io.Closeable { fun accept(timeoutMs: Int): Socket? }
 
+/** Acceptor on a normal Android server socket (Wi-Fi / mobile data). */
 class ServerSocketAcceptor(port: Int) : Acceptor {
     private val ss = java.net.ServerSocket(port)
     override fun accept(timeoutMs: Int): Socket? { ss.soTimeout = timeoutMs; return try { ss.accept() } catch (_: java.net.SocketTimeoutException) { null } }

@@ -221,6 +221,7 @@ class Pl2303(dev: UsbDevice, conn: UsbDeviceConnection) : UsbSerial(dev, conn) {
     override fun setBreak(on: Boolean) { ctl(0x21, 0x23, if (on) 0xFFFF else 0, 0) }
 }
 
+/** Picks the driver for a USB serial adapter (CDC-ACM, FTDI, CP210x, CH34x, PL2303). */
 object SerialDrivers {
     fun match(dev: UsbDevice): ((UsbDevice, UsbDeviceConnection) -> UsbSerial)? = when (dev.vendorId) {
         0x0403 -> ::Ftdi

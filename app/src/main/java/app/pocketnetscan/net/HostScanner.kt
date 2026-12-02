@@ -24,6 +24,7 @@ enum class FoundBy(val label: String) {
     PING("Ping (ICMP)"), TCP("TCP"), ARP("ARP-Tabelle"), NETBIOS("NetBIOS"), MDNS("mDNS/Bonjour"), SSDP("SSDP/UPnP"), SNMP("SNMP")
 }
 
+/** Device found in the network, with everything the discovery protocols reported about it. */
 data class Host(
     val ip: Long,
     val millis: Long,

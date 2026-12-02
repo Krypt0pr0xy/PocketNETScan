@@ -136,8 +136,6 @@ class NetStack(val link: FrameLink, private val log: (String) -> Unit = {}) : Cl
         return null
     }
 
-    fun arpTable(): Map<Long, String> = arpCache.mapValues { B.macStr(it.value.mac) }
-
     /** Next hop MAC for a destination: broadcast, multicast, on-link host or the gateway. */
     private fun nextHop(dst: Long): ByteArray? {
         val c = config

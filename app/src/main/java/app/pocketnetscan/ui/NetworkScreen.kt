@@ -65,6 +65,7 @@ import app.pocketnetscan.net.UsbItem
 import app.pocketnetscan.net.WifiMath
 import app.pocketnetscan.tr
 
+/** Network tab: the phone's networks and the device scan of the selected one. */
 @Composable
 fun NetworkScreen(app: AppState, onPortScan: (String) -> Unit) {
     val links by app.links.collectAsState()
@@ -136,7 +137,7 @@ private fun LinkCard(l: NetLink, selectedNow: Boolean, onSelect: () -> Unit) {
     Card(Modifier.clickable(onClick = onSelect), highlight = selectedNow) {
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                if (l.scannable) RadioButton(selectedNow, onSelect, colors = RadioButtonDefaults.colors(selectedColor = C.accent))
+                if (l.scannable) RadioButton(selectedNow, null, colors = RadioButtonDefaults.colors(selectedColor = C.accent))
                 Column(Modifier.weight(1f)) {
                     Text(tr(l.kind.label) + if (l.ssid.isNotEmpty()) " · ${l.ssid}" else "", color = C.text, fontWeight = FontWeight.SemiBold)
                     Text(l.iface, color = C.dim, fontSize = 12.sp, fontFamily = Mono)
@@ -192,12 +193,12 @@ private fun HostRow(h: Host, link: NetLink?, open: Boolean, onClick: () -> Unit,
                 Icon(typeIcon(h.type), tr(h.type.label), tint = if (h.type == DeviceType.UNKNOWN) C.line else C.accent, modifier = Modifier.size(26.dp))
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                    // address with role tags; the tags wrap below the address on narrow screens
+                    ChipRow {
                         Text(h.address, color = C.text, fontFamily = Mono, fontWeight = FontWeight.SemiBold)
-                        Spacer(Modifier.width(6.dp))
                         if (AppState.isGateway(link, h.ip)) Tag(tr("Gateway"), C.warm)
                         if (AppState.isSelf(link, h.ip)) Tag(tr("dieses Handy"), C.accent)
-                        if (link?.dns?.contains(h.address) == true) { Spacer(Modifier.width(4.dp)); Tag("DNS", C.mid) }
+                        if (link?.dns?.contains(h.address) == true) Tag("DNS", C.mid)
                     }
                     val shown = note?.name?.ifEmpty { null } ?: h.displayName
                     if (shown.isNotEmpty()) Text(shown, color = if (note?.name?.isNotEmpty() == true) C.warm else C.text, fontSize = 13.sp, maxLines = 1)

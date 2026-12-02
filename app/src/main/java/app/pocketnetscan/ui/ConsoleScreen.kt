@@ -19,7 +19,6 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -59,6 +58,7 @@ private val presets = listOf(
     Preset("Huawei / H3C", LineSettings(9600)),
 )
 
+/** Console tool: serial (USB), SSH and Telnet sessions with a terminal view. */
 @Composable
 fun ConsoleScreen(app: AppState) {
     val st by app.console.state.collectAsState()
@@ -87,7 +87,7 @@ private fun ConsoleSetup(app: AppState) {
     val path = app.currentLink()?.path ?: AndroidPath(null, "System")
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        ChipRow {
             Chip(tr("Seriell (USB)"), mode == 0) { mode = 0; devices = app.console.serialDevices() }
             Chip("SSH", mode == 1) { mode = 1; if (port.isEmpty() || port == "23") port = "22" }
             Chip("Telnet", mode == 2) { mode = 2; if (port.isEmpty() || port == "22") port = "23" }
@@ -107,7 +107,7 @@ private fun ConsoleSetup(app: AppState) {
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     for (b in listOf("9600", "19200", "38400", "57600", "115200")) Chip(b, baud == b) { baud = b }
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                ChipRow {
                     OutlinedTextField(baud, { baud = it.filter(Char::isDigit).take(7) }, Modifier.width(120.dp), singleLine = true, label = { Text("Baud") },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
                     Chip("8", bits == 8) { bits = 8 }; Chip("7", bits == 7) { bits = 7 }
@@ -129,8 +129,7 @@ private fun ConsoleSetup(app: AppState) {
                         visualTransformation = PasswordVisualTransformation(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password))
                     OutlinedTextField(key, { key = it }, Modifier.fillMaxWidth().height(90.dp), label = { Text(tr("Privater Schlüssel (optional, PEM/OpenSSH)")) })
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Checkbox(save, { save = it })
-                        Text(tr("Speichern als"), color = C.dim, fontSize = 13.sp)
+                        LabeledToggle(tr("Speichern als"), save, { save = it }, checkbox = true)
                         Spacer(Modifier.width(6.dp))
                         OutlinedTextField(saveName, { saveName = it }, Modifier.weight(1f), singleLine = true, placeholder = { Text(host) })
                     }
@@ -206,7 +205,7 @@ private fun Terminal(app: AppState) {
         Row(Modifier.padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
             OutlinedTextField(input, { input = it }, Modifier.weight(1f), singleLine = true, placeholder = { Text(tr("Befehl")) },
                 textStyle = androidx.compose.ui.text.TextStyle(fontFamily = Mono, fontSize = 13.sp, color = C.text),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, imeAction = ImeAction.Send, autoCorrect = false),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, imeAction = ImeAction.Send, autoCorrectEnabled = false),
                 keyboardActions = KeyboardActions(onSend = { app.console.send(input + "\r"); input = "" }))
             Spacer(Modifier.width(6.dp))
             Button({ app.console.send(input + "\r"); input = "" }) { Text(tr("Senden")) }

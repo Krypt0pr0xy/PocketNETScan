@@ -28,8 +28,8 @@ data class Neighbor(
     val received: Long = System.currentTimeMillis(),
 )
 
+/** LLDP and CDP parser: which switch and port the adapter is plugged into. */
 object Lldp {
-    val MULTICAST = listOf("01:80:c2:00:00:0e", "01:80:c2:00:00:03", "01:80:c2:00:00:00")
     val CDP_MAC = B.mac("01:00:0c:cc:cc:cc")
 
     private val capNames = listOf("Andere", "Repeater", "Bridge/Switch", "Access Point", "Router", "Telefon", "DOCSIS", "Station", "C-VLAN", "S-VLAN", "TPMR")

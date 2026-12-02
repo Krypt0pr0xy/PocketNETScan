@@ -2,7 +2,7 @@
 
 Netzwerk-Werkzeugkasten für Android: für Systemtechniker und ITler, die vor dem Rack stehen und nur das Handy dabeihaben. WLAN direkt im Handy, kabelgebundenes LAN über einen USB-C-Netzwerkadapter (OTG).
 
-Version 1.5.0 · Android 9+ · Deutsch/English · Projektplan: [docs/ROADMAP.md](docs/ROADMAP.md) · Bedienung: [docs/BEDIENUNGSANLEITUNG.md](docs/BEDIENUNGSANLEITUNG.md) · Funktionen und Tests: [docs/FUNKTIONSLISTE.md](docs/FUNKTIONSLISTE.md) · Gerätetest: [docs/GERAETETEST.md](docs/GERAETETEST.md)
+Version 1.5.1 · Android 9+ · Deutsch/English · Projektplan: [docs/ROADMAP.md](docs/ROADMAP.md) · Bedienung: [docs/BEDIENUNGSANLEITUNG.md](docs/BEDIENUNGSANLEITUNG.md) · Funktionen und Tests: [docs/FUNKTIONSLISTE.md](docs/FUNKTIONSLISTE.md) · Gerätetest: [docs/GERAETETEST.md](docs/GERAETETEST.md)
 
 <p>
   <img src="docs/screens/01_wlan.png" width="19%" alt="WLAN">
@@ -32,6 +32,7 @@ Download: APK unter [Releases](https://github.com/Krypt0pr0xy/PocketNETScan/rele
 ./gradlew :app:testDebugUnitTest      # JUnit: WLAN, IPv4, Ports, Erkennung, DNS, Web/TLS, Traceroute/MTU-Logik …
 tests/run_all.sh                      # echtes ICMP (Ping, Traceroute, MTU) in einem privaten Testnetz mit Router
 ./gradlew :app:testDebugUnitTest --tests '*GalleryTest*' -Proborazzi.test.record=true   # Bilder in docs/screens
+scripts/release_check.sh              # vor jedem Release: Tests, Layout-Test (7 Bildschirme), Lint, Build – siehe docs/RELEASE.md
 ./gradlew :app:assembleRelease        # -> app/build/outputs/apk/release/app-release.apk
 ```
 

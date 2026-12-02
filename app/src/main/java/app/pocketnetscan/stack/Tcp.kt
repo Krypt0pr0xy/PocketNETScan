@@ -495,6 +495,7 @@ class StackSocketImpl(private val stack: NetStack, private val resolver: (String
     }
 }
 
+/** java.net.Socket on top of the own TCP stack, so existing socket code (SSH, HTTP, iperf3) works over the USB adapter. */
 class StackSocket(stack: NetStack, resolver: (String) -> InetAddress?, accepted: TcpConn? = null) : Socket(StackSocketImpl(stack, resolver, accepted))
 
 /** Incoming TCP connections on the own stack (iperf server). */
@@ -507,6 +508,7 @@ class StackAcceptor(private val stack: NetStack, private val port: Int) : app.po
     override fun close() = stack.unlisten(port)
 }
 
+/** SocketFactory that creates [StackSocket]s for libraries that take a factory. */
 class StackSocketFactory(private val stack: NetStack, private val resolver: (String) -> InetAddress?) : SocketFactory() {
     override fun createSocket(): Socket = StackSocket(stack, resolver)
     override fun createSocket(host: String, port: Int): Socket = createSocket().apply { connect(InetSocketAddress(resolver(host) ?: throw java.net.UnknownHostException(host), port)) }

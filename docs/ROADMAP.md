@@ -28,6 +28,7 @@ Grundsätze:
 | 7e | **IPv6** (Wunsch vom 01.12.2026): Ping/Traceroute/MTU über ICMPv6, Internet-Check IPv6, Werkzeug IPv6 mit Nachbarsuche; eigener USB-Stack noch ohne IPv6 | ✅ 1.3.0 |
 | 7f | **IPv6 im eigenen USB-Stack**: RA, SLAAC, NDP, MLDv2, ICMPv6 (Ping/Traceroute/MTU/Nachbarn) | ✅ 1.4.0 |
 | 7g | **TCP/UDP über IPv6 und DHCPv6 im eigenen USB-Stack**: Web, Portscan, SSH, DNS über IPv6, Path-MTU („Packet too big“), DHCPv6 (Adresse und DNS) | ✅ 1.5.0 |
+| 7h | **UI-Aufräumen und Layout-Test**: Navigation passt auf alle Bildschirme, eindeutige Symbole, umbrechende Chip-Reihen, Layout-Test auf 7 Bildschirmen vor jedem Release (docs/RELEASE.md) | ✅ 1.5.1 |
 | 8 | Polishing: Englisch (Sprache wählbar), Querformat mit Navigationsleiste links, eigener Signaturschlüssel, Lint 0, Bedienungsanleitung | ✅ 1.0.0 |
 
 ## Aufbau für weitere Treiber

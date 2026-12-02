@@ -35,6 +35,7 @@ object B {
     fun ip(b: ByteArray, o: Int) = u32(b, o)
 }
 
+/** Ethernet II frames. */
 object Eth {
     const val IPV4 = 0x0800; const val ARP = 0x0806; const val VLAN = 0x8100; const val LLDP = 0x88CC; const val IPV6 = 0x86DD
     val BROADCAST = ByteArray(6) { -1 }
@@ -69,6 +70,7 @@ object Eth {
     fun multicastMac(ip: Long) = byteArrayOf(1, 0, 0x5e, ((ip shr 16) and 0x7F).toByte(), (ip shr 8).toByte(), ip.toByte())
 }
 
+/** ARP requests and replies (RFC 826). */
 object Arp {
     const val REQUEST = 1; const val REPLY = 2
 
@@ -88,6 +90,7 @@ object Arp {
     }
 }
 
+/** IPv4 header (RFC 791). */
 object Ip {
     const val ICMP = 1; const val TCP = 6; const val UDP = 17
 
@@ -134,6 +137,7 @@ object Ip {
     }
 }
 
+/** UDP datagrams over IPv4 and IPv6 (checksum with the matching pseudo header). */
 object Udp4 {
     fun build(src: Long, dst: Long, sport: Int, dport: Int, data: ByteArray): ByteArray =
         make(sport, dport, data) { B.pseudo(src, dst, Ip.UDP, it) }
@@ -153,6 +157,7 @@ object Udp4 {
     }
 }
 
+/** ICMPv4 echo and error messages. */
 object Icmp4 {
     const val ECHO_REPLY = 0; const val UNREACH = 3; const val ECHO = 8; const val TIME_EXCEEDED = 11
 

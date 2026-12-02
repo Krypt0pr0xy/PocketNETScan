@@ -18,8 +18,10 @@ import java.net.SocketTimeoutException
 import javax.net.SocketFactory
 import kotlin.coroutines.coroutineContext
 
+/** Result of probing one TCP port. */
 enum class PortState { OPEN, CLOSED, FILTERED }
 
+/** One scanned port, with the service banner if the device sent one. */
 data class PortResult(val port: Int, val state: PortState, val millis: Long, val banner: String = "") {
     val service: String get() = Ports.name(port)
 }

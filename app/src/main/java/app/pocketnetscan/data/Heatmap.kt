@@ -33,10 +33,12 @@ enum class Material(val label: String, val db: Float, val argb: Long, val widthP
     }
 }
 
+/** Wall segment of a floor plan in metres, with its material (attenuation). */
 data class Wall(val x1: Float, val y1: Float, val x2: Float, val y2: Float, val mat: Material = Material.BRICK) {
     val len get() = hypot(x2 - x1, y2 - y1)
 }
 
+/** Signal measurement at a point of the plan (metres), with min/max over its samples. */
 data class Measurement(val x: Float, val y: Float, val rssi: Int, val bssid: String = "", val ssid: String = "", val time: Long = System.currentTimeMillis(),
                        val samples: Int = 1, val min: Int = rssi, val max: Int = rssi)
 
@@ -45,6 +47,7 @@ data class BgImage(val file: String, val x: Float, val y: Float, val w: Float, v
     val h get() = w * aspect
 }
 
+/** Floor plan: walls, measurement points and an optional background image. */
 data class FloorPlan(
     val name: String,
     val walls: List<Wall> = emptyList(),
@@ -84,6 +87,7 @@ data class FloorPlan(
     }
 }
 
+/** Bounding box of a plan in metres. */
 data class Bounds(val minX: Float, val minY: Float, val maxX: Float, val maxY: Float) {
     val w get() = maxX - minX
     val h get() = maxY - minY
@@ -96,9 +100,12 @@ class HeatGrid(val x0: Float, val y0: Float, val cell: Float, val cols: Int, val
     operator fun get(r: Int, c: Int) = v[r * cols + c]
 }
 
+/** What a touch point snapped to while drawing. */
 enum class SnapKind { FREE, GRID, CORNER, WALL, AXIS }
+/** Snapped drawing position. */
 data class Snap(val x: Float, val y: Float, val kind: SnapKind)
 
+/** Geometry and interpolation for the Wi-Fi heatmap (pure functions, unit-tested). */
 object HeatmapMath {
     /** Two corners closer than this are the same corner (metres). */
     const val EPS = 0.02f

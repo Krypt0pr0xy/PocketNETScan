@@ -24,6 +24,7 @@ data class WifiAp(
     val quality: Int get() = WifiMath.quality(rssi)
 }
 
+/** Wi-Fi calculations: channels, bands, signal bars and quality. */
 object WifiMath {
     fun band(freq: Int): Band = when (freq) {
         in 2400..2500 -> Band.GHZ_2_4

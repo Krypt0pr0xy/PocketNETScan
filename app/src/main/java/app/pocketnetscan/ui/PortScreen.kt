@@ -37,6 +37,7 @@ import app.pocketnetscan.net.PortResult
 import app.pocketnetscan.net.Ports
 import app.pocketnetscan.tr
 
+/** Ports tab: TCP port scanner with presets and service banners. */
 @Composable
 fun PortScreen(app: AppState) {
     val scan by app.portScan.collectAsState()
@@ -80,7 +81,7 @@ fun PortScreen(app: AppState) {
                             Text(scan.target + if (scan.resolved.isNotEmpty() && scan.resolved != scan.target) "  (${scan.resolved})" else "",
                                 color = C.text, fontFamily = Mono, fontWeight = FontWeight.SemiBold)
                             Spacer(Modifier.height(4.dp))
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            ChipRow {
                                 Tag(tr("{0} offen", scan.results.size), C.good)
                                 Tag(tr("{0} geschlossen", scan.closed), C.dim)
                                 Tag(tr("{0} gefiltert", scan.filtered), C.mid)

@@ -24,8 +24,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -45,7 +43,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
@@ -58,6 +55,7 @@ import kotlinx.coroutines.delay
 
 private enum class Sort(val label: String) { SIGNAL("Signal"), NAME("Name"), CHANNEL("Kanal") }
 
+/** Wi-Fi tab: scan results as list or channel graph, details and signal walk mode. */
 @Composable
 fun WifiScreen(app: AppState) {
     val ctx = LocalContext.current
@@ -109,9 +107,7 @@ fun WifiScreen(app: AppState) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Button({ app.wifi.scan() }, enabled = !st.scanning) { Text(if (st.scanning) tr("Scanne …") else tr("Scannen")) }
                         Spacer(Modifier.width(12.dp))
-                        Text(tr("Auto"), color = C.dim, fontSize = 13.sp)
-                        Spacer(Modifier.width(6.dp))
-                        Switch(st.auto, { app.wifi.setAuto(it) }, colors = SwitchDefaults.colors(checkedTrackColor = C.accent))
+                        LabeledToggle(tr("Auto"), st.auto, { app.wifi.setAuto(it) }, labelFirst = true)
                         Spacer(Modifier.weight(1f))
                         Column(horizontalAlignment = Alignment.End) {
                             Text(tr("{0} Netze", shown.size), color = C.text, fontSize = 13.sp)
@@ -120,7 +116,7 @@ fun WifiScreen(app: AppState) {
                     }
                     if (st.throttled) Hint(tr("Android hat den Scan abgelehnt (höchstens 4 Scans in 2 Minuten). Angezeigt werden die letzten Ergebnisse. Abschalten: Entwickleroptionen → „WLAN-Scan-Drosselung“."), C.mid)
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                ChipRow {
                     Chip(tr("Alle"), band == null) { band = null }
                     for (b in listOf(Band.GHZ_2_4, Band.GHZ_5, Band.GHZ_6)) Chip(b.label, band == b) { band = b }
                 }
@@ -162,6 +158,7 @@ fun WifiScreen(app: AppState) {
     }
 }
 
+/** Filter chip in the app colours. */
 @Composable
 fun Chip(label: String, selected: Boolean, onClick: () -> Unit) {
     FilterChip(selected, onClick, { Text(label, fontSize = 13.sp) },
@@ -172,22 +169,23 @@ fun Chip(label: String, selected: Boolean, onClick: () -> Unit) {
 private fun ApRow(ap: WifiAp, vendor: Pair<String, Boolean>, open: Boolean, history: List<Pair<Long, Int>>, onWalk: () -> Unit, onClick: () -> Unit) {
     Card(Modifier.clickable(onClick = onClick), highlight = ap.connected) {
         Column {
+            // name, channel and tags on the left (full width, may wrap), signal strength on the right
             Row(verticalAlignment = Alignment.CenterVertically) {
                 SignalBars(WifiMath.bars(ap.rssi), C.signal(ap.rssi))
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
                     Text(ap.ssid.ifEmpty { tr("‹verstecktes Netz›") }, color = if (ap.ssid.isEmpty()) C.dim else C.text,
-                        fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        fontWeight = FontWeight.SemiBold)
                     Text(tr("Kanal {0} · {1} · {2} MHz", ap.channel, ap.band.label, ap.widthMhz) +
-                        if (vendor.first.isNotEmpty()) " · ${vendor.first}" else "", color = C.dim, fontSize = 12.sp, maxLines = 1)
-                }
-                Column(horizontalAlignment = Alignment.End) {
-                    Text("${ap.rssi} dBm", color = C.signal(ap.rssi), fontFamily = Mono, fontWeight = FontWeight.SemiBold)
-                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        if (vendor.first.isNotEmpty()) " · ${vendor.first}" else "", color = C.dim, fontSize = 12.sp)
+                    Spacer(Modifier.height(2.dp))
+                    ChipRow(spacing = 4.dp) {
                         if (ap.connected) Tag(tr("verbunden"), C.accent)
                         Tag(tr(ap.security), if (ap.security == "Offen" || ap.security == "WEP") C.bad else C.dim)
                     }
                 }
+                Spacer(Modifier.width(8.dp))
+                Text("${ap.rssi} dBm", color = C.signal(ap.rssi), fontFamily = Mono, fontWeight = FontWeight.SemiBold)
             }
             if (open) {
                 Spacer(Modifier.height(8.dp))
@@ -284,8 +282,7 @@ private fun WalkCard(app: AppState, w: app.pocketnetscan.net.WifiScanner.Walk) {
             Text(if (w.connected) tr("Verbundenes Netz: Messung zweimal pro Sekunde.") else tr("Fremdes Netz: Werte kommen aus WLAN-Scans (Android erlaubt nur wenige pro Minute)."),
                 color = C.dim, fontSize = 11.sp)
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(tr("Ton"), color = C.dim, fontSize = 13.sp)
-                Switch(w.sound, { app.wifi.setWalkSound(it) }, colors = SwitchDefaults.colors(checkedTrackColor = C.accent))
+                LabeledToggle(tr("Ton"), w.sound, { app.wifi.setWalkSound(it) }, labelFirst = true)
                 Spacer(Modifier.weight(1f))
                 TextButton({ app.wifi.stopWalk() }) { Text(tr("Beenden")) }
             }

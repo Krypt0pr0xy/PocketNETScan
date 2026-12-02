@@ -51,6 +51,7 @@ enum class DeviceType(val label: String) {
                 anyOf(vmVendors, v) -> VIRTUAL
                 h.randomMac || "_companion-link._tcp" in types -> PHONE
                 anyOf(mediaVendors, v) -> MEDIA
+                anyOf(printerVendors, v) -> PRINTER   // weak hint: only when no service or port said otherwise
                 "_ssh._tcp" in types || "_workstation._tcp" in types || h.probePort == 22 || "linux" in snmp ||
                     v.contains("raspberry") || v.contains("super micro") || v.contains("dell") -> SERVER
                 else -> UNKNOWN

@@ -15,6 +15,7 @@ interface UdpEndpoint : Closeable {
     fun receive(timeoutMs: Int): Reply?
 }
 
+/** Creates UDP endpoints on the active path (Android socket or own USB stack). */
 fun interface UdpFactory {
     fun open(): UdpEndpoint
 }

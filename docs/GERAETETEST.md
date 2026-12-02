@@ -1,6 +1,6 @@
-# Gerätetest 1.5.0
+# Gerätetest 1.5.1
 
-Installieren: `releases/PocketNETScan-1.5.0.apk`. Installiert sich als Update über die alten Testversionen (Schlüssel-Rotation: alter Debug-Schlüssel → eigener Schlüssel). Release-APKs immer mit `scripts/sign_release.sh` signieren.
+Installieren: `releases/PocketNETScan-1.5.1.apk`. Installiert sich als Update über die alten Testversionen (Schlüssel-Rotation: alter Debug-Schlüssel → eigener Schlüssel). Release-APKs immer mit `scripts/sign_release.sh` signieren.
 
 ## WLAN
 - [ ] **W-09** Beim ersten Öffnen erscheint der Hinweis zur Berechtigung; nach „Berechtigung erteilen“ kommt die Liste. Standort aus → Hinweis mit Knopf.

@@ -20,7 +20,6 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -225,7 +224,7 @@ private fun LanToolsPanel(app: AppState, adapters: List<LanAdapter>) {
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         SectionTitle(tr("LAN-Werkzeuge"))
-        if (adapters.size > 1) Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        if (adapters.size > 1) ChipRow {
             adapters.forEachIndexed { i, ad -> Chip(ad.title.substringBefore(" ("), i == idx) { idx = i } }
         }
         if (st.busy.isNotEmpty()) { Text(tr(st.busy), color = C.dim, fontSize = 12.sp); LinearProgressIndicator(Modifier.fillMaxWidth(), color = C.accent, trackColor = C.line) }
@@ -283,11 +282,7 @@ private fun LanToolsPanel(app: AppState, adapters: List<LanAdapter>) {
             for ((k, l) in listOf("all" to "Alles", "arp" to "ARP", "dhcp" to "DHCP", "lldp" to "LLDP/CDP", "host" to "Eine IP")) Chip(tr(l), filter == k) { filter = k }
         }
         if (filter == "host") OutlinedTextField(host, { host = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(tr("IP-Adresse")) })
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Switch(promisc, { promisc = it }, colors = SwitchDefaults.colors(checkedTrackColor = C.accent))
-            Spacer(Modifier.width(8.dp))
-            Text(tr("Alle Rahmen (Promiscuous)"), color = C.dim, fontSize = 13.sp)
-        }
+        LabeledToggle(tr("Alle Rahmen (Promiscuous)"), promisc, { promisc = it })
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (ast.capturing) Button({ app.lanTools.stopCapture(a) }, colors = ButtonDefaults.buttonColors(containerColor = C.bad)) { Text(tr("Stopp ({0})", ast.captureFrames)) }
             else Button({ app.lanTools.startCapture(ctx, a, filter, host, promisc) }) { Text(tr("Mitschnitt starten")) }

@@ -38,7 +38,6 @@ import app.pocketnetscan.net.IcmpProber
 import app.pocketnetscan.net.ProbeFn
 import app.pocketnetscan.net.Sweeper6
 import app.pocketnetscan.net.V6
-import java.net.Inet4Address
 import java.net.Inet6Address
 import java.net.InetAddress
 

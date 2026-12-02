@@ -2,7 +2,6 @@ package app.pocketnetscan
 
 import app.pocketnetscan.net.Iperf
 import app.pocketnetscan.net.Json
-import app.pocketnetscan.net.ServerSocketAcceptor
 import app.pocketnetscan.stack.IpConfig
 import app.pocketnetscan.stack.NetStack
 import app.pocketnetscan.stack.StackAcceptor

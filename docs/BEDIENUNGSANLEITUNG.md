@@ -1,6 +1,6 @@
 # PocketNETScan – Bedienungsanleitung
 
-Version 1.5.0. Oben rechts ⚙ öffnet **Mehr** (Profile, Export, Sprache, Über). Im Querformat liegen die Tabs links.
+Version 1.5.1. Oben rechts ⚙ öffnet **Mehr** (Profile, Export, Sprache, Über). Im Querformat liegen die Tabs links.
 
 ## WLAN
 - **Scannen / Auto**: alle Netze mit Signal, Kanal, Band, Breite, Standard, Verschlüsselung, Hersteller. Android erlaubt nur 4 Scans in 2 Minuten.

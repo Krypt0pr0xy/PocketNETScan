@@ -10,6 +10,7 @@ data class UsbItem(val vid: Int, val pid: Int, val name: String, val chip: Strin
     val id: String get() = "%04x:%04x".format(vid, pid)
 }
 
+/** Attached USB devices with readable chip names and device kinds (for the LAN tab and the console). */
 object UsbInfo {
     /** Known USB network chips (VID:PID). Phase 4 adds own drivers for them. */
     val chips: Map<Int, String> = mapOf(

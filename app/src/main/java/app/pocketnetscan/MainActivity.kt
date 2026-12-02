@@ -10,37 +10,32 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Build
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.IconButton
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.material.icons.filled.Hub
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.Cable
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Lan
 import androidx.compose.material.icons.filled.Map
-import androidx.compose.material.icons.filled.SettingsEthernet
+import androidx.compose.material.icons.filled.Radar
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Wifi
 import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
-import androidx.compose.material3.NavigationRail
-import androidx.compose.material3.NavigationRailItem
-import androidx.compose.material3.NavigationRailItemDefaults
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -49,21 +44,26 @@ import app.pocketnetscan.ui.C
 import app.pocketnetscan.ui.HeatmapScreen
 import app.pocketnetscan.ui.LanScreen
 import app.pocketnetscan.ui.MoreScreen
+import app.pocketnetscan.ui.NavEntry
+import app.pocketnetscan.ui.BottomNav
+import app.pocketnetscan.ui.SideNav
 import app.pocketnetscan.ui.Tag
 import app.pocketnetscan.ui.NetworkScreen
 import app.pocketnetscan.ui.PortScreen
 import app.pocketnetscan.ui.ToolsScreen
 import app.pocketnetscan.ui.WifiScreen
 
+/** Main tabs; the label is the German UI text (translated with [tr]). */
 enum class Tab(val label: String, val icon: ImageVector) {
     WIFI("WLAN", Icons.Filled.Wifi),
     MAP("Karte", Icons.Filled.Map),
     NET("Netzwerk", Icons.Filled.Lan),
-    LAN("LAN", Icons.Filled.SettingsEthernet),
-    PORTS("Ports", Icons.Filled.Hub),
+    LAN("LAN", Icons.Filled.Cable),       // USB-LAN adapter
+    PORTS("Ports", Icons.Filled.Radar),   // port scanner
     TOOLS("Werkzeuge", Icons.Filled.Build),
 }
 
+/** Single activity: sets up language and app state and hosts the Compose UI. */
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -84,6 +84,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+/** Main screen: header, the selected tab and the navigation (bottom bar in portrait, rail in landscape). */
 @Composable
 fun Main(app: AppState) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
@@ -92,20 +93,14 @@ fun Main(app: AppState) {
     val req by app.tabRequest.collectAsState()
     LaunchedEffect(req) { req?.let { tab = it; more = false; app.tabRequest.value = null } }
     // landscape: tabs as a rail on the left, more room for map, console and lists
-    val landscape = androidx.compose.ui.platform.LocalConfiguration.current.let { it.screenWidthDp > it.screenHeightDp }
+    val landscape = LocalConfiguration.current.let { it.screenWidthDp > it.screenHeightDp }
+    // tapping the active tools tab again goes back to the tool list
     val select: (Int) -> Unit = { i -> if (tab == i && Tab.entries[i] == Tab.TOOLS) app.openTool.value = null; tab = i; more = false }
+    val nav = Tab.entries.map { NavEntry(tr(it.label), it.icon) }
+    val active = if (more) -1 else tab
 
     Row(Modifier.fillMaxSize().safeDrawingPadding()) {
-        if (landscape) {
-            NavigationRail(containerColor = C.card) {
-                Tab.entries.forEachIndexed { i, t ->
-                    NavigationRailItem(selected = tab == i && !more, onClick = { select(i) }, icon = { Icon(t.icon, null) },
-                        label = { Text(tr(t.label), fontSize = 11.sp, maxLines = 1) },
-                        colors = NavigationRailItemDefaults.colors(selectedIconColor = C.accent, selectedTextColor = C.accent,
-                            indicatorColor = C.accent.copy(alpha = 0.15f), unselectedIconColor = C.dim, unselectedTextColor = C.dim))
-                }
-            }
-        }
+        if (landscape) SideNav(nav, active, select)
         Column(Modifier.weight(1f).fillMaxSize()) {
             Row(Modifier.padding(start = 16.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text("Pocket", color = C.text, fontSize = 20.sp, fontWeight = FontWeight.Bold)
@@ -128,16 +123,7 @@ fun Main(app: AppState) {
                     Tab.TOOLS -> ToolsScreen(app)
                 }
             }
-            if (!landscape) NavigationBar(containerColor = C.card, tonalElevation = 0.dp) {
-                Tab.entries.forEachIndexed { i, t ->
-                    NavigationBarItem(
-                        selected = tab == i && !more, onClick = { select(i) },
-                        icon = { Icon(t.icon, null) }, label = { Text(tr(t.label), fontSize = 10.sp, maxLines = 1) }, alwaysShowLabel = true,
-                        colors = NavigationBarItemDefaults.colors(selectedIconColor = C.accent, selectedTextColor = C.accent,
-                            indicatorColor = C.accent.copy(alpha = 0.15f), unselectedIconColor = C.dim, unselectedTextColor = C.dim),
-                    )
-                }
-            }
+            if (!landscape) BottomNav(nav, active, select)
         }
     }
 }

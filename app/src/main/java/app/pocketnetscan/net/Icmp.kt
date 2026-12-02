@@ -170,6 +170,7 @@ data class Hop(val ttl: Int, val answers: List<IcmpResult>, val name: String = "
     val unreachable: IcmpResult? get() = answers.firstOrNull { it.status == IcmpResult.Status.UNREACH }
 }
 
+/** Traceroute over ICMP with rising TTL. */
 object Traceroute {
     /** Hop by hop with rising TTL until the target answers, an unreachable comes back or [maxHops]. */
     suspend fun run(prober: Prober, dst: Long, maxHops: Int = 30, probes: Int = 2, timeoutMs: Int = 1000, onHop: (Hop) -> Unit = {}): List<Hop> =
@@ -189,6 +190,7 @@ object Traceroute {
     }
 }
 
+/** Finds the largest packet that passes without fragmentation (binary search with DF set). */
 object MtuTest {
     data class Result(val pathMtu: Int, val limitedBy: Long, val probes: Int, val note: String, val limitedByText: String = "", val overhead: Int = 28)
 

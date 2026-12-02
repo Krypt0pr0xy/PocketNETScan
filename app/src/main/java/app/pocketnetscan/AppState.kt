@@ -302,7 +302,6 @@ object I18n {
     }
 
     fun lookup(s: String): String = if (lang == "de") s else en[s] ?: s
-    val missing: Set<String> get() = emptySet()
 }
 
 /**

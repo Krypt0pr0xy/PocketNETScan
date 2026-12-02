@@ -20,7 +20,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Calculate
-import androidx.compose.material.icons.filled.CallSplit
+import androidx.compose.material.icons.filled.Route
 import androidx.compose.material.icons.filled.Dns
 import androidx.compose.material.icons.filled.Height
 import androidx.compose.material.icons.filled.Hub
@@ -62,11 +62,12 @@ import app.pocketnetscan.net.Ipv4
 import app.pocketnetscan.net.V6
 import app.pocketnetscan.tr
 
+/** Entries of the tools list; label and description are German UI texts (translated with [tr]). */
 enum class Tool(val label: String, val desc: String, val icon: ImageVector) {
     CONSOLE("Konsole", "Seriell (USB), SSH und Telnet für Switches und Router", Icons.Filled.Terminal),
     PING("Ping", "Einzeln oder dauernd, mit Grafik, Verlust und Jitter", Icons.Filled.NetworkPing),
     INTERNET("Internet-Check", "Gateway, DNS, Internet, Anmeldeseite, öffentliche IP", Icons.Filled.Public),
-    TRACE("Traceroute", "Alle Router bis zum Ziel", Icons.Filled.CallSplit),
+    TRACE("Traceroute", "Alle Router bis zum Ziel", Icons.Filled.Route),
     MTU("MTU-Test", "Größtes Paket ohne Fragmentierung", Icons.Filled.Height),
     IPV6("IPv6", "Eigene Adressen, Router, Geräte im Netz (Nachbarn)", Icons.Filled.Hub),
     PERF("Durchsatz (iperf3)", "Client und Server, kompatibel zu iperf3", Icons.Filled.Speed),
@@ -77,6 +78,7 @@ enum class Tool(val label: String, val desc: String, val icon: ImageVector) {
     WOL("Wake-on-LAN", "Geräte über das Netz einschalten", Icons.Filled.Power),
 }
 
+/** Tools tab: list of tools, or the opened tool. */
 @Composable
 fun ToolsScreen(app: AppState) {
     val open by app.openTool.collectAsState()
@@ -141,12 +143,13 @@ fun TargetField(value: String, onChange: (String) -> Unit, label: String = tr("Z
 @Composable
 fun FamilyChips(app: AppState) {
     val v6 by app.tools.preferV6.collectAsState()
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+    ChipRow {
         Chip("IPv4", !v6) { app.tools.setPreferV6(false) }
         Chip("IPv6", v6) { app.tools.setPreferV6(true) }
     }
 }
 
+/** Start button that turns into a red stop button while running. */
 @Composable
 fun StartStop(running: Boolean, onStart: () -> Unit, onStop: (() -> Unit)?, startLabel: String = tr("Start")) {
     if (running && onStop != null) Button(onStop, colors = ButtonDefaults.buttonColors(containerColor = C.bad)) { Text(tr("Stopp")) }
@@ -165,7 +168,7 @@ private fun LazyListScope.pingTool(app: AppState) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             TargetField(target, { target = it })
             FamilyChips(app)
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+            ChipRow {
                 Chip(tr("Dauer-Ping"), endless) { endless = true }
                 Chip(tr("4 Pakete"), !endless) { endless = false }
                 Spacer(Modifier.width(4.dp))
@@ -181,7 +184,7 @@ private fun LazyListScope.pingTool(app: AppState) {
             if (st.sent > 0) {
                 Card {
                     Column {
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        ChipRow {
                             Tag(tr("{0} gesendet", st.sent))
                             Tag(tr("{0} % Verlust", "%.0f".format(st.loss)), if (st.loss == 0.0) C.good else if (st.loss < 10) C.mid else C.bad)
                             if (st.ttl > 0) Tag("TTL ${st.ttl}", C.dim)

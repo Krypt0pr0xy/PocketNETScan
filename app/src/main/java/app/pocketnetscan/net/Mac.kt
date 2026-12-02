@@ -5,6 +5,7 @@ import java.io.InputStream
 import java.io.InputStreamReader
 import java.util.zip.GZIPInputStream
 
+/** MAC address helpers: formatting, vendor lookup (OUI) and random/private address detection. */
 object Mac {
     /** "AA-BB-CC-DD-EE-FF", "aabb.ccdd.eeff" … → "aa:bb:cc:dd:ee:ff"; null if not a MAC. */
     fun normalize(s: String): String? {

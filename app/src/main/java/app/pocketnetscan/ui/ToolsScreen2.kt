@@ -42,6 +42,7 @@ import kotlinx.coroutines.launch
 // ---------------- DNS ----------------
 private val dnsTypes = listOf(Dns.A, Dns.AAAA, Dns.CNAME, Dns.MX, Dns.TXT, Dns.NS, Dns.SOA, Dns.PTR, Dns.SRV, Dns.CAA)
 
+/** DNS query with record type and server choice. */
 fun LazyListScope.dnsTool(app: AppState) {
     item {
         val st by app.tools.dns.collectAsState()
@@ -57,7 +58,7 @@ fun LazyListScope.dnsTool(app: AppState) {
             OutlinedTextField(server, { server = it }, Modifier.fillMaxWidth(), singleLine = true,
                 label = { Text(tr("DNS-Server (leer = {0})", netDns.ifEmpty { tr("vom Netz") })) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri))
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            ChipRow {
                 for (s in listOf("1.1.1.1", "8.8.8.8", "9.9.9.9")) Chip(s, server == s) { server = if (server == s) "" else s }
             }
             StartStop(st.running, { app.tools.lookup(name, type, server) }, null, tr("Abfragen"))
@@ -68,7 +69,7 @@ fun LazyListScope.dnsTool(app: AppState) {
                     Column {
                         if (m == null) Text(tr(r.error), color = C.bad)
                         else {
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            ChipRow {
                                 Tag(m.rcodeName, if (m.rcode == 0) C.good else C.bad)
                                 Tag("${r.ms} ms")
                                 if (m.authoritative) Tag(tr("autoritativ"), C.accent)
@@ -101,6 +102,7 @@ fun LazyListScope.dnsTool(app: AppState) {
 }
 
 // ---------------- HTTP / TLS ----------------
+/** HTTP check: status, redirects, title and TLS certificate. */
 fun LazyListScope.httpTool(app: AppState) {
     item {
         val st by app.tools.http.collectAsState()
@@ -139,7 +141,7 @@ private fun TlsCard(t: HttpCheck.Tls) {
     val ok = t.trusted && t.hostnameOk && leaf.daysLeft >= 0
     Card(highlight = ok) {
         Column {
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            ChipRow {
                 Tag(if (ok) tr("Zertifikat gültig") else tr("Zertifikat NICHT gültig"), if (ok) C.good else C.bad)
                 if (t.protocol.isNotEmpty()) Tag(t.protocol)
             }
@@ -162,6 +164,7 @@ private fun TlsCard(t: HttpCheck.Tls) {
 }
 
 // ---------------- SNMP ----------------
+/** SNMP: system info and port table of switches and routers. */
 fun LazyListScope.snmpTool(app: AppState) {
     item {
         val st by app.tools.snmp.collectAsState()
@@ -238,6 +241,7 @@ private fun speedText(mbps: Long) = when {
 }
 
 // ---------------- throughput ----------------
+/** iperf3-compatible throughput test (client and server). */
 fun LazyListScope.perfTool(app: AppState) {
     item {
         val st by app.tools.perf.collectAsState()
@@ -249,18 +253,18 @@ fun LazyListScope.perfTool(app: AppState) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(tr("Misst den TCP-Durchsatz gegen einen iperf3-Server (z. B. auf einem PC: iperf3 -s) oder gegen ein zweites Handy mit PocketNETScan als Server."), color = C.dim, fontSize = 12.sp)
             TargetField(target, { target = it }, tr("iperf3-Server"))
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+            ChipRow {
                 OutlinedTextField(port, { port = it.filter(Char::isDigit).take(5) }, Modifier.width(90.dp), singleLine = true, label = { Text("Port") },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
-                OutlinedTextField(secs, { secs = it.filter(Char::isDigit).take(3) }, Modifier.width(90.dp), singleLine = true, label = { Text(tr("Sekunden")) },
+                OutlinedTextField(secs, { secs = it.filter(Char::isDigit).take(3) }, Modifier.width(120.dp), singleLine = true, label = { Text(tr("Sekunden")) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
                 for (n in listOf(1, 4, 8)) Chip("×$n", par == n) { par = n }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            ChipRow {
                 Chip(tr("Upload (Handy sendet)"), !reverse) { reverse = false }
                 Chip(tr("Download (-R)"), reverse) { reverse = true }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ChipRow(spacing = 8.dp) {
                 if (st.running) Button({ app.tools.stopPerf() }, colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = C.bad)) { Text(tr("Stopp")) }
                 else {
                     Button({ app.tools.startPerfClient(target, port.toIntOrNull() ?: 5201, secs.toIntOrNull() ?: 10, par, reverse) }, enabled = target.isNotBlank()) { Text(tr("Test starten")) }
@@ -300,6 +304,7 @@ fun LazyListScope.perfTool(app: AppState) {
 }
 
 // ---------------- subnet calculator ----------------
+/** IPv4/IPv6 subnet calculator. */
 fun LazyListScope.calcTool() {
     item {
         var input by rememberSaveable { mutableStateOf("192.168.1.10/24") }
@@ -309,7 +314,7 @@ fun LazyListScope.calcTool() {
             OutlinedTextField(input, { input = it }, Modifier.fillMaxWidth(), singleLine = true,
                 label = { Text(tr("Adresse/Präfix oder Adresse Maske")) }, placeholder = { Text("10.0.0.5 255.255.252.0 · 2001:db8::1/48") },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri))
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            ChipRow {
                 for (p in listOf(8, 16, 22, 24, 27, 30)) Chip("/$p", input.endsWith("/$p")) {
                     input = input.substringBefore('/').substringBefore(' ') + "/$p"
                 }
@@ -322,6 +327,7 @@ fun LazyListScope.calcTool() {
 }
 
 // ---------------- Wake-on-LAN ----------------
+/** Wake-on-LAN with saved devices. */
 fun LazyListScope.wolTool(app: AppState) {
     item {
         val devices by app.tools.wolDevices.collectAsState()
@@ -335,7 +341,7 @@ fun LazyListScope.wolTool(app: AppState) {
             OutlinedTextField(mac, { mac = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(tr("MAC-Adresse")) },
                 placeholder = { Text("aa:bb:cc:dd:ee:ff") })
             OutlinedTextField(name, { name = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(tr("Name (zum Speichern)")) })
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ChipRow(spacing = 8.dp) {
                 Button({ scope.launch { msg = if (app.tools.wake(mac)) tr("Gesendet an {0}", mac) else tr("Ungültige MAC-Adresse") } }) { Text(tr("Aufwecken")) }
                 TextButton({ msg = if (app.tools.addWol(name, mac)) tr("Gespeichert") else tr("Ungültige MAC-Adresse") }) { Text(tr("Speichern")) }
             }

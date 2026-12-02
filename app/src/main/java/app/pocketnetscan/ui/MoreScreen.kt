@@ -14,7 +14,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -84,20 +83,17 @@ fun MoreScreen(app: AppState) {
             OutlinedTextField(newName, { newName = it }, Modifier.weight(1f), singleLine = true, label = { Text(tr("Neues Profil")) })
             Button({ if (newName.isNotBlank()) { app.saveProfile(Profile(newName.trim(), snmpCommunity = app.snmpCommunity.value)); editing = newName.trim(); newName = "" } }) { Text(tr("Anlegen")) }
         }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Checkbox(applyLan, { applyLan = it })
-            Text(tr("Beim Aktivieren feste IP und VLAN auf den LAN-Adapter setzen"), color = C.dim, fontSize = 12.sp)
-        }
+        LabeledToggle(tr("Beim Aktivieren feste IP und VLAN auf den LAN-Adapter setzen"), applyLan, { applyLan = it }, checkbox = true)
         if (data.active.isNotEmpty()) TextButton({ app.activateProfile("", false) }) { Text(tr("Kein Profil aktiv")) }
 
         // ---- export ----
         SectionTitle(tr("Bericht und Export"))
         fun export(name: String, text: String) { Share.text(ctx, name, text, tr("Export")) }
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        ChipRow {
             OutlinedButton({ export("wlan_${Share.stamp()}.csv", Csv.wifi(app.wifi.state.value.aps) { app.oui.vendorGuess(it).first }) }) { Text(tr("WLAN (CSV)")) }
             OutlinedButton({ export("geraete_${Share.stamp()}.csv", Csv.hosts(app.hostScan.value.hosts) { app.activeProfile()?.noteFor(it) }) }) { Text(tr("Geräte (CSV)")) }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        ChipRow {
             OutlinedButton({ val s = app.portScan.value; export("ports_${Share.stamp()}.csv", Csv.ports(s.target, s.results)) }) { Text(tr("Ports (CSV)")) }
             OutlinedButton({ export("arp_${Share.stamp()}.csv", Csv.arp((app.lanTools.state.value.arp ?: emptyList()).map { Triple(it.ip, it.mac, it.vendor) })) }) { Text(tr("ARP (CSV)")) }
         }
@@ -113,7 +109,7 @@ fun MoreScreen(app: AppState) {
 
         // ---- language ----
         SectionTitle(tr("Sprache"))
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        ChipRow {
             Chip("Deutsch", I18n.lang == "de") { I18n.set("de", ctx) }
             Chip("English", I18n.lang == "en") { I18n.set("en", ctx) }
         }
