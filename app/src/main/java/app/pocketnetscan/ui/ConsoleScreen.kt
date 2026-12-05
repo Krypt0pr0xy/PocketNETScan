@@ -69,15 +69,19 @@ fun ConsoleScreen(app: AppState) {
 private fun ConsoleSetup(app: AppState) {
     val ctx = LocalContext.current
     val st by app.console.state.collectAsState()
-    var mode by rememberSaveable { mutableIntStateOf(0) }
+    // "ssh://host:port" or "telnet://host:port" from the device list opens that mode with host and port filled in
+    val target = remember { app.toolTarget.value }
+    val scheme = target.substringBefore("://", "")
+    val addr = target.substringAfter("://")
+    var mode by rememberSaveable { mutableIntStateOf(when (scheme) { "ssh" -> 1; "telnet" -> 2; else -> 0 }) }
     var devices by remember { mutableStateOf(app.console.serialDevices()) }
     var dev by rememberSaveable { mutableStateOf(devices.firstOrNull()?.name ?: "") }
     var baud by rememberSaveable { mutableStateOf("9600") }
     var bits by rememberSaveable { mutableIntStateOf(8) }
     var parity by rememberSaveable { mutableStateOf('N') }
     var stop by rememberSaveable { mutableIntStateOf(1) }
-    var host by rememberSaveable { mutableStateOf(app.toolTarget.value) }
-    var port by rememberSaveable { mutableStateOf("") }
+    var host by rememberSaveable { mutableStateOf(if (scheme.isEmpty()) target else addr.substringBeforeLast(':')) }
+    var port by rememberSaveable { mutableStateOf(if (scheme.isEmpty()) "" else addr.substringAfterLast(':', "")) }
     var user by rememberSaveable { mutableStateOf("admin") }
     var pass by rememberSaveable { mutableStateOf("") }
     var key by rememberSaveable { mutableStateOf("") }

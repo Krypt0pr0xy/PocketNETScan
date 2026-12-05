@@ -19,6 +19,14 @@ import java.net.SocketTimeoutException
 import javax.net.SocketFactory
 import kotlin.coroutines.coroutineContext
 
+/**
+ * Dispatcher for blocking socket calls (connect, ping, reverse DNS). Dispatchers.IO alone has only
+ * 64 threads: a /24 scan starts ~900 connects at once, most of them waiting for a timeout, so they
+ * queued up and a scan took minutes. This elastic view of IO allows 512 blocking calls at a time.
+ */
+@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+val NetIo: kotlinx.coroutines.CoroutineDispatcher = Dispatchers.IO.limitedParallelism(512)
+
 /** How a host was found. */
 enum class FoundBy(val label: String) {
     PING("Ping (ICMP)"), TCP("TCP"), ARP("ARP-Tabelle"), NETBIOS("NetBIOS"), MDNS("mDNS/Bonjour"), SSDP("SSDP/UPnP"), SNMP("SNMP")
@@ -44,6 +52,7 @@ data class Host(
     val snmpDescr: String = "",
     val snmpLocation: String = "",
     val type: DeviceType = DeviceType.UNKNOWN,
+    val openPorts: List<Int> = emptyList(),  // open TCP ports: quick check after the scan, plus port scans of this device
 ) {
     val address: String get() = Ipv4.format(ip)
     val randomMac: Boolean get() = mac.isNotEmpty() && Mac.isRandom(mac)
@@ -138,7 +147,7 @@ class HostScanner(
         var done = 0L
         val lock = Any()
         range.hosts().toList().map { ip ->
-            async(Dispatchers.IO) {
+            async(NetIo) {
                 sem.withPermit {
                     coroutineContext.ensureActive()
                     val h = probe(ip)
@@ -154,8 +163,8 @@ class HostScanner(
         val addr = Ipv4.toInet(ip)
         val t0 = System.nanoTime()
         val tries = buildList {
-            if (usePing) add(async(Dispatchers.IO) { if (ping(addr)) Host(ip, ms(t0), FoundBy.PING) else null })
-            for (p in probePorts) add(async(Dispatchers.IO) { if (tcp(addr, p)) Host(ip, ms(t0), FoundBy.TCP, p) else null })
+            if (usePing) add(async(NetIo) { if (ping(addr)) Host(ip, ms(t0), FoundBy.PING) else null })
+            for (p in probePorts) add(async(NetIo) { if (tcp(addr, p)) Host(ip, ms(t0), FoundBy.TCP, p) else null })
         }
         val first = withTimeoutOrNull(timeoutMs + 300L) {
             var pending = tries
@@ -180,7 +189,7 @@ class HostScanner(
         false
     }
 
-    private suspend fun tcp(a: InetAddress, port: Int): Boolean = withContext(Dispatchers.IO) {
+    private suspend fun tcp(a: InetAddress, port: Int): Boolean = withContext(NetIo) {
         val s = factory.createSocket()
         try {
             s.connect(InetSocketAddress(a, port), timeoutMs)
@@ -216,6 +225,6 @@ class HostScanner(
             return withTimeoutOrNull(timeoutMs) { lookup.await() } ?: ""
         }
 
-        private val dnsScope = kotlinx.coroutines.CoroutineScope(Dispatchers.IO + kotlinx.coroutines.SupervisorJob())
+        private val dnsScope = kotlinx.coroutines.CoroutineScope(NetIo + kotlinx.coroutines.SupervisorJob())
     }
 }

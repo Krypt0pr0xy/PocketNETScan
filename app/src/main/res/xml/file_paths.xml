@@ -2,5 +2,7 @@
 <!-- files the app shares: captures, reports, exports, logs -->
 <paths>
     <cache-path name="share" path="share/" />
+    <!-- self update: downloaded APK -->
+    <cache-path name="update" path="update/" />
     <files-path name="captures" path="captures/" />
 </paths>

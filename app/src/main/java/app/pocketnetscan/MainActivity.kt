@@ -52,6 +52,9 @@ import app.pocketnetscan.ui.NetworkScreen
 import app.pocketnetscan.ui.PortScreen
 import app.pocketnetscan.ui.ToolsScreen
 import app.pocketnetscan.ui.WifiScreen
+import app.pocketnetscan.ui.Themes
+import app.pocketnetscan.update.UpdateCheck
+import androidx.compose.foundation.background
 
 /** Main tabs; the label is the German UI text (translated with [tr]). */
 enum class Tab(val label: String, val icon: ImageVector) {
@@ -68,12 +71,25 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        Themes.load(this)
         I18n.init(this)
         val app = AppState.get(this)
         app.networks.start()
         setContent {
             val lang by I18n.language.collectAsState()
-            AppTheme { androidx.compose.runtime.key(lang) { Main(app) } }
+            Themes.systemDark = androidx.compose.foundation.isSystemInDarkTheme()
+            val dark = Themes.isDark
+            LaunchedEffect(dark) {
+                val st = if (dark) androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+                    else androidx.activity.SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
+                enableEdgeToEdge(statusBarStyle = st, navigationBarStyle = st)
+            }
+            AppTheme {
+                androidx.compose.foundation.layout.Box(Modifier.fillMaxSize().then(Modifier.background(C.bg))) {
+                    androidx.compose.runtime.key(lang) { Main(app) }
+                    UpdateCheck(auto = true)
+                }
+            }
         }
     }
 

@@ -1,5 +1,6 @@
 package app.pocketnetscan.ui
 
+import app.pocketnetscan.update.UpdateCheck
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -114,6 +115,11 @@ fun MoreScreen(app: AppState) {
             Chip("English", I18n.lang == "en") { I18n.set("en", ctx) }
         }
 
+        // ---- design (same styles as the other Pocket apps) ----
+        SectionTitle(tr("Design"))
+        ChipRow { ThemeStyle.entries.forEach { st -> Chip(tr(st.label), Themes.style == st) { Themes.set(ctx, style = st) } } }
+        ChipRow { ThemeMode.entries.forEach { m -> Chip(tr(m.label), Themes.mode == m) { Themes.set(ctx, mode = m) } } }
+
         // ---- about ----
         SectionTitle(tr("Über"))
         Card {
@@ -124,6 +130,7 @@ fun MoreScreen(app: AppState) {
                 Spacer(Modifier.height(4.dp))
                 Text(tr("Internet wird nur für Werkzeuge benutzt, die es prüfen (Internet-Check: Cloudflare 1.1.1.1 und Google für Erreichbarkeit). Keine Werbung, keine Analyse, keine Daten an Dritte."),
                     color = C.dim, fontSize = 12.sp)
+                UpdateCheck(auto = false)
                 TextButton({ showLicences = !showLicences }) { Text(tr("Lizenzen")) }
                 if (showLicences) Text(LICENCES, color = C.dim, fontSize = 11.sp, fontFamily = Mono)
             }

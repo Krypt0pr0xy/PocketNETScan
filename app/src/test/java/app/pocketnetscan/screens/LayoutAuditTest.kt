@@ -8,6 +8,7 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
@@ -66,9 +67,9 @@ class LayoutAuditTest(private val screen: Screen) {
 
         /**
          * Sample data that may be shortened or wrapped: long service banners, and SSIDs, which can be up
-         * to 32 characters and have to wrap anywhere on a small screen with a large font.
+         * to 32 characters, and device names; both have to wrap anywhere on a small screen with a large font.
          */
-        private val DATA_ALLOWED = listOf("SSH-2.0-OpenSSH", "Drucker-DIRECT")
+        private val DATA_ALLOWED = listOf("SSH-2.0-OpenSSH", "Drucker-DIRECT", "switch-og.fritz.box", "Sitzungszimmer")
     }
 
     /** Applies the screen configuration before the compose rule starts its activity. */
@@ -94,6 +95,8 @@ class LayoutAuditTest(private val screen: Screen) {
             a.openTool.value = null
             visit(a, t.name.lowercase()) { a.tabRequest.value = t.ordinal }
         }
+        // device details: open the first device of the list
+        visit(a, "net-details") { a.tabRequest.value = Tab.NET.ordinal; compose.waitForIdle(); compose.onNodeWithText("FRITZ!Box 7590").performClick() }
         for (tool in Tool.entries) visit(a, "tool-" + tool.name.lowercase()) {
             a.openTool.value = tool; a.tabRequest.value = Tab.TOOLS.ordinal
         }

@@ -26,6 +26,41 @@ object Ports {
 
     fun name(port: Int): String = names[port] ?: ""
 
+    /**
+     * Service ports checked on every device after the network scan, so the device list shows what
+     * each device offers (web interface, SSH, file sharing, printer, remote desktop, camera stream …).
+     */
+    val quick = listOf(21, 22, 23, 53, 80, 139, 443, 445, 548, 554, 631, 1883, 3389, 5000, 5001, 5900, 8080, 8123, 8443, 9100)
+
+    /**
+     * Short label for a port tag: the (translated) service name without details in brackets and
+     * only its last part ("NetBIOS/SMB" -> "SMB"), else the number.
+     */
+    fun short(port: Int, translate: (String) -> String = { it }): String =
+        names[port]?.let(translate)?.substringBefore(" (")?.substringAfterLast('/')?.takeIf { it.length <= 12 } ?: port.toString()
+
+    /** What can be opened on an open port: [url] goes to another app (browser, file manager, VNC …) or, if [inApp], to the SSH/Telnet console. */
+    data class Action(val label: String, val url: String, val inApp: Boolean = false)
+
+    private val httpPorts = setOf(80, 631, 3000, 5000, 8000, 8008, 8080, 8081, 8086, 8123, 8888, 9000, 9090, 10000, 32400)
+    private val httpsPorts = setOf(443, 4443, 5001, 8006, 8443, 9443)
+
+    /** Action for an open [port] on [host] (IPv4 address or name), null if there is nothing to open. */
+    fun action(port: Int, host: String): Action? = when (port) {
+        22, 2222 -> Action("SSH", "ssh://$host:$port", inApp = true)
+        23 -> Action("Telnet", "telnet://$host:$port", inApp = true)
+        80 -> Action("Im Browser", "http://$host/")
+        443 -> Action("Im Browser", "https://$host/")
+        in httpPorts -> Action("Im Browser", "http://$host:$port/")
+        in httpsPorts -> Action("Im Browser", "https://$host:$port/")
+        21 -> Action("FTP öffnen", "ftp://$host/")
+        139, 445 -> Action("Freigaben", "smb://$host/")
+        554 -> Action("Stream", "rtsp://$host:$port/")
+        5900, 5901 -> Action("VNC", "vnc://$host:$port")
+        3389 -> Action("Remotedesktop", "rdp://full%20address=s:$host:$port")
+        else -> null
+    }
+
     /** Ports used to find hosts that do not answer ping (TCP probe: open or refused = host exists). */
     val probe = listOf(80, 443, 22, 445, 139, 53, 8080, 3389, 554, 9100, 62078, 5353, 7000)
 

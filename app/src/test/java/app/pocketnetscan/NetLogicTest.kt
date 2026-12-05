@@ -11,7 +11,10 @@ import app.pocketnetscan.net.Ports
 import app.pocketnetscan.net.Subnet
 import app.pocketnetscan.net.WifiAp
 import app.pocketnetscan.net.WifiMath
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.sync.withPermit
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -22,6 +25,16 @@ import java.net.ServerSocket
 import kotlin.concurrent.thread
 
 class WifiMathTest {
+    @Test fun portTags() {
+        assertEquals("SSH", Ports.short(22))
+        assertEquals("Drucker", Ports.short(9100))          // details in brackets dropped
+        assertEquals("8123", Ports.short(8123))             // "Home Assistant" too long for a tag
+        assertEquals("12345", Ports.short(12345))           // unknown port
+        assertEquals("SMB", Ports.short(139))               // last part of "NetBIOS/SMB"
+        assertEquals("Printer", Ports.short(9100) { if (it == "Drucker (RAW)") "Printer (RAW)" else it })
+        assertTrue(Ports.quick.all { Ports.name(it).isNotEmpty() })
+    }
+
     @Test fun channels() {
         assertEquals(1, WifiMath.channel(2412))
         assertEquals(6, WifiMath.channel(2437))
@@ -105,6 +118,16 @@ class Ipv4Test {
 }
 
 class PortsTest {
+    @Test fun portActions() {
+        assertEquals("http://10.0.0.1/", Ports.action(80, "10.0.0.1")?.url)
+        assertEquals("https://10.0.0.1:8443/", Ports.action(8443, "10.0.0.1")?.url)
+        assertEquals("http://10.0.0.1:8123/", Ports.action(8123, "10.0.0.1")?.url)
+        val ssh = Ports.action(22, "10.0.0.1")!!
+        assertTrue(ssh.inApp); assertEquals("ssh://10.0.0.1:22", ssh.url)
+        assertEquals("smb://10.0.0.1/", Ports.action(445, "10.0.0.1")?.url)
+        assertNull(Ports.action(53, "10.0.0.1"))
+    }
+
     @Test fun parse() {
         assertEquals(listOf(22, 80, 443), Ports.parse("443, 22,80"))
         assertEquals((8000..8010).toList(), Ports.parse("8000-8010"))
@@ -156,5 +179,39 @@ class ScannerTest {
         server.close()
         assertNotNull(h)
         assertEquals("127.0.0.1", h!!.address)
+    }
+
+    /** Socket factory for a network without devices: every connect blocks until its timeout, like a missing host. */
+    private object DeadNet : javax.net.SocketFactory() {
+        class DeadSocket : java.net.Socket() {
+            override fun connect(endpoint: java.net.SocketAddress, timeout: Int) { Thread.sleep(timeout.toLong()); throw java.net.SocketTimeoutException() }
+        }
+        override fun createSocket() = DeadSocket()
+        override fun createSocket(h: String, p: Int) = DeadSocket()
+        override fun createSocket(h: String, p: Int, l: InetAddress, lp: Int) = DeadSocket()
+        override fun createSocket(h: InetAddress, p: Int) = DeadSocket()
+        override fun createSocket(h: InetAddress, p: Int, l: InetAddress, lp: Int) = DeadSocket()
+    }
+
+    @Test fun hostScanOfEmptyNetIsFast() = runBlocking {
+        // a /24 where nobody answers: 254 hosts x 13 probe ports, each connect waits 700 ms.
+        // With only the 64 IO threads this took ~40 s on the phone (minutes with name lookups on top).
+        val t0 = System.currentTimeMillis()
+        val found = HostScanner(factory = DeadNet, usePing = false).scan(HostRange.parse("10.9.8.0/24")!!)
+        val s = (System.currentTimeMillis() - t0) / 1000.0
+        assertTrue("found nothing", found.isEmpty())
+        assertTrue("scan took $s s", s < 10)
+    }
+
+    @Test fun quickPortCheckOfSilentHostsIsFast() = runBlocking {
+        // the quick port check after the scan: 40 devices that drop every packet, 8 at a time
+        val t0 = System.currentTimeMillis()
+        val sem = kotlinx.coroutines.sync.Semaphore(8)
+        val q = PortScanner(factory = DeadNet, timeoutMs = 600, parallel = 16, grabBanner = false)
+        kotlinx.coroutines.coroutineScope {
+            (1..40).map { i -> async { sem.withPermit { q.scan(Ipv4.toInet(Ipv4.parse("10.9.8.$i")!!), Ports.quick) } } }.awaitAll()
+        }
+        val s = (System.currentTimeMillis() - t0) / 1000.0
+        assertTrue("port check took $s s", s < 10)
     }
 }

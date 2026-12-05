@@ -1,6 +1,5 @@
 package app.pocketnetscan.net
 
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -45,7 +44,7 @@ class PortScanner(
         var done = 0
         val lock = Any()
         ports.map { port ->
-            async(Dispatchers.IO) {
+            async(NetIo) {
                 sem.withPermit {
                     coroutineContext.ensureActive()
                     val r = probe(host, port)
@@ -56,7 +55,7 @@ class PortScanner(
         }.awaitAll()
     }
 
-    suspend fun probe(host: InetAddress, port: Int): PortResult = withContext(Dispatchers.IO) {
+    suspend fun probe(host: InetAddress, port: Int): PortResult = withContext(NetIo) {
         val t0 = System.nanoTime()
         val s: Socket = factory.createSocket()
         try {

@@ -65,10 +65,10 @@ object Csv {
             it.security, if (it.wps) "ja" else "", if (it.connected) "ja" else "") })
 
     fun hosts(hosts: List<Host>, note: (Host) -> DeviceNote?) = table(
-        listOf("IP", "Name", "MAC", "Hersteller", "Typ", "Antwort ms", "NetBIOS", "Bonjour", "UPnP", "SNMP", "Dienste", "Notiz"),
+        listOf("IP", "Name", "MAC", "Hersteller", "Typ", "Antwort ms", "NetBIOS", "Bonjour", "UPnP", "SNMP", "Dienste", "Offene Ports", "Notiz"),
         hosts.map { h -> listOf(h.address, note(h)?.name?.ifEmpty { null } ?: h.displayName, h.mac, h.vendor, h.type.label, h.millis, h.netbios, h.mdns,
             listOf(h.upnpName, h.upnpModel).filter { it.isNotEmpty() }.joinToString(" "), listOf(h.snmpName, h.snmpDescr).filter { it.isNotEmpty() }.joinToString(" "),
-            h.services.filter { it.type != "_device-info._tcp" }.joinToString(", ") { it.label }, note(h)?.note ?: "") })
+            h.services.filter { it.type != "_device-info._tcp" }.joinToString(", ") { it.label }, h.openPorts.joinToString(" "), note(h)?.note ?: "") })
 
     fun ports(target: String, results: List<PortResult>) = table(listOf("Ziel", "Port", "Dienst", "Antwort ms", "Banner"),
         results.map { listOf(target, it.port, it.service, it.millis, it.banner) })

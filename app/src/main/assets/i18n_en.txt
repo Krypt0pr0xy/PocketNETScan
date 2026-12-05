@@ -11,6 +11,7 @@ Bereich zu groß ({0} Adressen). Höchstens {1}, z. B. /20.	Range too large ({0}
 Ping und TCP	Ping and TCP
 NetBIOS, mDNS, UPnP, SNMP, ARP	NetBIOS, mDNS, UPnP, SNMP, ARP
 Namen	Names
+Namen und offene Ports	Names and open ports
 Ungültige Portliste. Beispiel: 22,80,443,8000-8100	Invalid port list. Example: 22,80,443,8000-8100
 Bitte ein Ziel eingeben (IP-Adresse oder Name).	Please enter a target (IP address or name).
 Name nicht gefunden: {0}	Name not found: {0}
@@ -85,6 +86,16 @@ Kein Treiber für %04x:%04x	No driver for %04x:%04x
 USB-Gerät lässt sich nicht öffnen	Cannot open the USB device
 CDC-ACM	CDC-ACM
 Neuer Host-Schlüssel gespeichert:\n	New host key saved:\n
+Suche Update …	Checking for update …
+Nach Updates suchen	Check for updates
+Update verfügbar	Update available
+Version {0} ist verfügbar.	Version {0} is available.
+Installieren	Install
+Später	Later
+Update wird geladen	Downloading update
+Kein Update	No update
+Die installierte Version ist aktuell.	The installed version is up to date.
+Update fehlgeschlagen	Update failed
 Plan {0}	Plan {0}
 Ein Plan mit diesem Namen existiert schon.	A plan with this name already exists.
 Ziehe mit dem Finger diagonal, um einen Raum zu zeichnen.	Drag diagonally with your finger to draw a room.
@@ -202,13 +213,16 @@ USB-Geräte	USB devices
 Geräte im Netz suchen	Find devices on the network
 Bereich	Range
 Stopp	Stop
-Scan starten	Start scan
+Scannen	Scan
 {0} / {1} geprüft · {2} gefunden	{0} / {1} checked · {2} found
 {0} · {1} gefunden	{0} · {1} found
 {0} Geräte gefunden	{0} devices found
 über {0}	via {0}
 MAC-Adressen: Dieses Android lässt Apps die ARP-Tabelle nicht lesen. MACs kommen hier nur von Windows-PCs und NAS (NetBIOS). Vollständiger ARP-Scan: USB-Adapter im Tab LAN übernehmen.	MAC addresses: this Android does not let apps read the ARP table. MACs only come from Windows PCs and NAS here (NetBIOS). Full ARP scan: take over a USB adapter in the LAN tab.
 Nur Netze scannen, für die du berechtigt bist.	Only scan networks you are authorised to scan.
+Geräte ({0})	Devices ({0})
+Schnittstelle	Interface
+Verbindung	Link
 {0} Mbit/s · Kanal {1}	{0} Mbit/s · channel {1}
 Netz	Network
 {0} ({1} Adressen)	{0} ({1} addresses)
@@ -216,7 +230,7 @@ DHCP-Server	DHCP-Server
 IPv6 lokal	IPv6 local
 Hinweis: Android erlaubt am USB-LAN-Adapter nur DHCP. Für feste IP, VLAN und LLDP den Adapter im Tab LAN übernehmen.	Note: Android only allows DHCP on a USB LAN adapter. For static IP, VLAN and LLDP take over the adapter in the LAN tab.
 dieses Handy	this phone
-private (zufällige) MAC	private (random) MAC
+private MAC	private MAC
 Gefunden per	Found by
 TCP-Port {0} {1}	TCP port {0} {1}
 Typ	Type
@@ -231,10 +245,12 @@ Apple-Modell	Apple model
 SNMP-Name	SNMP name
 SNMP-System	SNMP-System
 Standort	Location
+Offene Ports	Open ports
 Dienste (Bonjour)	Services (Bonjour)
 Eigener Name	Own name
 Notiz	Note
 Merken	Save
+Alles kopieren	Copy all
 Ping	Ping
 Web	Web
 SNMP-Ports	SNMP ports
@@ -244,8 +260,21 @@ MTU	MTU
 Bonjour	Bonjour
 NetBIOS	NetBIOS
 UPnP	UPnP
+Weniger	Less
+Details	Details
+Kopiert	Copied
+Kopieren	Copy
+Keine App für {0} installiert	No app installed for {0}
+Standard	Standard
+Kontrast	Contrast
+Feuilleton	Feuilleton
+Magazin	Magazine
+Terminal	Terminal
+Hell	Light
+Dunkel	Dark
 Portscanner	Port scanner
 Ziel (IP oder Name)	Target (IP or name)
+Scan starten	Start scan
 {0} offen	{0} open
 {0} geschlossen	{0} closed
 {0} gefiltert	{0} filtered
@@ -257,7 +286,6 @@ Der Standort ist ausgeschaltet. Ohne Standort liefert Android keine WLAN-Liste.	
 Standort einschalten	Turn on location
 WLAN ist ausgeschaltet.	Wi-Fi is off.
 Scanne …	Scanning …
-Scannen	Scan
 Auto	Auto
 {0} Netze	{0} networks
 vor {0} s	{0} s ago
@@ -273,7 +301,6 @@ Kanal {0} · {1} · {2} MHz	Channel {0} · {1} · {2} MHz
 Frequenz	Frequency
 {0} MHz (Mitte {1} MHz)	{0} MHz (centre {1} MHz)
 Kanalbreite	Channel width
-Standard	Standard
 Signal	Signal
 {0} dBm · {1} %	{0} dBm · {1} %
 Sicherheit	Security
@@ -371,6 +398,7 @@ Netzwerkbericht	Network report
 Bericht als PDF	Report as PDF
 Der Bericht enthält die Netzwerke des Handys, LAN-Adapter mit Switch-Port, den letzten Netzwerk- und Portscan und die WLAN-Liste.	The report contains the phone's networks, LAN adapters with switch port, the last network and port scan and the Wi-Fi list.
 Sprache	Language
+Design	Theme
 Über	About
 Netzwerk-Werkzeugkasten für Systemtechniker: WLAN, Netzwerk- und Portscan, eigener USB-LAN-Treiber mit LLDP/CDP, VLAN und DHCP-Test, Konsole, Durchsatztest.	Network toolbox for system engineers: Wi-Fi, network and port scan, built-in USB LAN driver with LLDP/CDP, VLAN and DHCP test, console, throughput test.
 Internet wird nur für Werkzeuge benutzt, die es prüfen (Internet-Check: Cloudflare 1.1.1.1 und Google für Erreichbarkeit). Keine Werbung, keine Analyse, keine Daten an Dritte.	The internet is only used by tools that test it (internet check: Cloudflare 1.1.1.1 and Google for reachability). No ads, no analytics, no data to third parties.
@@ -632,6 +660,7 @@ Memcached	Memcached
 MongoDB	MongoDB
 Plex	Plex
 BACnet	BACnet
+FTP öffnen	Open FTP
 Router / Gateway	Router / gateway
 Switch / Access Point	Switch / access point
 Drucker	Printer
@@ -780,6 +809,7 @@ Profil	Profile
 LAN-Adapter: {0}	LAN adapter: {0}
 Treiber	Driver
 Geräte ({0}) im Bereich {1}	Devices ({0}) in range {1}
+Ports: {0}	Ports: {0}
 Offene Ports auf {0}	Open ports on {0}
 WLAN ({0} Netze)	Wi-Fi ({0} networks)
 Empfohlene Kanäle {0}: {1}	Recommended channels {0}: {1}
@@ -819,6 +849,7 @@ Suche doppelte Adressen …	Looking for duplicate addresses …
 100BASE-TX Halbduplex	100BASE-TX half duplex
 10BASE-T Vollduplex	10BASE-T full duplex
 10BASE-T Halbduplex	10BASE-T half duplex
+private (zufällige) MAC	private (random) MAC
 abgeschaltet	disabled
 aktiv	active
 1. Grundriss mit Linien zeichnen (Wände). 2. Im Modus „Messen“ an verschiedenen Stellen auf den Plan tippen – das Handy misst dort das verbundene WLAN. 3. Aus den Messungen entsteht eine Farbkarte der Signalstärke.	1. Draw the floor plan with lines (walls). 2. In "Measure" mode tap the plan at different spots – the phone measures the connected Wi-Fi there. 3. The measurements become a colour map of the signal strength.
@@ -873,3 +904,7 @@ unten	bottom
 IPv6-Adresse	IPv6 address
 Cloudflare IPv6	Cloudflare IPv6
 Google IPv6	Google IPv6
+Im Browser	Open in browser
+Freigaben	Shares
+Stream	Stream
+Remotedesktop	Remote desktop

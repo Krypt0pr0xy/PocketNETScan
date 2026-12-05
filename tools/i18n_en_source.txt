@@ -628,3 +628,40 @@ DHCPv6-Fehler: {0}	DHCPv6 error: {0}
 DHCPv6 läuft …	DHCPv6 running …
 Keine IPv6-Adresse am eigenen Adapter (kein Router-Angebot)	No IPv6 address on the own adapter (no router advertisement)
 Keine Antwort auf die Nachbar-Anfrage (NDP)	No answer to the neighbour solicitation (NDP)
+Geräte ({0})	Devices ({0})
+Weniger	Less
+Details	Details
+Schnittstelle	Interface
+Verbindung	Link
+private MAC	private MAC
+Namen und offene Ports	Names and open ports
+Offene Ports	Open ports
+Ports: {0}	Ports: {0}
+Kopiert	Copied
+Kopieren	Copy
+Alles kopieren	Copy all
+Im Browser	Open in browser
+FTP öffnen	Open FTP
+Freigaben	Shares
+Stream	Stream
+Remotedesktop	Remote desktop
+Keine App für {0} installiert	No app installed for {0}
+Design	Theme
+Standard	Standard
+Kontrast	Contrast
+Feuilleton	Feuilleton
+Magazin	Magazine
+Terminal	Terminal
+System	System
+Hell	Light
+Dunkel	Dark
+Suche Update …	Checking for update …
+Nach Updates suchen	Check for updates
+Update verfügbar	Update available
+Version {0} ist verfügbar.	Version {0} is available.
+Installieren	Install
+Später	Later
+Update wird geladen	Downloading update
+Kein Update	No update
+Die installierte Version ist aktuell.	The installed version is up to date.
+Update fehlgeschlagen	Update failed

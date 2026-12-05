@@ -177,24 +177,41 @@ class AppState(ctx: Context) {
             val svcRes = dnssd.await(); val snmpRes = snmp.await()
             // the ARP table is fullest right after all those packets
             val arp = kotlinx.coroutines.withContext(Dispatchers.IO) { Neighbors.read() }
-            val upnp = sdRes.mapNotNull { (ip, a) -> fetchUpnp(path, ip, a)?.let { ip to it } }.toMap()
+            // all descriptions at once (one after the other took 1.5 s per silent device)
+            val upnp = sdRes.map { (ip, a) -> async { fetchUpnp(path, ip, a)?.let { ip to it } } }.awaitAll().filterNotNull().toMap()
             val disc = Discovered(arp, nbRes, mdRes, sdRes, upnp, svcRes, snmpRes, link?.gateway)
             val merged = disc.merge(found.ifEmpty { _hostScan.value.hosts }, range, oui)
             _hostScan.update { it.copy(hosts = merged, arpReadable = arp != null, phase = tr("Namen")) }
 
-            // reverse DNS last, so the list shows up quickly
+            // reverse DNS and a quick check of common service ports last, so the list shows up quickly
+            _hostScan.update { it.copy(phase = tr("Namen und offene Ports")) }
             val sem = Semaphore(16)
-            merged.map { h ->
+            val names = merged.map { h ->
                 async {
                     sem.withPermit {
                         val n = HostScanner.reverseName(h.ip)
-                        if (n.isNotEmpty()) _hostScan.update { s -> s.copy(hosts = s.hosts.map { if (it.ip == h.ip) it.copy(name = n) else it }) }
+                        if (n.isNotEmpty()) updateHost(h.ip) { it.copy(name = n) }
                     }
                 }
-            }.awaitAll()
+            }
+            val portSem = Semaphore(16)   // 16 devices at a time, each with up to 16 parallel connects
+            val quick = PortScanner(factory = path.socketFactory, timeoutMs = 600, parallel = 16, grabBanner = false)
+            val ports = merged.map { h ->
+                async {
+                    portSem.withPermit {
+                        val open = quick.scan(Ipv4.toInet(h.ip), Ports.quick).filter { it.state == PortState.OPEN }.map { it.port }
+                        if (open.isNotEmpty()) updateHost(h.ip) { it.copy(openPorts = (it.openPorts + open).distinct().sorted()) }
+                    }
+                }
+            }
+            (names + ports).awaitAll()
             _hostScan.update { it.copy(running = false, phase = "", finishedAt = System.currentTimeMillis()) }
         }
     }
+
+    /** Changes one device of the scan result (no-op if it is not in the list). */
+    private fun updateHost(ip: Long, change: (Host) -> Host) =
+        _hostScan.update { s -> s.copy(hosts = s.hosts.map { if (it.ip == ip) change(it) else it }) }
 
     /** Reads the UPnP description, but only from the device that answered (no foreign hosts). */
     private suspend fun fetchUpnp(path: app.pocketnetscan.net.NetPath, ip: Long, a: Ssdp.Answer): Ssdp.Device? {
@@ -256,6 +273,8 @@ class AppState(ctx: Context) {
                 }
             }
             _portScan.update { it.copy(running = false) }
+            // remember the open ports on the device in the network list as well
+            Ipv4.of(addr)?.let { ip -> updateHost(ip) { h -> h.copy(openPorts = (h.openPorts + _portScan.value.results.map { it.port }).distinct().sorted()) } }
         }
     }
 

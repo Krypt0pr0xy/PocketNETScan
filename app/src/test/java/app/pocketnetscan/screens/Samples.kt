@@ -69,18 +69,19 @@ object Samples {
     fun network(a: AppState) {
         setFlow(a.networks, "_links") { listOf(wlan) }
         fun h(ip: String, ms: Long, by: FoundBy, type: DeviceType, mac: String, vendor: String, name: String = "", mdns: String = "",
-              netbios: String = "", upnp: String = "", services: List<MdnsService> = emptyList()) =
-            Host(Ipv4.parse(ip)!!, ms, by, mac = mac, vendor = vendor, name = name, mdns = mdns, netbios = netbios, upnpName = upnp, services = services, type = type)
+              netbios: String = "", upnp: String = "", services: List<MdnsService> = emptyList(), ports: List<Int> = emptyList()) =
+            Host(Ipv4.parse(ip)!!, ms, by, mac = mac, vendor = vendor, name = name, mdns = mdns, netbios = netbios, upnpName = upnp, services = services,
+                type = type, openPorts = ports)
         val hosts = listOf(
-            h("192.168.1.1", 2, FoundBy.PING, DeviceType.ROUTER, "3c:a6:2f:11:22:30", "AVM", name = "fritz.box", upnp = "FRITZ!Box 7590"),
-            h("192.168.1.10", 3, FoundBy.PING, DeviceType.NETWORK, "00:1d:aa:44:55:60", "Ubiquiti", name = "switch-og.fritz.box"),
+            h("192.168.1.1", 2, FoundBy.PING, DeviceType.ROUTER, "3c:a6:2f:11:22:30", "AVM", name = "fritz.box", upnp = "FRITZ!Box 7590", ports = listOf(21, 53, 80, 139, 443, 445, 5060, 8089)),
+            h("192.168.1.10", 3, FoundBy.PING, DeviceType.NETWORK, "00:1d:aa:44:55:60", "Ubiquiti", name = "switch-og.fritz.box", ports = listOf(22, 80, 443)),
             h("192.168.1.20", 5, FoundBy.MDNS, DeviceType.PRINTER, "f4:81:39:aa:bb:cd", "Canon", mdns = "Canon-MF.local",
-                services = listOf(MdnsService("_ipp._tcp", "Canon MF743C", 631))),
-            h("192.168.1.30", 4, FoundBy.PING, DeviceType.NAS, "00:11:32:ab:cd:ef", "Synology", mdns = "nas.local"),
-            h("192.168.1.42", 0, FoundBy.PING, DeviceType.PHONE, "02:00:00:00:00:00", "", name = "dieses Handy"),
-            h("192.168.1.51", 8, FoundBy.NETBIOS, DeviceType.WINDOWS, "a4:bb:6d:12:34:56", "Dell", netbios = "BUERO-PC01"),
+                services = listOf(MdnsService("_ipp._tcp", "Canon MF743C", 631)), ports = listOf(80, 443, 631, 9100)),
+            h("192.168.1.30", 4, FoundBy.PING, DeviceType.NAS, "00:11:32:ab:cd:ef", "Synology", mdns = "nas.local", ports = listOf(22, 80, 139, 443, 445, 548, 5000, 5001)),
+            h("192.168.1.42", 0, FoundBy.PING, DeviceType.PHONE, "02:00:00:00:00:00", "", name = "pixel-7.fritz.box"),
+            h("192.168.1.51", 8, FoundBy.NETBIOS, DeviceType.WINDOWS, "a4:bb:6d:12:34:56", "Dell", netbios = "BUERO-PC01", ports = listOf(139, 445, 3389)),
             h("192.168.1.60", 12, FoundBy.SSDP, DeviceType.MEDIA, "c8:d7:78:65:43:21", "Samsung", upnp = "[TV] Sitzungszimmer"),
-            h("192.168.1.71", 6, FoundBy.PING, DeviceType.CAMERA, "bc:ad:28:00:11:22", "Hikvision", name = "cam-eingang"),
+            h("192.168.1.71", 6, FoundBy.PING, DeviceType.CAMERA, "bc:ad:28:00:11:22", "Hikvision", name = "cam-eingang", ports = listOf(80, 554)),
         )
         setFlow(a, "_hostScan") { AppState.HostScan(range = "192.168.1.0/24", total = 254, done = 254, hosts = hosts, finishedAt = now) }
     }
