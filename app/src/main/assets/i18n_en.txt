@@ -12,9 +12,15 @@ Ping und TCP	Ping and TCP
 NetBIOS, mDNS, UPnP, SNMP, ARP	NetBIOS, mDNS, UPnP, SNMP, ARP
 Namen	Names
 Namen und offene Ports	Names and open ports
+Suche abgebrochen: {0}	Search stopped: {0}
 Ungültige Portliste. Beispiel: 22,80,443,8000-8100	Invalid port list. Example: 22,80,443,8000-8100
 Bitte ein Ziel eingeben (IP-Adresse oder Name).	Please enter a target (IP address or name).
 Name nicht gefunden: {0}	Name not found: {0}
+Die App ist abgestürzt	The app crashed
+Bitte diesen Bericht teilen, damit der Fehler behoben werden kann.	Please share this report so the bug can be fixed.
+Bericht teilen	Share report
+Teilen	Share
+Schließen	Close
 connect timed out	connect timed out
 Connection refused	Connection refused
 Connection reset	Connection reset
@@ -556,7 +562,6 @@ Zu klein – diagonal über die ganze Raumfläche ziehen.	Too small – drag dia
 Startpunkt gesetzt – jetzt die nächste Ecke antippen.	Start point set – now tap the next corner.
 Genauer auf eine Wand tippen.	Tap more precisely on a wall.
 {0} dB Dämpfung	{0} dB attenuation
-Schließen	Close
 Min {0} / Max {1} dBm · {2} Messungen · {3}	Min {0} / max {1} dBm · {2} samples · {3}
 Neu messen	Measure again
 Messe …	Measuring …
@@ -858,7 +863,6 @@ abgeschaltet	disabled
 aktiv	active
 1. Grundriss mit Linien zeichnen (Wände). 2. Im Modus „Messen“ an verschiedenen Stellen auf den Plan tippen – das Handy misst dort das verbundene WLAN. 3. Aus den Messungen entsteht eine Farbkarte der Signalstärke.	1. Draw the floor plan with lines (walls). 2. In "Measure" mode tap the plan at different spots – the phone measures the connected Wi-Fi there. 3. The measurements become a colour map of the signal strength.
 Öffnen	Open
-Teilen	Share
 Zeichnen	Draw
 Wand:	Wall:
 Linie ziehen = Wand. Enden rasten an bestehenden Wänden ein.	Drag a line = wall. Ends snap to existing walls.

@@ -70,6 +70,7 @@ enum class Tab(val label: String, val icon: ImageVector) {
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        CrashLog.install(this)
         enableEdgeToEdge()
         Themes.load(this)
         I18n.init(this)
@@ -88,6 +89,7 @@ class MainActivity : ComponentActivity() {
                 androidx.compose.foundation.layout.Box(Modifier.fillMaxSize().then(Modifier.background(C.bg))) {
                     androidx.compose.runtime.key(lang) { Main(app) }
                     UpdateCheck(auto = true)
+                    CrashDialog()
                 }
             }
         }

@@ -42,7 +42,7 @@ class AppState(ctx: Context) {
     private val appCtx: Context = ctx.applicationContext
     val wifi = WifiScanner(ctx)
     val networks = Networks(ctx)
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main + kotlinx.coroutines.CoroutineExceptionHandler { _, e -> android.util.Log.e("PocketNETScan", "background task", e) })
 
     /** USB adapters driven by the own driver (Phase 4). */
     val lan = app.pocketnetscan.usb.UsbNicManager(ctx.applicationContext)
@@ -157,6 +157,7 @@ class AppState(ctx: Context) {
         hostJob?.cancel()
         _hostScan.value = HostScan(running = true, phase = tr("Ping und TCP"), range = rangeText, total = range.count)
         hostJob = scope.launch {
+          try {
             val path = link?.path ?: app.pocketnetscan.net.DefaultPath
             val scanner = HostScanner(factory = path.socketFactory, prober = path.prober, iface = if (link?.ownPath == null) link?.netInterface else null)
             val found = scanner.scan(range) { done, h ->
@@ -206,6 +207,11 @@ class AppState(ctx: Context) {
             }
             (names + ports).awaitAll()
             _hostScan.update { it.copy(running = false, phase = "", finishedAt = System.currentTimeMillis()) }
+          } catch (e: kotlinx.coroutines.CancellationException) { throw e
+          } catch (e: Throwable) {
+            android.util.Log.e("PocketNETScan", "host scan", e)
+            _hostScan.update { it.copy(running = false, phase = "", error = tr("Suche abgebrochen: {0}", "${e.javaClass.simpleName}: ${e.message ?: ""}")) }
+          }
         }
     }
 

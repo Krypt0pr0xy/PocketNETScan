@@ -669,3 +669,7 @@ RTL8153: keine Hersteller-Konfiguration (nur ECM?)	RTL8153: no vendor configurat
  (RTL8153B)	 (RTL8153B)
  (RTL8153)	 (RTL8153)
 RTL8153: Chip-Version 0x%04x wird noch nicht unterstützt (RTL8152/8156?)	RTL8153: chip version 0x%04x is not supported yet (RTL8152/8156?)
+Die App ist abgestürzt	The app crashed
+Bitte diesen Bericht teilen, damit der Fehler behoben werden kann.	Please share this report so the bug can be fixed.
+Suche abgebrochen: {0}	Search stopped: {0}
+Bericht teilen	Share report
