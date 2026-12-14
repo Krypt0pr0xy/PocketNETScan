@@ -89,3 +89,35 @@ object Ax88179Format {
         return out
     }
 }
+
+/** Realtek RTL8152/8153 bulk formats (after the Linux r8152 driver): 24 byte RX descriptor, 8 byte TX descriptor. */
+object Rtl8153Format {
+    const val RX_DESC = 24
+    const val TX_DESC = 8
+    private const val TX_FS = 1L shl 31
+    private const val TX_LS = 1L shl 30
+
+    /** One bulk-in transfer: [descriptor][frame incl. 4 byte CRC], each next descriptor aligned to 8. */
+    fun parseRx(b: ByteArray, len: Int): List<ByteArray> {
+        val out = mutableListOf<ByteArray>()
+        var p = 0
+        while (p + RX_DESC <= len) {
+            val pktLen = (B.u32le(b, p) and 0x7FFF).toInt()
+            if (pktLen < 60) break
+            val start = p + RX_DESC
+            if (start + pktLen > len) break
+            out += b.copyOfRange(start, start + pktLen - 4)
+            p = (start + pktLen + 7) and 7.inv()
+        }
+        return out
+    }
+
+    /** First and last segment, frame length; short frames padded to 60 bytes. */
+    fun buildTx(frame: ByteArray): ByteArray {
+        val n = maxOf(frame.size, 60)
+        val out = ByteArray(TX_DESC + n)
+        B.put32le(out, 0, n.toLong() or TX_FS or TX_LS)
+        System.arraycopy(frame, 0, out, TX_DESC, frame.size)
+        return out
+    }
+}

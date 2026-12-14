@@ -75,7 +75,7 @@ Prüfungen: `junit:` = Testklasse in `app/src/test`, `host:` = Test in `tests/ru
 
 | Nr. | Funktion | Prüfung | Gerätetest |
 |---|---|---|---|
-| L-01 | Adapter übernehmen (Berechtigung, Treiber AX88179 / CDC-ECM / CDC-NCM), Freigeben, Abziehen | junit: UsbFormatTest | ja |
+| L-01 | Adapter übernehmen (Berechtigung, Treiber AX88179 / RTL8153 / CDC-ECM / CDC-NCM), Freigeben, Abziehen | junit: UsbFormatTest | ja |
 | L-02 | Eigener IP-Stack: ARP, IPv4 mit Fragmentierung, ICMP, UDP, TCP | junit: StackTest, KernelStackTest (gegen Linux) | ja |
 | L-03 | DHCP mit Verlängerung, feste IP mit Adressprüfung, Adresskonflikt-Warnung | junit: StackTest.dhcp*, .arpScanAndConflict, KernelStackTest.a_dhcp | ja |
 | L-04 | VLAN-Tag 802.1Q | junit: StackTest.vlanSeparates | ja |

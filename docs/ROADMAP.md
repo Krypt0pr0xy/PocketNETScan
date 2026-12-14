@@ -18,7 +18,7 @@ Grundsätze:
 | 1 | WLAN-Scanner, Netzwerkscanner, Portscanner; Geräte erkennen (NetBIOS, mDNS, SSDP, ARP-Tabelle, Hersteller), USB-Adapter-Info | ✅ 0.1.0–0.1.1, Gerätetest ok |
 | 2 | Werkzeuge: Ping/Dauer-Ping, Internet-Check, Traceroute, MTU, DNS, Web/TLS, Subnetz-Rechner, Wake-on-LAN (natives ICMP-Modul) | ✅ 0.2.0 |
 | 3 | Bonjour-Dienste, SNMP mit Switch-Port-Tabelle, Gerätetyp-Symbole, Hersteller der BSSIDs | ✅ 0.3.0 |
-| 4 | **Eigener USB-LAN-Treiber** (Tab LAN): AX88179/179B, CDC-ECM/NCM; eigener IP-Stack (ARP, IPv4 mit Fragmentierung, ICMP, UDP, TCP); DHCP/feste IP, VLAN, **LLDP/CDP**, DHCP-Test (Rogue-DHCP), ARP-Scan, doppelte IPs, Mitschnitt pcap, mehrere Adapter; alle Werkzeuge über den Adapter | ✅ 0.9.0 |
+| 4 | **Eigener USB-LAN-Treiber** (Tab LAN): AX88179/179B, Realtek RTL8153/8153B (ab 1.8.0), CDC-ECM/NCM; eigener IP-Stack (ARP, IPv4 mit Fragmentierung, ICMP, UDP, TCP); DHCP/feste IP, VLAN, **LLDP/CDP**, DHCP-Test (Rogue-DHCP), ARP-Scan, doppelte IPs, Mitschnitt pcap, mehrere Adapter; alle Werkzeuge über den Adapter | ✅ 0.9.0 |
 | 5 | **Konsole**: USB-Seriell (FTDI, CP210x, CH340, PL2303, CDC-ACM), SSH (JSch), Telnet; gespeicherte Verbindungen (Passwort im Android-Keystore verschlüsselt) | ✅ 0.9.0 |
 | 6 | **Durchsatz** kompatibel zu iperf3 (Client/Server, TCP); WLAN: Signalverlauf, Kanalempfehlung, „Signal verfolgen“ mit Ton | ✅ 0.9.0 |
 | 7 | **Berichte und Profile**: CSV, PDF-Bericht, Profile pro Kunde/Standort mit Gerätenotizen | ✅ 0.9.0 |

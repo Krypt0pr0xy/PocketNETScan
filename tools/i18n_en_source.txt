@@ -665,3 +665,7 @@ Update wird geladen	Downloading update
 Kein Update	No update
 Die installierte Version ist aktuell.	The installed version is up to date.
 Update fehlgeschlagen	Update failed
+RTL8153: keine Hersteller-Konfiguration (nur ECM?)	RTL8153: no vendor configuration (ECM only?)
+ (RTL8153B)	 (RTL8153B)
+ (RTL8153)	 (RTL8153)
+RTL8153: Chip-Version 0x%04x wird noch nicht unterstützt (RTL8152/8156?)	RTL8153: chip version 0x%04x is not supported yet (RTL8152/8156?)

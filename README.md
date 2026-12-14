@@ -26,7 +26,7 @@
 | 📶 **WLAN** | Alle Netze mit Signal, Kanal, Band, Breite, Standard, Verschlüsselung und Hersteller. Kanal-Grafik, Kanal-Empfehlung, Signalverlauf, *Signal verfolgen* mit Ton |
 | 🗺️ **Ausleuchtungskarte** | Grundriss in Metern (Räume, Wände, Türen, Materialien, Foto vom Fluchtplan als Vorlage), an Punkten messen, Farbkarte mit Wanddämpfung |
 | 🔎 **Netzwerkscan** | Geräte im Netz mit Name, MAC, Hersteller und Typ, dazu Bonjour, SNMP, UPnP, NetBIOS und eigene Notizen |
-| 🔌 **USB-LAN mit eigenem Treiber** | AX88179/179B und CDC-ECM/NCM mit eigenem IP-Stack (IPv4 und IPv6): DHCP oder feste IP, VLAN, LLDP/CDP-Switch-Port, DHCP-Test, ARP-Scan, doppelte IPs, pcap-Mitschnitt |
+| 🔌 **USB-LAN mit eigenem Treiber** | AX88179/179B, Realtek RTL8153/8153B und CDC-ECM/NCM mit eigenem IP-Stack (IPv4 und IPv6): DHCP oder feste IP, VLAN, LLDP/CDP-Switch-Port, DHCP-Test, ARP-Scan, doppelte IPs, pcap-Mitschnitt |
 | 🎯 **Portscan** | TCP-Ports mit Vorlagen, Dienstnamen und Bannern |
 | 🖥️ **Konsole** | USB-Seriell, SSH und Telnet für Switches und Router |
 | 🛠️ **Werkzeuge** | Ping, Internet-Check, Traceroute, MTU-Test, IPv6, iperf3 (Client und Server), DNS, Web/TLS, SNMP-Port-Tabelle, Subnetz-Rechner, Wake-on-LAN |
@@ -70,7 +70,7 @@ scripts/publish-apk.sh                # bauen, signieren und auf Branch apk ver�
 ```
 app/src/main/java/app/pocketnetscan/
   net/     WLAN, Netzwerke, Scanner, Erkennung, ICMP, DNS, Web/TLS, SNMP
-  usb/     USB-LAN-Treiber (AX88179, CDC-ECM/NCM)
+  usb/     USB-LAN-Treiber (AX88179, RTL8153, CDC-ECM/NCM)
   stack/   eigener IP-Stack (ARP, IPv4/IPv6, TCP, UDP, DHCP, LLDP/CDP)
   term/    Konsole (Seriell, SSH, Telnet)
   ui/      Bildschirme (Jetpack Compose), Designs

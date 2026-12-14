@@ -78,8 +78,12 @@ DHCP: kein Server antwortet (nochmals in 10 s)	DHCP: no server answers (retrying
 Feste Adresse gesetzt	Static address set
 Achtung: Adresse wird schon benutzt	Warning: the address is already in use
 Bulk-Endpunkte nicht gefunden	Bulk endpoints not found
+RTL8153: keine Hersteller-Konfiguration (nur ECM?)	RTL8153: no vendor configuration (ECM only?)
+ (RTL8153B)	 (RTL8153B)
+ (RTL8153)	 (RTL8153)
 CDC-NCM	CDC-NCM
 CDC-ECM	CDC-ECM
+RTL8153: Chip-Version 0x%04x wird noch nicht unterstützt (RTL8152/8156?)	RTL8153: chip version 0x%04x is not supported yet (RTL8152/8156?)
 Keine Berechtigung für den USB-Adapter	No permission for the USB adapter
 USB-Gerät	USB device
 Kein Treiber für %04x:%04x	No driver for %04x:%04x
