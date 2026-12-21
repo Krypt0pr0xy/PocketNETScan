@@ -28,6 +28,9 @@ enum class DeviceType(val label: String) {
             val snmp = h.snmpDescr.lowercase()
             val model = h.services.firstOrNull { it.type == "_device-info._tcp" }?.txt?.get("model")?.lowercase() ?: ""
             fun anyOf(list: List<String>, s: String) = list.any { s.contains(it) }
+            val names = "${h.displayName} ${h.name} ${h.netbios}".lowercase()
+            // Samba (Linux, NAS) answers NetBIOS too and calls itself "MacSamba" in _device-info
+            val samba = model.startsWith("macsamba") || "samba" in upnp || "samba" in snmp
 
             return when {
                 isGateway -> ROUTER
@@ -35,16 +38,20 @@ enum class DeviceType(val label: String) {
                     "access point", "fortigate", "lancom"), snmp) -> NETWORK
                 types.any { it in setOf("_ipp._tcp", "_ipps._tcp", "_printer._tcp", "_pdl-datastream._tcp", "_ipp-tls._tcp") } ||
                     h.probePort == 9100 || "printer" in upnp || "printer" in snmp || "jetdirect" in snmp -> PRINTER
-                anyOf(listOf("synology", "qnap", "diskstation", "nas", "truenas", "readynas"), upnp) || "_adisk._tcp" in types ||
+                anyOf(listOf("synology", "qnap", "diskstation", "nas", "truenas", "readynas", "zimaos", "zimacube", "unraid", "openmediavault"), upnp) ||
+                    "_adisk._tcp" in types || model.startsWith("timecapsule") || anyOf(listOf("zimaos", "truenas", "unraid"), names) ||
                     anyOf(nasVendors, v) -> NAS
                 "_axis-video._tcp" in types || anyOf(listOf("camera", "ipcam", "nvr", "hikvision", "dahua"), upnp) ||
                     anyOf(cameraVendors, v) -> CAMERA
-                model.startsWith("mac") || model.startsWith("imac") -> APPLE_COMPUTER
+                // Smart-Home devices by name (Shelly, Tasmota, ESPHome …) before NetBIOS: Shelly Gen3 answers NetBIOS as well
+                anyOf(listOf("shelly", "tasmota", "esphome", "sonoff", "tuya", "espressif", "wled", "hue-bridge", "philips-hue"), names) -> IOT
+                !samba && (model.startsWith("mac") || model.startsWith("imac")) -> APPLE_COMPUTER
                 model.startsWith("iphone") || model.startsWith("ipad") || "_apple-mobdev2._tcp" in types -> PHONE
                 types.any { it in setOf("_googlecast._tcp", "_airplay._tcp", "_raop._tcp", "_spotify-connect._tcp", "_sonos._tcp",
                     "_amzn-wplay._tcp", "_androidtvremote2._tcp", "_nvstream._tcp") } ||
                     anyOf(listOf("mediarenderer", "tv", "television", "chromecast", "sonos", "fire tv", "roku"), upnp) -> MEDIA
-                h.netbios.isNotEmpty() || h.probePort == 3389 || "windows" in snmp -> WINDOWS
+                (h.netbios.isNotEmpty() && !samba && "_ssh._tcp" !in types && 22 !in h.openPorts) || h.probePort == 3389 ||
+                    3389 in h.openPorts || "windows" in snmp -> WINDOWS
                 types.any { it in setOf("_hap._tcp", "_hap._udp", "_matter._tcp", "_hue._tcp", "_shelly._tcp", "_esphomelib._tcp",
                     "_home-assistant._tcp", "_mqtt._tcp") } || anyOf(iotVendors, v) -> IOT
                 anyOf(networkVendors, v) || anyOf(listOf("router", "gateway", "fritz!box", "access point"), upnp) -> NETWORK
@@ -52,7 +59,7 @@ enum class DeviceType(val label: String) {
                 h.randomMac || "_companion-link._tcp" in types -> PHONE
                 anyOf(mediaVendors, v) -> MEDIA
                 anyOf(printerVendors, v) -> PRINTER   // weak hint: only when no service or port said otherwise
-                "_ssh._tcp" in types || "_workstation._tcp" in types || h.probePort == 22 || "linux" in snmp ||
+                samba || "_ssh._tcp" in types || "_workstation._tcp" in types || h.probePort == 22 || 22 in h.openPorts || "linux" in snmp ||
                     v.contains("raspberry") || v.contains("super micro") || v.contains("dell") -> SERVER
                 else -> UNKNOWN
             }

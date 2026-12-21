@@ -363,7 +363,8 @@ private fun HopRow(h: Hop) {
                 Text(h.fromText.ifEmpty { "* * *" }, color = if (h.fromText.isNotEmpty()) C.text else C.dim, fontFamily = Mono, fontSize = if (':' in h.fromText) 12.sp else 14.sp)
                 if (h.name.isNotEmpty()) Text(h.name, color = C.dim, fontSize = 12.sp)
             }
-            Text(h.answers.joinToString("  ") { if (it.status == IcmpResult.Status.TIMEOUT || it.rttUs == 0) "*" else "%.1f".format(it.ms) } + " ms",
+            Text(h.answers.joinToString("  ") { if (it.status == IcmpResult.Status.TIMEOUT || it.rttUs == 0) "*" else "%.1f".format(it.ms) } +
+                if (h.answers.any { it.status != IcmpResult.Status.TIMEOUT && it.rttUs != 0 }) " ms" else "",
                 color = C.dim, fontFamily = Mono, fontSize = 12.sp)
         }
     }

@@ -248,7 +248,9 @@ private fun HostRow(h: Host, link: NetLink?, open: Boolean, first: Boolean, last
                         if (link?.dns?.contains(h.address) == true) Tag("DNS", C.mid)
                     }
                     val vendor = h.vendor.ifEmpty { if (h.randomMac) tr("private MAC") else "" }
-                    val sub = listOf(if (title.isEmpty() && !known) "" else h.address, vendor, h.upnpModel, h.appleModel)
+                    // "IceWhale · IceWhale ZimaCube" → "IceWhale · ZimaCube"
+                    val model = if (vendor.isNotEmpty() && h.upnpModel.startsWith(vendor, true)) h.upnpModel.substring(vendor.length).trim() else h.upnpModel
+                    val sub = listOf(if (title.isEmpty() && !known) "" else h.address, vendor, model, h.appleModel)
                         .filter { it.isNotEmpty() }.distinct().joinToString(" · ")
                     if (sub.isNotEmpty()) Text(sub, color = C.dim, fontSize = 12.sp)
                     if (note?.note?.isNotEmpty() == true) Text(note.note, color = C.warm, fontSize = 12.sp)

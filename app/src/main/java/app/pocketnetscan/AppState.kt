@@ -217,7 +217,10 @@ class AppState(ctx: Context) {
 
     /** Changes one device of the scan result (no-op if it is not in the list). */
     private fun updateHost(ip: Long, change: (Host) -> Host) =
-        _hostScan.update { s -> s.copy(hosts = s.hosts.map { if (it.ip == ip) change(it) else it }) }
+        _hostScan.update { s -> s.copy(hosts = s.hosts.map { h ->
+            if (h.ip != ip) h
+            else change(h).let { n -> n.copy(type = app.pocketnetscan.net.DeviceType.guess(n, h.type == app.pocketnetscan.net.DeviceType.ROUTER)) }
+        }) }
 
     /** Reads the UPnP description, but only from the device that answered (no foreign hosts). */
     private suspend fun fetchUpnp(path: app.pocketnetscan.net.NetPath, ip: Long, a: Ssdp.Answer): Ssdp.Device? {

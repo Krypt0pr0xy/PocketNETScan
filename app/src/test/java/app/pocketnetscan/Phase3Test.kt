@@ -257,6 +257,19 @@ class DeviceTypeTest {
         assertEquals("MacBookPro18,3", mac.appleModel)
     }
 
+    /** Cases from the device test 21.12.2026: Shelly Gen3, ZimaOS and a Linux Samba server all answer NetBIOS. */
+    @Test fun netbiosIsNotAlwaysWindows() {
+        assertEquals(DeviceType.IOT, DeviceType.guess(h(netbios = "SHELLY1PMMINIG3")))
+        assertEquals(DeviceType.IOT, DeviceType.guess(Host(ip, 1, FoundBy.MDNS, mdns = "Shelly1PMMiniG3-48F6EEBB0634.local")))
+        val zima = Host(ip, 1, FoundBy.PING, netbios = "ZIMAOS", upnpModel = "IceWhale Technology ZimaCube ZimaOS v1.6.2",
+            services = listOf(MdnsService("_device-info._tcp", "ZIMAOS", txt = mapOf("model" to "TimeCapsule6,106"))))
+        assertEquals(DeviceType.NAS, DeviceType.guess(zima))
+        val samba = Host(ip, 1, FoundBy.PING, netbios = "CLAUDEWORKSPACE", openPorts = listOf(22, 445),
+            services = listOf(MdnsService("_device-info._tcp", "claudeWorkspace", txt = mapOf("model" to "MacSamba"))))
+        assertEquals(DeviceType.SERVER, DeviceType.guess(samba))
+        assertEquals(DeviceType.WINDOWS, DeviceType.guess(Host(ip, 1, FoundBy.PING, netbios = "DESKTOP-1", openPorts = listOf(445, 3389))))
+    }
+
     @Test fun mergeSetsTypeAndSnmp() {
         val oui = File("src/main/assets/oui.txt.gz").inputStream().use { Oui.load(it) }
         val sw = Ipv4.parse("192.168.1.2")!!
