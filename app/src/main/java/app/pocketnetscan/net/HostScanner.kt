@@ -62,7 +62,21 @@ data class Host(
         .ifEmpty { services.firstOrNull { it.type != "_device-info._tcp" }?.instance ?: "" }.ifEmpty { name }
 
     /** Apple model from mDNS device-info ("MacBookPro18,3"), else "". */
-    val appleModel: String get() = services.firstOrNull { it.type == "_device-info._tcp" }?.txt?.get("model") ?: ""
+    val appleModel: String get() = services.firstOrNull { it.type == "_device-info._tcp" }?.txt?.get("model")
+        ?.takeIf { !it.startsWith("MacSamba") && !it.startsWith("TimeCapsule") }
+        ?: services.firstOrNull { it.type == "_airplay._tcp" || it.type == "_raop._tcp" }?.txt?.let { it["model"] ?: it["am"] }
+            ?.takeIf { APPLE_MODEL.containsMatchIn(it) } ?: ""
+
+    /** Apple computer, phone or tablet (not just something that speaks AirPlay, like a TV or speaker). */
+    val isApple: Boolean get() = appleModel.isNotEmpty() || "_companion-link._tcp" in services.map { it.type } ||
+        APPLE_NAME.containsMatchIn("$mdns $netbios $name") || vendor.lowercase().startsWith("apple")
+
+    val isSynology: Boolean get() = "synology" in "$vendor $upnpModel $upnpName $server".lowercase() || "_synology" in services.joinToString { it.type }
+
+    companion object {
+        private val APPLE_MODEL = Regex("^(Mac|MacBook|iMac|Macmini|MacPro|iPhone|iPad|iPod|AppleTV|AudioAccessory)", RegexOption.IGNORE_CASE)
+        private val APPLE_NAME = Regex("(macbook|imac|mac-?mini|mac-?pro|mac-?studio|iphone|ipad)", RegexOption.IGNORE_CASE)
+    }
 
     /** Every source that knows this host. */
     val sources: List<FoundBy> get() = buildList {

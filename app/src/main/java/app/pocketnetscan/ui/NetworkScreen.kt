@@ -258,12 +258,12 @@ private fun HostRow(h: Host, link: NetLink?, open: Boolean, first: Boolean, last
                     if (h.openPorts.isNotEmpty()) {
                         Spacer(Modifier.height(4.dp))
                         // one tag per service (139 and 445 are both "SMB")
-                        val tags = h.openPorts.groupBy { p -> Ports.short(p) { tr(it) } }   // label -> its ports
+                        val tags = h.openPorts.groupBy { p -> Ports.short(p, h) { tr(it) } }   // label -> its ports
                         val labels = tags.keys.toList()
                         ChipRow(spacing = 4.dp) {
                             // a tap on a tag opens the service (web page, SSH …) directly
                             for (l in labels.take(MAX_PORT_TAGS)) {
-                                val act = tags.getValue(l).firstNotNullOfOrNull { Ports.action(it, h.address) }
+                                val act = tags.getValue(l).firstNotNullOfOrNull { Ports.action(it, h.address, h) }
                                 Box(if (act != null) Modifier.clip(RoundedCornerShape(4.dp)).clickable { runAction(act) } else Modifier) { Tag(l, C.accent, 10.sp) }
                             }
                             if (labels.size > MAX_PORT_TAGS) Tag("+${labels.size - MAX_PORT_TAGS}", fontSize = 10.sp)
@@ -299,8 +299,8 @@ private fun HostRow(h: Host, link: NetLink?, open: Boolean, first: Boolean, last
                     Text(tr("Offene Ports"), color = C.dim, fontSize = 12.sp)
                     for (p in h.openPorts) Row(verticalAlignment = Alignment.CenterVertically) {
                         Text("$p", Modifier.width(56.dp), color = C.text, fontSize = 13.sp, fontFamily = Mono)
-                        Text(tr(Ports.name(p)), Modifier.weight(1f), color = C.text, fontSize = 13.sp)
-                        Ports.action(p, h.address)?.let { act -> TextButton({ runAction(act) }) { Text(tr(act.label)) } }
+                        Text(tr(Ports.name(p, h)), Modifier.weight(1f), color = C.text, fontSize = 13.sp)
+                        Ports.action(p, h.address, h)?.let { act -> TextButton({ runAction(act) }) { Text(tr(act.label)) } }
                     }
                 }
                 val svc = h.services.filter { it.type != "_device-info._tcp" }
@@ -345,7 +345,7 @@ private fun deviceSummary(h: Host, note: app.pocketnetscan.data.DeviceNote?): St
     if (h.type != DeviceType.UNKNOWN) add(tr("Typ") + ": " + tr(h.type.label))
     if (h.name.isNotEmpty()) add("DNS: ${h.name}")
     if (h.upnpModel.isNotEmpty()) add(tr("Modell") + ": " + h.upnpModel)
-    if (h.openPorts.isNotEmpty()) add(tr("Offene Ports") + ": " + h.openPorts.joinToString(", ") { "$it ${tr(Ports.name(it))}".trim() })
+    if (h.openPorts.isNotEmpty()) add(tr("Offene Ports") + ": " + h.openPorts.joinToString(", ") { "$it ${tr(Ports.name(it, h))}".trim() })
     note?.note?.takeIf { it.isNotEmpty() }?.let { add(tr("Notiz") + ": " + it) }
 }.distinct().joinToString("\n")
 

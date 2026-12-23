@@ -585,6 +585,11 @@ Häufige Ports	Common ports
 Windows	Windows
 Netzwerkgeräte	Network devices
 Alle (1–65535)	All (1–65535)
+AirPlay	AirPlay
+Synology DSM	Synology DSM
+Synology HTTPS	Synology HTTPS
+HTTPS (alt)	HTTPS (alt)
+Web/UPnP	Web/UPnP
 FTP-Daten	FTP data
 FTP	FTP
 SSH	SSH
@@ -638,10 +643,8 @@ iSCSI	iSCSI
 MySQL	MySQL
 RDP	RDP
 STUN	STUN
-HTTPS (alt)	HTTPS (alt)
 OPC UA	OPC UA
-UPnP/Synology	UPnP/Synology
-Synology HTTPS	Synology HTTPS
+Web/UPnP (Synology DSM, AirPlay am Mac)	Web/UPnP (Synology DSM, AirPlay on a Mac)
 SIP	SIP
 SIP-TLS	SIP-TLS
 mDNS	mDNS
@@ -682,6 +685,7 @@ Handy / Tablet	Phone / tablet
 Smart Home	Smart Home
 Linux / Server	Linux / server
 Virtuelle Maschine	Virtual machine
+MacBook-Air-von-…	MacBook-Air-von-…
 privat (RFC 1918)	private (RFC 1918)
 Carrier-NAT (RFC 6598)	Carrier-NAT (RFC 6598)
 Loopback	Loopback
@@ -700,7 +704,6 @@ Drucker (LPD)	Printer (LPD)
 Drucker (RAW 9100)	Printer (RAW 9100)
 Scanner	Scanner
 Scanner (eSCL)	Scanner (eSCL)
-AirPlay	AirPlay
 AirPlay-Audio	AirPlay-Audio
 Chromecast	Chromecast
 Spotify Connect	Spotify Connect

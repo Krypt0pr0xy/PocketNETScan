@@ -673,3 +673,4 @@ Die App ist abgestürzt	The app crashed
 Bitte diesen Bericht teilen, damit der Fehler behoben werden kann.	Please share this report so the bug can be fixed.
 Suche abgebrochen: {0}	Search stopped: {0}
 Bericht teilen	Share report
+Web/UPnP (Synology DSM, AirPlay am Mac)	Web/UPnP (Synology DSM, AirPlay on a Mac)

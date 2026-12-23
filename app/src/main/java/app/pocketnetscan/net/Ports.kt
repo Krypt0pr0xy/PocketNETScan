@@ -13,7 +13,7 @@ object Ports {
         1194 to "OpenVPN", 1433 to "MS-SQL", 1521 to "Oracle", 1723 to "PPTP", 1883 to "MQTT",
         1900 to "SSDP/UPnP", 2049 to "NFS", 2222 to "SSH (alt)", 2375 to "Docker", 2376 to "Docker TLS",
         3000 to "HTTP (Dev/Grafana)", 3128 to "Proxy", 3260 to "iSCSI", 3306 to "MySQL", 3389 to "RDP",
-        3478 to "STUN", 4443 to "HTTPS (alt)", 4840 to "OPC UA", 5000 to "UPnP/Synology",
+        3478 to "STUN", 4443 to "HTTPS (alt)", 4840 to "OPC UA", 5000 to "Web/UPnP (Synology DSM, AirPlay am Mac)",
         5001 to "Synology HTTPS", 5060 to "SIP", 5061 to "SIP-TLS", 5353 to "mDNS", 5432 to "PostgreSQL",
         5671 to "AMQPS", 5672 to "AMQP", 5900 to "VNC", 5985 to "WinRM", 5986 to "WinRM HTTPS",
         6379 to "Redis", 6443 to "Kubernetes", 6667 to "IRC", 7547 to "TR-069", 8000 to "HTTP (alt)",
@@ -25,6 +25,28 @@ object Ports {
     )
 
     fun name(port: Int): String = names[port] ?: ""
+
+    /**
+     * Name of a port on a known device: 5000/7000 is AirPlay on Macs (macOS AirPlay receiver),
+     * 5000/5001 the web interface on a Synology, else the generic name.
+     */
+    fun name(port: Int, h: Host?): String = when {
+        h == null -> name(port)
+        port in setOf(5000, 7000) && h.isApple -> "AirPlay"
+        port == 5000 && h.isSynology -> "Synology DSM"
+        port == 5001 && h.isSynology -> "Synology HTTPS"
+        port == 5001 -> "HTTPS (alt)"
+        port == 5000 -> "Web/UPnP"
+        else -> name(port)
+    }
+
+    /** Short tag for a port on a known device (see [name] with host). */
+    fun short(port: Int, h: Host?, translate: (String) -> String = { it }): String =
+        name(port, h).takeIf { it.isNotEmpty() }?.let(translate)?.substringBefore(" (")?.substringAfterLast('/')?.takeIf { it.length <= 12 } ?: port.toString()
+
+    /** Like [action], but nothing to open for AirPlay on a Mac. */
+    fun action(port: Int, host: String, h: Host?): Action? =
+        if (h != null && port in setOf(5000, 7000) && h.isApple) null else action(port, host)
 
     /**
      * Service ports checked on every device after the network scan, so the device list shows what

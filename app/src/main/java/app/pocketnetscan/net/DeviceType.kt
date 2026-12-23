@@ -30,6 +30,7 @@ enum class DeviceType(val label: String) {
             fun anyOf(list: List<String>, s: String) = list.any { s.contains(it) }
             val names = "${h.displayName} ${h.name} ${h.netbios}".lowercase()
             // Samba (Linux, NAS) answers NetBIOS too and calls itself "MacSamba" in _device-info
+            val apple = h.appleModel.lowercase()
             val samba = model.startsWith("macsamba") || "samba" in upnp || "samba" in snmp
 
             return when {
@@ -45,8 +46,12 @@ enum class DeviceType(val label: String) {
                     anyOf(cameraVendors, v) -> CAMERA
                 // Smart-Home devices by name (Shelly, Tasmota, ESPHome …) before NetBIOS: Shelly Gen3 answers NetBIOS as well
                 anyOf(listOf("shelly", "tasmota", "esphome", "sonoff", "tuya", "espressif", "wled", "hue-bridge", "philips-hue"), names) -> IOT
-                !samba && (model.startsWith("mac") || model.startsWith("imac")) -> APPLE_COMPUTER
-                model.startsWith("iphone") || model.startsWith("ipad") || "_apple-mobdev2._tcp" in types -> PHONE
+                // Apple: model from _device-info or AirPlay, else the Bonjour name ("MacBook-Air-von-…") – before MEDIA,
+                // because every Mac offers AirPlay
+                apple.startsWith("appletv") || apple.startsWith("audioaccessory") -> MEDIA
+                apple.startsWith("iphone") || apple.startsWith("ipad") || apple.startsWith("ipod") || "_apple-mobdev2._tcp" in types ||
+                    Regex("iphone|ipad").containsMatchIn(names) -> PHONE
+                apple.isNotEmpty() || Regex("macbook|imac|mac-?mini|mac-?pro|mac-?studio").containsMatchIn(names) -> APPLE_COMPUTER
                 types.any { it in setOf("_googlecast._tcp", "_airplay._tcp", "_raop._tcp", "_spotify-connect._tcp", "_sonos._tcp",
                     "_amzn-wplay._tcp", "_androidtvremote2._tcp", "_nvstream._tcp") } ||
                     anyOf(listOf("mediarenderer", "tv", "television", "chromecast", "sonos", "fire tv", "roku"), upnp) -> MEDIA

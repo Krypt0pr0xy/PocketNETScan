@@ -270,6 +270,25 @@ class DeviceTypeTest {
         assertEquals(DeviceType.WINDOWS, DeviceType.guess(Host(ip, 1, FoundBy.PING, netbios = "DESKTOP-1", openPorts = listOf(445, 3389))))
     }
 
+    /** Report 23.12.2026: a MacBook (AirPlay receiver on port 5000) was shown as "TV" with a "Synology" tag. */
+    @Test fun macWithAirPlayIsNoTvAndNoSynology() {
+        val mac = Host(ip, 1, FoundBy.MDNS, mdns = "MacBook-Air-von-Test.local", openPorts = listOf(5000),
+            services = listOf(MdnsService("_airplay._tcp", "MacBook Air von Test"), MdnsService("_raop._tcp", "x@MacBook Air")))
+        assertEquals(DeviceType.APPLE_COMPUTER, DeviceType.guess(mac))
+        assertEquals("AirPlay", app.pocketnetscan.net.Ports.name(5000, mac))
+        assertEquals("AirPlay", app.pocketnetscan.net.Ports.short(5000, mac))
+        assertEquals(null, app.pocketnetscan.net.Ports.action(5000, "192.168.1.50", mac))
+        val byModel = Host(ip, 1, FoundBy.MDNS, services = listOf(MdnsService("_airplay._tcp", "Wohnzimmer", txt = mapOf("model" to "Mac14,2"))))
+        assertEquals(DeviceType.APPLE_COMPUTER, DeviceType.guess(byModel))
+        val tv = Host(ip, 1, FoundBy.MDNS, services = listOf(MdnsService("_airplay._tcp", "TV", txt = mapOf("model" to "AppleTV11,1"))))
+        assertEquals(DeviceType.MEDIA, DeviceType.guess(tv))
+        val lgTv = Host(ip, 1, FoundBy.MDNS, services = listOf(MdnsService("_airplay._tcp", "LG webOS TV", txt = mapOf("model" to "OLED55"))))
+        assertEquals(DeviceType.MEDIA, DeviceType.guess(lgTv))
+        val syno = Host(ip, 1, FoundBy.PING, vendor = "Synology Incorporated", openPorts = listOf(5000, 5001))
+        assertEquals("Synology DSM", app.pocketnetscan.net.Ports.name(5000, syno))
+        assertEquals("Web/UPnP", app.pocketnetscan.net.Ports.name(5000, Host(ip, 1, FoundBy.PING)))
+    }
+
     @Test fun mergeSetsTypeAndSnmp() {
         val oui = File("src/main/assets/oui.txt.gz").inputStream().use { Oui.load(it) }
         val sw = Ipv4.parse("192.168.1.2")!!

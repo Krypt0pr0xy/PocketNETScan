@@ -92,7 +92,7 @@ object Report {
             for (h in hs.hosts) {
                 val note = profile?.noteFor(h)
                 w.line("%-15s %-17s %s".format(h.address, h.mac, listOf(note?.name ?: h.displayName, h.vendor, h.type.label).filter { it.isNotEmpty() }.joinToString(" · ")), monospace = true)
-                if (h.openPorts.isNotEmpty()) w.line("    " + tr("Ports: {0}", h.openPorts.joinToString(", ") { "$it ${Ports.short(it) { s -> tr(s) }}".trim() }), monospace = true)
+                if (h.openPorts.isNotEmpty()) w.line("    " + tr("Ports: {0}", h.openPorts.joinToString(", ") { "$it ${Ports.short(it, h) { s -> tr(s) }}".trim() }), monospace = true)
                 if (note != null && note.note.isNotEmpty()) w.line("    ${note.note}", monospace = true)
             }
         }
