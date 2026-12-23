@@ -29,7 +29,7 @@
 | 🔌 **USB-LAN mit eigenem Treiber** | AX88179/179B, Realtek RTL8153/8153B und CDC-ECM/NCM mit eigenem IP-Stack (IPv4 und IPv6): DHCP oder feste IP, VLAN, LLDP/CDP-Switch-Port, DHCP-Test, ARP-Scan, doppelte IPs, pcap-Mitschnitt |
 | 🎯 **Portscan** | TCP-Ports mit Vorlagen, Dienstnamen und Bannern |
 | 🖥️ **Konsole** | USB-Seriell, SSH und Telnet für Switches und Router |
-| 🛠️ **Werkzeuge** | Ping, Internet-Check, Netz-Sicherheit, Traceroute, MTU-Test, IPv6, iperf3 (Client und Server), DNS, Web/TLS, SNMP-Port-Tabelle, Subnetz-Rechner, Wake-on-LAN |
+| 🛠️ **Werkzeuge** | Netzwerk komplett testen (mit Bericht), Speedtest, Ping, Internet-Check, Netz-Sicherheit, Traceroute, MTU-Test, IPv6, iperf3 (Client und Server), DNS, Web/TLS, SNMP-Port-Tabelle, Subnetz-Rechner, Wake-on-LAN |
 | 📋 **Profile und Berichte** | Profile pro Kunde oder Standort, Export als CSV und PDF |
 | 🎨 **5 Designs** | Standard, Kontrast, Feuilleton, Magazin, Terminal, jeweils hell und dunkel, gleich wie in allen Pocket-Apps |
 | ⬆️ **Update in der App** | *⚙ → Nach Updates suchen* lädt die neue Version direkt herunter |

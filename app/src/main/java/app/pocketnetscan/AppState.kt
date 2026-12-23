@@ -54,6 +54,7 @@ class AppState(ctx: Context) {
     /** Diagnostic tools (ping, traceroute, DNS …). */
     val tools by lazy { app.pocketnetscan.tools.Tools(this, appCtx) }
     val lanTools by lazy { app.pocketnetscan.tools.LanTools(this) }
+    val checkup by lazy { app.pocketnetscan.tools.Checkup(this, appCtx) }
     val console by lazy { app.pocketnetscan.term.Console(appCtx) }
     val heatmap by lazy { app.pocketnetscan.ui.HeatmapController(appCtx) }
 

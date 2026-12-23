@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.sp
 import app.pocketnetscan.AppState
 import app.pocketnetscan.Tab
 import app.pocketnetscan.net.Ipv4
+import app.pocketnetscan.net.Mac
 import app.pocketnetscan.stack.Dhcp
 import app.pocketnetscan.stack.IpConfig
 import app.pocketnetscan.stack.LanAdapter
@@ -260,11 +261,15 @@ private fun LanToolsPanel(app: AppState, adapters: List<LanAdapter>) {
             Card {
                 Column {
                     Text(tr("{0} Geräte per ARP", rows.size), color = C.text, fontWeight = FontWeight.SemiBold)
-                    for (r in rows) Row {
-                        Text(Ipv4.format(r.ip), Modifier.width(118.dp), color = C.text, fontFamily = Mono, fontSize = 13.sp)
-                        Column {
-                            Text(r.mac, color = C.dim, fontFamily = Mono, fontSize = 12.sp)
-                            if (r.vendor.isNotEmpty()) Text(r.vendor, color = C.dim, fontSize = 11.sp)
+                    rows.forEachIndexed { i, r ->
+                        if (i > 0) androidx.compose.material3.HorizontalDivider(color = C.line, thickness = 0.5.dp)
+                        Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text(Ipv4.format(r.ip), color = C.text, fontFamily = Mono, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, softWrap = false)
+                                Text(r.vendor.ifEmpty { if (Mac.isRandom(r.mac)) tr("Zufällige MAC (privat)") else tr("Hersteller unbekannt") },
+                                    color = C.dim, fontSize = 12.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                            }
+                            Text(r.mac, color = C.dim, fontFamily = Mono, fontSize = 12.sp, maxLines = 1, softWrap = false)
                         }
                     }
                 }

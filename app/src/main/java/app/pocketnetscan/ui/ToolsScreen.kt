@@ -31,6 +31,8 @@ import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Router
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.Checklist
+import androidx.compose.material.icons.filled.NetworkCheck
 import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -66,9 +68,11 @@ import app.pocketnetscan.tr
 
 /** Entries of the tools list; label and description are German UI texts (translated with [tr]). */
 enum class Tool(val label: String, val desc: String, val icon: ImageVector) {
+    CHECKUP("Netzwerk komplett testen", "Alle gewählten Tests nacheinander, am Ende ein Bericht", Icons.Filled.Checklist),
     CONSOLE("Konsole", "Seriell (USB), SSH und Telnet für Switches und Router", Icons.Filled.Terminal),
     PING("Ping", "Einzeln oder dauernd, mit Grafik, Verlust und Jitter", Icons.Filled.NetworkPing),
     INTERNET("Internet-Check", "Gateway, DNS, Internet, Anmeldeseite, öffentliche IP", Icons.Filled.Public),
+    SPEED("Speedtest", "Download, Upload und Ping ins Internet (Cloudflare)", Icons.Filled.NetworkCheck),
     SECURITY("Netz-Sicherheit", "WLAN-Verschlüsselung, Fake-Hotspot, ARP-Spoofing, DNS- und HTTPS-Manipulation", Icons.Filled.Shield),
     TRACE("Traceroute", "Alle Router bis zum Ziel", Icons.Filled.Route),
     MTU("MTU-Test", "Größtes Paket ohne Fragmentierung", Icons.Filled.Height),
@@ -90,7 +94,7 @@ fun ToolsScreen(app: AppState) {
         LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             item { SectionTitle(tr("Werkzeuge")) }
             items(Tool.entries) { t ->
-                Card(Modifier.clickable { app.toolTarget.value = ""; app.openTool.value = t }) {
+                Card(Modifier.clickable { app.toolTarget.value = ""; app.openTool.value = t }, highlight = t == Tool.CHECKUP) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(t.icon, null, tint = C.accent, modifier = Modifier.size(28.dp))
                         Spacer(Modifier.width(12.dp))
@@ -109,9 +113,10 @@ fun ToolsScreen(app: AppState) {
     Column(Modifier.fillMaxSize()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton({ app.openTool.value = null }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, tr("Zurück"), tint = C.text) }
-            Text(tr(tool.label), color = C.text, fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
-            Spacer(Modifier.weight(1f))
-            Text(tr("über {0}", app.tools.via), color = C.dim, fontSize = 12.sp, modifier = Modifier.padding(end = 12.dp))
+            Column(Modifier.weight(1f).padding(end = 12.dp)) {
+                FitText(tr(tool.label), color = C.text, fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
+                FitText(tr("über {0}", app.tools.via), color = C.dim, fontSize = 12.sp)
+            }
         }
         if (tool == Tool.CONSOLE) { ConsoleScreen(app); return@Column }
         // key: every tool keeps its own saved inputs
@@ -121,6 +126,8 @@ fun ToolsScreen(app: AppState) {
                 Tool.PING -> pingTool(app)
                 Tool.INTERNET -> internetTool(app)
                 Tool.SECURITY -> securityTool(app)
+                Tool.SPEED -> speedTool(app)
+                Tool.CHECKUP -> checkupTool(app)
                 Tool.TRACE -> traceTool(app)
                 Tool.MTU -> mtuTool(app)
                 Tool.IPV6 -> ipv6Tool(app)

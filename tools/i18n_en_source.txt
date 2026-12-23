@@ -772,3 +772,71 @@ automatisch	automatic
 Kein Netz gewählt.	No network selected.
 IPv6-Router	IPv6 router
 Name passt nicht zum Zertifikat	Name does not match the certificate
+Zufällige MAC (privat)	Random MAC (private)
+Hersteller unbekannt	Unknown manufacturer
+Netzwerk komplett testen	Test the whole network
+Speedtest	Speed test
+Alle gewählten Tests nacheinander, am Ende ein Bericht	All chosen tests one after the other, with a report at the end
+Download, Upload und Ping ins Internet (Cloudflare)	Download, upload and ping to the Internet (Cloudflare)
+Misst Download, Upload und Ping ins Internet beim nächsten Server von Cloudflare (speed.cloudflare.com), über das gewählte Netz. Verbraucht je nach Leitung einige 100 MB.	Measures download, upload and ping to the nearest Cloudflare server (speed.cloudflare.com) over the chosen network. Uses a few 100 MB depending on the line.
+Speedtest starten	Start speed test
+Verbinde …	Connecting …
+Download	Download
+Upload	Upload
+Ping {0} ms	Ping {0} ms
+Speedtest fehlgeschlagen: {0}	Speed test failed: {0}
+Prüft das gewählte Netz in einem Durchgang mit den ausgewählten Tests und erstellt am Ende einen Bericht (PDF oder Text).	Checks the chosen network in one go with the selected tests and creates a report at the end (PDF or text).
+Netzwerk testen	Test network
+Probleme gefunden	Problems found
+Auffälligkeiten gefunden	Findings
+Alles in Ordnung	All good
+läuft …	running …
+wartet	waiting
+abgebrochen	cancelled
+Netzwerktest	Network test
+Als Text	As text
+Verbindung geschlossen	Connection closed
+Antwort ohne Länge	Answer without length
+Keine Antwort vom Speedtest-Server	No answer from the speed test server
+Übersicht	Overview
+Dauer	Duration
+Netz	Network
+Netz: {0}	Network: {0}
+Router: {0}	Router: {0}
+keine IPv4-Adresse	no IPv4 address
+schwaches WLAN-Signal ({0} dBm)	weak Wi-Fi signal ({0} dBm)
+Internet erreichbar	Internet reachable
+nicht prüfbar	cannot be checked
+kein Ergebnis	no result
+keine Antwort	no answer
+Download: {0} Mbit/s	Download: {0} Mbit/s
+Upload: {0} Mbit/s	Upload: {0} Mbit/s
+Ping: {0} ms, Jitter {1} ms	Ping: {0} ms, jitter {1} ms
+Server: Cloudflare {0}	Server: Cloudflare {0}
+Öffentliche IP: {0}	Public IP: {0}
+Netz zu groß ({0}), bitte im Tab Netzwerk einen Bereich wählen	Network too large ({0}), please choose a range in the Network tab
+{0} Geräte	{0} devices
+Kein Router bekannt	No router known
+keine offenen Ports	no open ports
+unsicher: {0}	insecure: {0}
+Kein DNS-Server bekannt	No DNS server known
+{0} antwortet in {1} ms	{0} answers in {1} ms
+{0} Hops	{0} hops
+Ziel nicht erreicht	target not reached
+{0} Geräte, {1} Router	{0} devices, {1} routers
+Geräte im Netzwerk	Devices in the network
+Ports des Routers	Router ports
+DNS-Antwortzeit	DNS response time
+IPv6-Nachbarn	IPv6 neighbours
+Adresse, Router, DNS, WLAN-Signal	Address, router, DNS, Wi-Fi signal
+Gateway, DNS, Internet, Anmeldeseite	Gateway, DNS, Internet, login page
+Verschlüsselung, Fake-Hotspot, ARP, DNS, HTTPS	Encryption, fake hotspot, ARP, DNS, HTTPS
+Download, Upload, Ping (Cloudflare)	Download, upload, ping (Cloudflare)
+Alle Geräte im Subnetz suchen	Find all devices in the subnet
+Offene Dienste am Router	Open services on the router
+Abfrage beim DNS-Server des Netzes	Query to the network's DNS server
+Weg ins Internet (1.1.1.1)	Path to the Internet (1.1.1.1)
+IPv6-Router und Geräte	IPv6 routers and devices
+ (Router)	 (router)
+Fertig	Done
+Jitter	Jitter

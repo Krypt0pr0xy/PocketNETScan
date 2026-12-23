@@ -55,6 +55,25 @@ object Report {
         fun finish() { page?.let { doc.finishPage(it) } }
     }
 
+    /** Report of a "Netzwerk komplett testen" run. */
+    fun checkup(run: app.pocketnetscan.tools.Checkup.Run, out: File) {
+        val doc = PdfDocument()
+        val w = Writer(doc)
+        w.title(tr("Netzwerktest"))
+        w.kv(tr("Erstellt"), SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.GERMANY).format(Date(run.started)))
+        w.kv(tr("Netz"), run.network)
+        w.kv(tr("Dauer"), "${(run.finished - run.started).coerceAtLeast(0) / 1000} s")
+        w.section(tr("Übersicht"))
+        for (l in run.lines) w.line("${app.pocketnetscan.tools.Checkup.stateSym(l.state)}  ${tr(l.step.label)}: ${l.summary}")
+        for (l in run.lines.filter { it.details.isNotEmpty() }) {
+            w.section(app.pocketnetscan.tools.Checkup.stateSym(l.state) + "  " + tr(l.step.label))
+            for (d in l.details) w.line(d, monospace = l.step == app.pocketnetscan.tools.Checkup.Step.DEVICES || l.step == app.pocketnetscan.tools.Checkup.Step.TRACE)
+        }
+        w.finish()
+        out.outputStream().use { doc.writeTo(it) }
+        doc.close()
+    }
+
     fun build(app: AppState, out: File, profile: Profile?) {
         val doc = PdfDocument()
         val w = Writer(doc)

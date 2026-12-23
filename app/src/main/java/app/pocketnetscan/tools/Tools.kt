@@ -22,6 +22,7 @@ import app.pocketnetscan.net.MtuTest
 import app.pocketnetscan.net.NetLink
 import app.pocketnetscan.net.PingStats
 import app.pocketnetscan.net.Snmp
+import app.pocketnetscan.net.SpeedTest
 import app.pocketnetscan.net.Traceroute
 import app.pocketnetscan.net.Wol
 import app.pocketnetscan.tr
@@ -211,6 +212,39 @@ class Tools(private val app: AppState, ctx: Context) {
             _internet.update { it.copy(running = false) }
         }
     }
+
+    // ---------------- Internet speed test (Cloudflare) ----------------
+    data class Speed(val running: Boolean = false, val progress: SpeedTest.Progress? = null, val result: SpeedTest.Result? = null,
+                     val error: String = "", val via: String = "", val at: Long = 0)
+    private val _speed = MutableStateFlow(Speed())
+    val speed: StateFlow<Speed> = _speed
+    private var speedJob: Job? = null
+
+    fun startSpeed() {
+        if (_speed.value.running) return
+        val l = link()
+        val p = path(l)
+        _speed.value = Speed(running = true, via = via)
+        speedJob = scope.launch {
+            try {
+                val addr = p.resolve(SpeedTest.HOST) ?: throw java.io.IOException(tr("Name nicht gefunden: {0}", SpeedTest.HOST))
+                val ssl = javax.net.ssl.SSLSocketFactory.getDefault() as javax.net.ssl.SSLSocketFactory
+                val st = SpeedTest({
+                    val plain = p.socketFactory.createSocket()
+                    plain.connect(java.net.InetSocketAddress(addr, 443), 6000)
+                    (ssl.createSocket(plain, SpeedTest.HOST, 443, true) as javax.net.ssl.SSLSocket).apply { startHandshake() }
+                })
+                val r = st.run { pr -> _speed.update { it.copy(progress = pr) } }
+                _speed.update { it.copy(running = false, result = r, at = System.currentTimeMillis()) }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                _speed.update { it.copy(running = false) }; throw e
+            } catch (e: Exception) {
+                _speed.update { it.copy(running = false, error = e.message ?: e.javaClass.simpleName) }
+            }
+        }
+    }
+
+    fun stopSpeed() { speedJob?.cancel(); _speed.update { it.copy(running = false) } }
 
     // ---------------- network security (like PocketAP) ----------------
     data class Security(

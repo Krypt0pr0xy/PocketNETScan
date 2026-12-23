@@ -196,6 +196,8 @@ Next-Server	Next-Server
 Keine doppelten IP-Adressen gefunden.	No duplicate IP addresses found.
 {0} wird von {1} benutzt	{0} is used by {1}
 {0} Geräte per ARP	{0} devices via ARP
+Zufällige MAC (privat)	Random MAC (private)
+Hersteller unbekannt	Unknown manufacturer
 Ist diese IP frei?	Is this IP free?
 Prüfen	Check
 Mitschnitt (pcap)	Capture (pcap)
@@ -229,6 +231,7 @@ Ziehen, Zoomen · Antippen hebt Verbindungen hervor · Linienstärke = offene Di
 Netzwerke des Handys	Networks of this phone
 Keine Netzwerkverbindung. WLAN verbinden oder USB-LAN-Adapter einstecken.	No network connection. Connect to Wi-Fi or plug in a USB LAN adapter.
 USB-Geräte	USB devices
+Netzwerk komplett testen	Test the whole network
 Geräte im Netz suchen	Find devices on the network
 Bereich	Range
 Stopp	Stop
@@ -495,6 +498,7 @@ Begrenzt durch	Limited by
 Versuche	Probes
 Konsole	Console
 Internet-Check	Internet check
+Speedtest	Speed test
 Netz-Sicherheit	Network security
 Traceroute	Traceroute
 MTU-Test	MTU test
@@ -504,9 +508,11 @@ Web und Zertifikat	Web and certificate
 SNMP / Switch-Ports	SNMP / switch ports
 Subnetz-Rechner	Subnet calculator
 TCP-MSS	TCP-MSS
+Alle gewählten Tests nacheinander, am Ende ein Bericht	All chosen tests one after the other, with a report at the end
 Seriell (USB), SSH und Telnet für Switches und Router	Serial (USB), SSH and Telnet for switches and routers
 Einzeln oder dauernd, mit Grafik, Verlust und Jitter	Single or continuous, with graph, loss and jitter
 Gateway, DNS, Internet, Anmeldeseite, öffentliche IP	Gateway, DNS, internet, login page, public IP
+Download, Upload und Ping ins Internet (Cloudflare)	Download, upload and ping to the Internet (Cloudflare)
 WLAN-Verschlüsselung, Fake-Hotspot, ARP-Spoofing, DNS- und HTTPS-Manipulation	Wi-Fi encryption, fake hotspot, ARP spoofing, DNS and HTTPS tampering
 Alle Router bis zum Ziel	All routers up to the target
 Größtes Paket ohne Fragmentierung	Largest packet without fragmentation
@@ -601,6 +607,21 @@ Raum anlegen	Create room
 Nächste Wand	Next wall
 Richtung wählen und Länge eingeben.	Choose the direction and enter the length.
 Wand zeichnen	Draw wall
+Misst Download, Upload und Ping ins Internet beim nächsten Server von Cloudflare (speed.cloudflare.com), über das gewählte Netz. Verbraucht je nach Leitung einige 100 MB.	Measures download, upload and ping to the nearest Cloudflare server (speed.cloudflare.com) over the chosen network. Uses a few 100 MB depending on the line.
+Speedtest starten	Start speed test
+Verbinde …	Connecting …
+Download	Download
+Upload	Upload
+Ping {0} ms	Ping {0} ms
+Speedtest fehlgeschlagen: {0}	Speed test failed: {0}
+Prüft das gewählte Netz in einem Durchgang mit den ausgewählten Tests und erstellt am Ende einen Bericht (PDF oder Text).	Checks the chosen network in one go with the selected tests and creates a report at the end (PDF or text).
+Netzwerk testen	Test network
+Probleme gefunden	Problems found
+Auffälligkeiten gefunden	Findings
+Alles in Ordnung	All good
+läuft …	running …
+Netzwerktest	Network test
+Als Text	As text
 Häufige Ports	Common ports
 Windows	Windows
 Netzwerkgeräte	Network devices
@@ -877,6 +898,9 @@ Microchip LAN7500 (1 Gbit/s)	Microchip LAN7500 (1 Gbit/s)
 Microchip LAN7800 (1 Gbit/s)	Microchip LAN7800 (1 Gbit/s)
 Microchip LAN9512/9514 (100 Mbit/s)	Microchip LAN9512/9514 (100 Mbit/s)
 Eingabegerät	Input device
+Verbindung geschlossen	Connection closed
+Antwort ohne Länge	Answer without length
+Keine Antwort vom Speedtest-Server	No answer from the speed test server
 Ping (ICMP)	Ping (ICMP)
 TCP	TCP
 ARP-Tabelle	ARP table
@@ -889,6 +913,7 @@ VPN	VPN
 Andere	Other
 Seite {0}	Page {0}
 Erstellt	Created
+Übersicht	Overview
 Profil	Profile
 LAN-Adapter: {0}	LAN adapter: {0}
 Treiber	Driver
@@ -905,6 +930,43 @@ Metall	Metal
 gut (auch für Telefonie/Video)	good (also for calls/video)
 mäßig	fair
 kaum nutzbar	barely usable
+Kein Netz gewählt.	No network selected.
+Netz: {0}	Network: {0}
+Router: {0}	Router: {0}
+keine IPv4-Adresse	no IPv4 address
+schwaches WLAN-Signal ({0} dBm)	weak Wi-Fi signal ({0} dBm)
+Internet erreichbar	Internet reachable
+nicht prüfbar	cannot be checked
+kein Ergebnis	no result
+Download: {0} Mbit/s	Download: {0} Mbit/s
+Upload: {0} Mbit/s	Upload: {0} Mbit/s
+Ping: {0} ms, Jitter {1} ms	Ping: {0} ms, jitter {1} ms
+Server: Cloudflare {0}	Server: Cloudflare {0}
+Öffentliche IP: {0}	Public IP: {0}
+Netz zu groß ({0}), bitte im Tab Netzwerk einen Bereich wählen	Network too large ({0}), please choose a range in the Network tab
+{0} Geräte	{0} devices
+Kein Router bekannt	No router known
+keine offenen Ports	no open ports
+unsicher: {0}	insecure: {0}
+Kein DNS-Server bekannt	No DNS server known
+{0} antwortet in {1} ms	{0} answers in {1} ms
+{0} Hops	{0} hops
+Ziel nicht erreicht	target not reached
+{0} Geräte, {1} Router	{0} devices, {1} routers
+Geräte im Netzwerk	Devices in the network
+Ports des Routers	Router ports
+DNS-Antwortzeit	DNS response time
+IPv6-Nachbarn	IPv6 neighbours
+Adresse, Router, DNS, WLAN-Signal	Address, router, DNS, Wi-Fi signal
+Gateway, DNS, Internet, Anmeldeseite	Gateway, DNS, Internet, login page
+Verschlüsselung, Fake-Hotspot, ARP, DNS, HTTPS	Encryption, fake hotspot, ARP, DNS, HTTPS
+Download, Upload, Ping (Cloudflare)	Download, upload, ping (Cloudflare)
+Alle Geräte im Subnetz suchen	Find all devices in the subnet
+Offene Dienste am Router	Open services on the router
+Abfrage beim DNS-Server des Netzes	Query to the network's DNS server
+Weg ins Internet (1.1.1.1)	Path to the Internet (1.1.1.1)
+IPv6-Router und Geräte	IPv6 routers and devices
+ (Router)	 (router)
 IPv6 geht nur über WLAN oder ein von Android erkanntes Netz, nicht über den eigenen USB-Treiber.	IPv6 works only over Wi-Fi or a network Android recognises, not over the own USB driver.
 Keine IPv6-Adresse für {0} gefunden.	No IPv6 address found for {0}.
 {0} ms · TTL {1}	{0} ms · TTL {1}
@@ -919,7 +981,6 @@ Fehler {0}	Error {0}
 {0} Bytes: größer als die eigene MTU	{0} bytes: larger than the own MTU
 {0} Bytes: keine Antwort	{0} bytes: no answer
 {0} Bytes: {1}	{0} bytes: {1}
-Kein Netz gewählt.	No network selected.
 WLAN und Router	Wi-Fi and router
 Kabel ({0})	Cable ({0})
 Kein Funk – niemand liest aus der Luft mit.	No radio – nobody can listen in over the air.
@@ -933,6 +994,7 @@ DNS und HTTPS können nicht geprüft werden.	DNS and HTTPS cannot be checked.
 VPN aktiv	VPN active
 Der Verkehr des Handys geht verschlüsselt durch das VPN.	The phone's traffic goes encrypted through the VPN.
 Privates DNS aktiv	Private DNS active
+Name passt nicht zum Zertifikat	Name does not match the certificate
 Keine Antwort. Manche Netze (Gäste-WLAN, Client-Isolation) blocken das, oder IPv6 ist aus.	No answer. Some networks (guest Wi-Fi, client isolation) block this, or IPv6 is off.
 Kein DNS-Server bekannt. Bitte einen eingeben, z. B. 1.1.1.1.	No DNS server known. Please enter one, e.g. 1.1.1.1.
 Ungültiger DNS-Server: {0}	Invalid DNS server: {0}
@@ -983,7 +1045,7 @@ Adressen	Addresses
 Zu viele Weiterleitungen	Too many redirects
 Keine Antwort vom Server	No answer from the server
 Ziel antwortet nicht auf Ping	Target does not answer ping
-abgebrochen	aborted
+abgebrochen	cancelled
 Anmeldeseite / Proxy dazwischen (HTTP {0})	Login page / proxy in between (HTTP {0})
 Vollduplex	full duplex
 Die Wand und die Wände daran werden gestreckt, rechte Winkel bleiben.	The wall and the walls joined to it are stretched; right angles are kept.
@@ -1013,4 +1075,4 @@ Sehr hoch	Very high
 Verbindungen ohne VPN blockieren	Block connections without VPN
 Privates DNS	Private DNS
 automatisch	automatic
-Name passt nicht zum Zertifikat	Name does not match the certificate
+wartet	waiting

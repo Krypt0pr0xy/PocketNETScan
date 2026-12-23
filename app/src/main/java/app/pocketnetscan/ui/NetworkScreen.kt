@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Checklist
 import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.DesktopWindows
 import androidx.compose.material.icons.filled.DeviceUnknown
@@ -110,6 +111,14 @@ fun NetworkScreen(app: AppState, onPortScan: (String) -> Unit) {
         if (usb.isNotEmpty()) {
             item { SectionTitle(tr("USB-Geräte")) }
             items(usb, key = { "u" + it.id }) { u -> UsbCard(u); Spacer(Modifier.height(8.dp)) }
+        }
+        item {
+            androidx.compose.material3.OutlinedButton({ app.openToolWith(Tool.CHECKUP, "") },
+                Modifier.fillMaxWidth().padding(top = 8.dp)) {
+                androidx.compose.material3.Icon(Icons.Filled.Checklist, null, tint = C.accent)
+                Spacer(Modifier.width(8.dp))
+                Text(tr("Netzwerk komplett testen"))
+            }
         }
         item {
             Column(Modifier.padding(top = 8.dp, bottom = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -72,6 +72,8 @@ Prüfungen: `junit:` = Testklasse in `app/src/test`, `host:` = Test in `tests/ru
 | T-11 | Aus dem Netzwerkscan direkt zu Ping, Web, SNMP-Ports, Wake-on-LAN | gerät | ja |
 | T-12 | SNMP-Werkzeug: Systeminfo, Laufzeit, Port-Tabelle (up/down/abgeschaltet, Speed, MAC, Beschreibung), v1/v2c | junit: SnmpTest (Referenzpaket, simulierter Switch, GETBULK/GETNEXT, falsche Community) | ja |
 | T-13 | Netz-Sicherheit (wie PocketAP): WLAN-Verschlüsselung, Fake-Hotspot, Router-MAC/ARP-Spoofing, DNS-Manipulation, abgefangenes HTTPS, mehrere IPv6-Router, Anmeldeseite, VPN/Privates DNS, Risikostufe 1–4 mit Empfehlungen | junit: NetSecurityTest | offen |
+| T-14 | Speedtest (Cloudflare): Ping, Jitter, Download/Upload mit 4 Verbindungen, Tacho, auch über eigenen USB-Treiber | junit: SpeedTestTest (lokaler Server) | offen |
+| T-15 | Netzwerk komplett testen: wählbare Tests nacheinander (Netz, Internet, Sicherheit, Speedtest, Geräte, Router-Ports, DNS, Traceroute, MTU, IPv6), Bericht als PDF/Text | gerät | offen |
 
 ## L – LAN (eigener Treiber)
 
