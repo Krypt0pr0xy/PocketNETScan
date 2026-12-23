@@ -74,6 +74,7 @@ Prüfungen: `junit:` = Testklasse in `app/src/test`, `host:` = Test in `tests/ru
 | T-13 | Netz-Sicherheit (wie PocketAP): WLAN-Verschlüsselung, Fake-Hotspot, Router-MAC/ARP-Spoofing, DNS-Manipulation, abgefangenes HTTPS, mehrere IPv6-Router, Anmeldeseite, VPN/Privates DNS, Risikostufe 1–4 mit Empfehlungen | junit: NetSecurityTest | offen |
 | T-14 | Speedtest (Cloudflare): Ping, Jitter, Download/Upload mit 4 Verbindungen, Tacho, auch über eigenen USB-Treiber | junit: SpeedTestTest (lokaler Server) | offen |
 | T-15 | Netzwerk komplett testen: wählbare Tests nacheinander (Netz, Internet, Sicherheit, Speedtest, Geräte, Router-Ports, DNS, Traceroute, MTU, IPv6), Bericht als PDF/Text | gerät | offen |
+| T-16 | PDF-Berichte in der App ansehen (PdfRenderer, Zoom), Liste gespeicherter Berichte mit Teilen/Löschen | gerät | offen |
 
 ## L – LAN (eigener Treiber)
 

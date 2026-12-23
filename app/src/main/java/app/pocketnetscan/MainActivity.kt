@@ -39,6 +39,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.pocketnetscan.ui.PdfViewerHost
 import app.pocketnetscan.ui.AppTheme
 import app.pocketnetscan.ui.C
 import app.pocketnetscan.ui.HeatmapScreen
@@ -90,6 +91,7 @@ class MainActivity : ComponentActivity() {
                     androidx.compose.runtime.key(lang) { Main(app) }
                     UpdateCheck(auto = true)
                     CrashDialog()
+                    PdfViewerHost()
                 }
             }
         }

@@ -219,6 +219,16 @@ Alles	All
 ARP	ARP
 LLDP/CDP	LLDP/CDP
 Eine IP	One IP
+Netzwerktest	Network test
+Netzwerkbericht	Network report
+Noch keine Berichte gespeichert.	No reports saved yet.
+Löschen	Delete
+Abbrechen	Cancel
+Bericht löschen?	Delete report?
+Zurück	Back
+{0} Seiten	{0} pages
+PDF kann nicht geöffnet werden: {0}	PDF cannot be opened: {0}
+Seite {0}	Page {0}
 Netzkarte	Network map
 {0} Geräte · 1 Netz	{0} devices · 1 network
 {0} Geräte · {1} Netze	{0} devices · {1} networks
@@ -399,7 +409,6 @@ Gespeichert	Saved
 Speichern	Save
 Gespeicherte Geräte	Saved devices
 Fehler	Error
-Löschen	Delete
 SHA-256	SHA-256
 sysObjectID	sysObjectID
 Profile (Kunde / Standort)	Profiles (customer / site)
@@ -416,9 +425,9 @@ WLAN (CSV)	Wi-Fi (CSV)
 Geräte (CSV)	Devices (CSV)
 Ports (CSV)	Ports (CSV)
 ARP (CSV)	ARP (CSV)
-Netzwerkbericht	Network report
 Bericht als PDF	Report as PDF
 Der Bericht enthält die Netzwerke des Handys, LAN-Adapter mit Switch-Port, den letzten Netzwerk- und Portscan und die WLAN-Liste.	The report contains the phone's networks, LAN adapters with switch port, the last network and port scan and the Wi-Fi list.
+Gespeicherte Berichte	Saved reports
 Sprache	Language
 Design	Theme
 Über	About
@@ -451,7 +460,6 @@ Trennen	Disconnect
 Leer	Space
 Befehl	Command
 Senden	Send
-Zurück	Back
 Start	Start
 Läuft …	Running …
 Dauer-Ping	Continuous
@@ -539,7 +547,6 @@ Womit beginnen?	How do you want to start?
 Leer – selbst zeichnen	Empty – draw it yourself
 Bild als Vorlage (Grundriss, Fluchtplan)	Picture as template (floor plan, escape plan)
 Foto aufnehmen (z. B. Fluchtplan an der Wand)	Take a photo (e.g. escape plan on the wall)
-Abbrechen	Cancel
 Plan löschen?	Delete plan?
 Pläne	Plans
 Rückgängig	Undo
@@ -620,7 +627,7 @@ Probleme gefunden	Problems found
 Auffälligkeiten gefunden	Findings
 Alles in Ordnung	All good
 läuft …	running …
-Netzwerktest	Network test
+PDF-Bericht anzeigen	Show PDF report
 Als Text	As text
 Häufige Ports	Common ports
 Windows	Windows
@@ -911,7 +918,6 @@ LAN (eigener Treiber)	LAN (built-in driver)
 Mobilfunk	Mobile data
 VPN	VPN
 Andere	Other
-Seite {0}	Page {0}
 Erstellt	Created
 Übersicht	Overview
 Profil	Profile

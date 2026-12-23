@@ -100,12 +100,14 @@ fun MoreScreen(app: AppState) {
         }
         Button({
             scope.launch {
-                val f = File(Share.dir(ctx), "netzwerkbericht_${Share.stamp()}.pdf")
-                try { withContext(Dispatchers.IO) { Report.build(app, f, app.activeProfile()) }; Share.file(ctx, f, "application/pdf", tr("Netzwerkbericht")) }
+                val f = Reports.newFile(ctx, "netzwerkbericht")
+                try { withContext(Dispatchers.IO) { Report.build(app, f, app.activeProfile()) }; Reports.show(f) }
                 catch (e: Exception) { msg = e.message ?: "Fehler" }
             }
         }) { Text(tr("Bericht als PDF")) }
         Text(tr("Der Bericht enthält die Netzwerke des Handys, LAN-Adapter mit Switch-Port, den letzten Netzwerk- und Portscan und die WLAN-Liste."), color = C.dim, fontSize = 11.sp)
+        SectionTitle(tr("Gespeicherte Berichte"))
+        ReportList()
         if (msg.isNotEmpty()) Hint(msg, C.bad)
 
         // ---- language ----

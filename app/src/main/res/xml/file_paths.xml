@@ -5,4 +5,6 @@
     <!-- self update: downloaded APK -->
     <cache-path name="update" path="update/" />
     <files-path name="captures" path="captures/" />
+    <!-- saved PDF reports (viewed in the app, kept until deleted) -->
+    <files-path name="reports" path="reports/" />
 </paths>

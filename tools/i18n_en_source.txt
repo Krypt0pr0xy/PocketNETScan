@@ -840,3 +840,9 @@ IPv6-Router und Geräte	IPv6 routers and devices
  (Router)	 (router)
 Fertig	Done
 Jitter	Jitter
+Noch keine Berichte gespeichert.	No reports saved yet.
+Bericht löschen?	Delete report?
+{0} Seiten	{0} pages
+PDF kann nicht geöffnet werden: {0}	PDF cannot be opened: {0}
+Gespeicherte Berichte	Saved reports
+PDF-Bericht anzeigen	Show PDF report

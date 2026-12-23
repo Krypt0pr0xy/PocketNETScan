@@ -160,6 +160,14 @@ internal fun LazyListScope.checkupTool(app: AppState) {
             for (l in run.lines) CheckLine(l)
         }
     }
+    item {
+        val run by app.checkup.run.collectAsState()
+        if (run.running) return@item
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            SectionTitle(tr("Gespeicherte Berichte"))
+            ReportList(10)
+        }
+    }
 }
 
 @Composable
@@ -195,11 +203,11 @@ private fun ReportButtons(app: AppState) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
         Button({
             scope.launch {
-                val f = File(Share.dir(ctx), "netzwerktest_${Share.stamp()}.pdf")
-                try { withContext(Dispatchers.IO) { Report.checkup(app.checkup.run.value, f) }; Share.file(ctx, f, "application/pdf", tr("Netzwerktest")) }
+                val f = Reports.newFile(ctx, "netzwerktest")
+                try { withContext(Dispatchers.IO) { Report.checkup(app.checkup.run.value, f) }; Reports.show(f) }
                 catch (e: Exception) { msg = e.message ?: "?" }
             }
-        }) { Text(tr("Bericht als PDF")) }
+        }) { Text(tr("PDF-Bericht anzeigen")) }
         OutlinedButton({ Share.text(ctx, "netzwerktest_${Share.stamp()}.txt", app.checkup.text(), tr("Netzwerktest")) }) { Text(tr("Als Text")) }
     }
     if (msg.isNotEmpty()) Hint(msg, C.bad)
