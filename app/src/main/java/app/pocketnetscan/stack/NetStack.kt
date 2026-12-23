@@ -124,6 +124,9 @@ class NetStack(val link: FrameLink, private val log: (String) -> Unit = {}) : Cl
     fun arpRequest(target: Long, senderIp: Long = config.ip) =
         sendFrame(Eth.BROADCAST, Eth.ARP, Arp.build(Arp.REQUEST, mac, senderIp, ByteArray(6), target))
 
+    /** Current ARP cache (IPv4 → MAC "aa:bb:…"). */
+    fun arpTable(): Map<Long, String> = arpCache.mapValues { (_, e) -> e.mac.joinToString(":") { "%02x".format(it) } }
+
     /** MAC of an on-link address; null if nobody answers. */
     fun resolve(ip: Long, timeoutMs: Int = 1000, tries: Int = 3): ByteArray? {
         arpCache[ip]?.let { if (System.currentTimeMillis() - it.time < 60_000) return it.mac }

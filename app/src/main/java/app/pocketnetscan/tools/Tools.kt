@@ -16,6 +16,8 @@ import app.pocketnetscan.net.IcmpResult
 import app.pocketnetscan.net.InternetCheck
 import app.pocketnetscan.net.Ipv4
 import app.pocketnetscan.net.Mac
+import app.pocketnetscan.net.NetSecurity
+import app.pocketnetscan.net.Neighbors
 import app.pocketnetscan.net.MtuTest
 import app.pocketnetscan.net.NetLink
 import app.pocketnetscan.net.PingStats
@@ -208,6 +210,119 @@ class Tools(private val app: AppState, ctx: Context) {
             InternetCheck.run(env) { step -> _internet.update { it.copy(steps = it.steps + step) } }
             _internet.update { it.copy(running = false) }
         }
+    }
+
+    // ---------------- network security (like PocketAP) ----------------
+    data class Security(
+        val running: Boolean = false, val items: List<NetSecurity.Item> = emptyList(),
+        val risk: NetSecurity.Risk? = null, val network: String = "", val key: String = "",
+        val known: Boolean = false, val checked: Long = 0, val phase: String = "",
+    )
+    private val _security = MutableStateFlow(Security())
+    val security: StateFlow<Security> = _security
+    private val appCtx = ctx.applicationContext
+
+    /** Networks the user marked as trusted (home, office), by network key. */
+    private fun trusted(): Set<String> = prefs.getStringSet("trustedNets", emptySet()) ?: emptySet()
+
+    fun setTrusted(key: String, on: Boolean) {
+        prefs.edit().putStringSet("trustedNets", if (on) trusted() + key else trusted() - key).apply()
+        _security.update { it.copy(known = on) }
+        _security.value.let { st -> if (st.items.isNotEmpty()) _security.update { it.copy(risk = assessNow(it.items, on)) } }
+    }
+
+    private var lastVpn = false; private var lastPrivDns = false
+    private fun assessNow(items: List<NetSecurity.Item>, known: Boolean) =
+        NetSecurity.assess(items, known, lastVpn, lastPrivDns)
+
+    /** All checks of PocketAP's network security, for the chosen network. */
+    fun runSecurity() {
+        val l = link() ?: run { _security.value = Security(items = listOf(NetSecurity.Item("none",
+            NetSecurity.Level.INFO, tr("Kein Netz gewählt.")))); return }
+        if (_security.value.running) return
+        val p = path(l)
+        val gw = l.gateway
+        val key = "${l.kind}|${l.ssid}|${gw?.let { Ipv4.format(it) } ?: ""}"
+        val name = tr(l.kind.label) + if (l.ssid.isNotEmpty()) " · ${l.ssid}" else ""
+        _security.value = Security(running = true, network = name, key = key, known = key in trusted(), phase = tr("WLAN und Router"))
+        scope.launch {
+            val items = ArrayList<NetSecurity.Item>()
+            fun add(i: NetSecurity.Item?) { if (i != null) { items += i; _security.update { it.copy(items = items.toList()) } } }
+            val cm = appCtx.getSystemService(Context.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager
+            val caps = l.network?.let { cm.getNetworkCapabilities(it) }
+            val lp = l.network?.let { cm.getLinkProperties(it) }
+            val vpn = app.links.value.any { it.kind == NetLink.Kind.VPN } ||
+                cm.activeNetwork?.let { cm.getNetworkCapabilities(it) }?.hasTransport(android.net.NetworkCapabilities.TRANSPORT_VPN) == true
+            val privDns = lp?.isPrivateDnsActive == true
+            lastVpn = vpn; lastPrivDns = privDns
+            // WLAN encryption and fake hotspots
+            if (l.kind == NetLink.Kind.WIFI) {
+                val aps = app.wifi.state.value.aps
+                @Suppress("DEPRECATION") val bssid = try { (appCtx.getSystemService(Context.WIFI_SERVICE) as android.net.wifi.WifiManager).connectionInfo?.bssid ?: "" } catch (_: Exception) { "" }
+                NetSecurity.wifiItems(aps, l.ssid, bssid, vpn).forEach { add(it) }
+            } else if (l.kind == NetLink.Kind.ETHERNET || l.kind == NetLink.Kind.OWN) {
+                add(NetSecurity.Item("wifi", NetSecurity.Level.OK, tr("Kabel ({0})", l.iface), tr("Kein Funk – niemand liest aus der Luft mit.")))
+            } else if (l.kind == NetLink.Kind.CELLULAR) {
+                add(NetSecurity.Item("wifi", NetSecurity.Level.OK, tr("Mobilfunk"), tr("Verschlüsselt bis zum Mobilfunkanbieter.")))
+            }
+            // router / ARP
+            if (gw != null) {
+                val mac = withContext(Dispatchers.IO) { p.macOf(gw) ?: Neighbors.read()?.get(gw) }
+                val nb = p.neighbours() ?: withContext(Dispatchers.IO) { Neighbors.read() }
+                val firstKey = "gwmac:$key"
+                val first = prefs.getString(firstKey, null)
+                if (mac != null && first == null) prefs.edit().putString(firstKey, mac).apply()
+                add(NetSecurity.gatewayItem(Ipv4.format(gw), mac, first, nb, gw))
+            }
+            // IPv6 routers: ask all routers on the link (ff02::2), else the routes Android knows
+            _security.update { it.copy(phase = tr("IPv6-Router")) }
+            val routers6 = (p.prober6 as? Sweeper6)?.let { sw -> try { sw.sweep6(V6.parse("ff02::2")!!, 1200).map { it.first }.toSet().size } catch (_: Exception) { null } }
+                ?: lp?.routes?.filter { it.isDefaultRoute && it.gateway is Inet6Address }?.mapNotNull { it.gateway }?.toSet()?.size ?: 0
+            add(NetSecurity.ipv6Item(routers6))
+            // login page, then DNS and HTTPS
+            val captive = caps?.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_CAPTIVE_PORTAL) == true
+            val validated = caps?.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED) != false
+            if (captive) {
+                add(NetSecurity.Item("captive", NetSecurity.Level.WARN, tr("Anmeldeseite (Hotel, Café)"), tr("DNS und HTTPS nach der Anmeldung prüfen – die Login-Seite leitet alles um.")))
+            } else if (!validated && l.ownPath == null) {
+                add(NetSecurity.Item("dns", NetSecurity.Level.INFO, tr("Kein Internet"), tr("DNS und HTTPS können nicht geprüft werden.")))
+            } else {
+                _security.update { it.copy(phase = "DNS") }
+                val server = l.dns.firstOrNull()
+                val srvAddr = server?.let { try { InetAddress.getByName(it) } catch (_: Exception) { null } }
+                var dnsItem = NetSecurity.checkDns(server, { n ->
+                    srvAddr?.let { a ->
+                        val r = Dns.lookup(a, n, Dns.A, udp = p.udp, tcpFactory = p.socketFactory)
+                        r.message?.let { m -> NetSecurity.DnsAnswer(m.rcode, m.answers.filter { it.type == Dns.A }.map { it.data }) }
+                    }
+                }, "pns${(100_000_000..999_999_999).random()}.example.com")
+                if (dnsItem.level == NetSecurity.Level.BAD && privDns)
+                    dnsItem = dnsItem.copy(level = NetSecurity.Level.WARN, text = dnsItem.text + tr(". Das Handy fragt verschlüsselt (Privates DNS) – Apps sind geschützt."))
+                add(dnsItem)
+                _security.update { it.copy(phase = "HTTPS") }
+                add(NetSecurity.checkTls({ host -> tlsCheck(p, host) }).let { if (vpn && it.level != NetSecurity.Level.BAD) it.copy(text = it.text + tr(" (Prüfung lief durch das VPN.)")) else it })
+            }
+            if (vpn) add(NetSecurity.Item("vpn", NetSecurity.Level.OK, tr("VPN aktiv"), tr("Der Verkehr des Handys geht verschlüsselt durch das VPN.")))
+            if (privDns) add(NetSecurity.Item("privdns", NetSecurity.Level.OK, tr("Privates DNS aktiv"), lp?.privateDnsServerName ?: tr("automatisch")))
+            val known = key in trusted()
+            _security.update { it.copy(running = false, items = items.toList(), risk = NetSecurity.assess(items, known, vpn, privDns), known = known,
+                checked = System.currentTimeMillis(), phase = "") }
+        }
+    }
+
+    private suspend fun tlsCheck(p: NetPath, host: String): NetSecurity.Tls = withContext(Dispatchers.IO) {
+        try {
+            val addr = p.resolve(host) ?: return@withContext NetSecurity.Tls.Fail("DNS")
+            val sock = p.socketFactory.createSocket()
+            sock.connect(java.net.InetSocketAddress(addr, 443), 6000); sock.soTimeout = 6000
+            val (ssl, tls) = HttpCheck.tlsHandshake(sock, host, 443)
+            ssl?.close(); try { sock.close() } catch (_: Exception) {}
+            when {
+                tls.trusted && tls.hostnameOk -> NetSecurity.Tls.Ok(tls.chain.firstOrNull()?.issuer ?: "")
+                !tls.trusted -> NetSecurity.Tls.Bad(tls.trustError.ifEmpty { tls.chain.firstOrNull()?.issuer ?: "?" })
+                else -> NetSecurity.Tls.Bad(tr("Name passt nicht zum Zertifikat"))
+            }
+        } catch (e: Exception) { NetSecurity.Tls.Fail(e.message ?: e.javaClass.simpleName) }
     }
 
     // ---------------- IPv6 ----------------

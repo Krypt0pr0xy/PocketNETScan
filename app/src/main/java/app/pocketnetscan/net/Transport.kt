@@ -57,6 +57,10 @@ interface NetPath {
     suspend fun resolve(name: String): InetAddress?
     /** IPv6 address of a name or literal, null if none. */
     suspend fun resolve6(name: String): java.net.Inet6Address? = V6.parse(name)
+    /** Neighbour (ARP) table IPv4 → MAC where the path can read it (own stack), else null. */
+    fun neighbours(): Map<Long, String>? = null
+    /** MAC of an on-link IPv4 address (asks with ARP on the own stack), null if unknown. */
+    suspend fun macOf(ip: Long): String? = null
 }
 
 /** Plain JVM path (tests, fallback). */

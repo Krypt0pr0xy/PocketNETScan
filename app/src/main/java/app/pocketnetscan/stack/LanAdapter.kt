@@ -33,6 +33,10 @@ interface LinkInfo { fun linkStatus(): LinkStatus? }
 
 /** Tools over the own stack. */
 class StackPath(private val stack: NetStack, override val label: String) : NetPath {
+    override fun neighbours(): Map<Long, String> = stack.arpTable()
+    override suspend fun macOf(ip: Long): String? = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        stack.resolve(ip)?.joinToString(":") { "%02x".format(it) }
+    }
     /** Blocking DNS over the stack (used inside sockets that resolve host names). */
     fun resolveBlocking(name: String, type: Int = Dns.A): InetAddress? {
         app.pocketnetscan.net.Ipv4.parse(name.trim())?.let { return NetStack.addr(it) }

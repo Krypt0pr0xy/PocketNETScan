@@ -464,6 +464,14 @@ Windows (Start-TTL 128), {0} Router dazwischen	Windows (initial TTL 128), {0} ro
 Netzwerkgerät, z. B. Switch/Router (Start-TTL 255), {0} Router dazwischen	Network device, e.g. switch/router (initial TTL 255), {0} routers in between
 Antwortzeit (Skala bis {0} ms)	Response time (scale up to {0} ms)
 Prüft Schritt für Schritt, wo die Verbindung abbricht. Die öffentliche IP wird bei Cloudflare (1.1.1.1) abgefragt.	Checks step by step where the connection breaks. The public IP is looked up at Cloudflare (1.1.1.1).
+Ist dieses Netz sicher (Hotel, Café, fremder Router)? Prüft WLAN-Verschlüsselung, Fake-Hotspots, ARP-Spoofing, gefälschtes DNS, abgefangenes HTTPS und IPv6-Router – wie die Netz-Sicherheit von PocketAP.	Is this network safe (hotel, café, someone else's router)? Checks Wi-Fi encryption, fake hotspots, ARP spoofing, faked DNS, intercepted HTTPS and IPv6 routers – like PocketAP's network security.
+Risiko: {0}	Risk: {0}
+Mit dem aktiven Schutz: {0}	With the active protection: {0}
+Vertrautes Netz (Zuhause, Büro)	Trusted network (home, office)
+Fremdes Netz	Unknown network
+Nicht mehr vertrauen	Stop trusting
+Als vertraut merken	Mark as trusted
+Schutz	Protection
 Dieses Netz	This network
 Keine IPv6-Adresse: In diesem Netz ist IPv6 aus.	No IPv6 address: IPv6 is off in this network.
 öffentlich (Internet)	public (internet)
@@ -487,6 +495,7 @@ Begrenzt durch	Limited by
 Versuche	Probes
 Konsole	Console
 Internet-Check	Internet check
+Netz-Sicherheit	Network security
 Traceroute	Traceroute
 MTU-Test	MTU test
 Durchsatz (iperf3)	Throughput (iperf3)
@@ -498,6 +507,7 @@ TCP-MSS	TCP-MSS
 Seriell (USB), SSH und Telnet für Switches und Router	Serial (USB), SSH and Telnet for switches and routers
 Einzeln oder dauernd, mit Grafik, Verlust und Jitter	Single or continuous, with graph, loss and jitter
 Gateway, DNS, Internet, Anmeldeseite, öffentliche IP	Gateway, DNS, internet, login page, public IP
+WLAN-Verschlüsselung, Fake-Hotspot, ARP-Spoofing, DNS- und HTTPS-Manipulation	Wi-Fi encryption, fake hotspot, ARP spoofing, DNS and HTTPS tampering
 Alle Router bis zum Ziel	All routers up to the target
 Größtes Paket ohne Fragmentierung	Largest packet without fragmentation
 Eigene Adressen, Router, Geräte im Netz (Nachbarn)	Own addresses, router, devices in the network (neighbours)
@@ -507,6 +517,7 @@ HTTP-Status, Weiterleitungen, Titel, TLS-Zertifikat	HTTP status, redirects, titl
 Systeminfo und Port-Tabelle von Switches, Routern, Druckern	System info and port table of switches, routers, printers
 IPv4 und IPv6	IPv4 and IPv6
 Geräte über das Netz einschalten	Switch devices on over the network
+nötig	needed
 Keine App zum Auswählen von Bildern gefunden.	No app found to pick pictures.
 Keine Kamera-App gefunden.	No camera app found.
 WLAN-Karte	Wi-Fi map
@@ -790,6 +801,56 @@ iperf-Server meldet einen Fehler	iperf server reports an error
 UDP-Tests werden nicht unterstützt	UDP tests are not supported
 Datenverbindung fehlt	Data connection missing
 falsches Cookie	wrong cookie
+offen (unverschlüsselt)	open (unencrypted)
+WEP (geknackt)	WEP (cracked)
+{0} (veraltet)	{0} (outdated)
+WLAN-Verschlüsselung unbekannt	Wi-Fi encryption unknown
+Keine Scan-Daten. Standort-Berechtigung erteilen und im Tab WLAN scannen.	No scan data. Grant the location permission and scan in the Wi-Fi tab.
+WLAN {0}	Wi-Fi {0}
+Alles, was nicht per HTTPS läuft, können andere im WLAN mitlesen.	Anything not sent over HTTPS can be read by others on the Wi-Fi.
+ Das VPN schützt den Verkehr.	 The VPN protects the traffic.
+ VPN einschalten.	 Turn on a VPN.
+ mit TKIP	 with TKIP
+Veraltete Verschlüsselung, lässt sich angreifen.	Outdated encryption, can be attacked.
+WLAN verschlüsselt ({0})	Wi-Fi encrypted ({0})
+Wer das WLAN-Passwort kennt (z. B. andere Hotelgäste), kann bei WPA2 trotzdem mitlesen – ein VPN schützt davor.	Anyone who knows the Wi-Fi password (e.g. other hotel guests) can still read along with WPA2 – a VPN protects against that.
+Möglicher Fake-Hotspot	Possible fake hotspot
+Ein zweites WLAN „{0}“ ({1}) ist {2} – nur mit dem echten verbinden.	A second Wi-Fi "{0}" ({1}) is {2} – only connect to the real one.
+Router-MAC nicht prüfbar	Router MAC cannot be checked
+Android lässt Apps die ARP-Tabelle nicht lesen. Mit dem USB-LAN-Adapter im Tab LAN (eigener Treiber) wird ARP-Spoofing erkannt.	Android does not let apps read the ARP table. With the USB LAN adapter in the LAN tab (own driver), ARP spoofing is detected.
+Router-Adresse hat sich geändert	Router address has changed
+Der Router {0} hatte {1}, jetzt {2} – typisch für einen Angriff (ARP-Spoofing), bei dem sich ein Gerät als Router ausgibt.	Router {0} had {1}, now {2} – typical of an attack (ARP spoofing) where a device pretends to be the router.
+Router-Adresse doppelt	Router address duplicated
+{0} hat dieselbe MAC wie der Router ({1}) – möglicher Angriff (ARP-Spoofing).	{0} has the same MAC as the router ({1}) – possible attack (ARP spoofing).
+Router unverändert	Router unchanged
+DNS auffällig	DNS suspicious
+Kein DNS-Server des Netzes gefunden	No DNS server of the network found
+DNS-Server {0} antwortet nicht	DNS server {0} does not answer
+DNS manipuliert	DNS tampered
+DNS-Server {0} liefert falsche Adressen ({1}) – Anfragen werden umgeleitet oder gefälscht	DNS server {0} returns wrong addresses ({1}) – queries are redirected or faked
+DNS-Server {0} leitet nicht vorhandene Namen auf {1} um (Werbung oder Login-Seite)	DNS server {0} redirects non-existent names to {1} (ads or login page)
+DNS echt	DNS genuine
+DNS-Server {0} antwortet richtig	DNS server {0} answers correctly
+HTTPS nicht prüfbar	HTTPS cannot be checked
+Zertifikate passen nicht zur Uhrzeit des Handys – Uhrzeit prüfen, dann neu prüfen	Certificates do not match the phone's clock – check the time, then check again
+HTTPS wird abgefangen	HTTPS is intercepted
+Das Zertifikat von {0} ist nicht gültig ({1}). Jemand im Netz liest verschlüsselte Verbindungen mit (oder ein Firmen-Proxy).	The certificate of {0} is not valid ({1}). Someone on the network is reading encrypted connections (or a company proxy).
+Keine HTTPS-Verbindung ins Internet möglich	No HTTPS connection to the Internet possible
+HTTPS echt	HTTPS genuine
+HTTPS-Zertifikate echt ({0} von {1} Seiten geprüft)	HTTPS certificates genuine ({0} of {1} sites checked)
+Mehrere IPv6-Router	Several IPv6 routers
+{0} Router melden sich – einer davon könnte ein Angreifer sein.	{0} routers announce themselves – one of them could be an attacker.
+Bekanntes oder gut geschütztes Netz – normal surfen.	Known or well protected network – browse normally.
+Fremdes Netz: Betreiber und andere Gäste mit dem Passwort können Verkehr sehen, der nicht verschlüsselt ist.	Unknown network: the operator and other guests with the password can see unencrypted traffic.
+Offenes oder schwach geschütztes Netz: jeder in Reichweite kann mitlesen – nur mit VPN nutzen.	Open or weakly protected network: anyone in range can read along – use only with a VPN.
+Anzeichen für einen Angriff oder Manipulation im Netz – meiden oder nur mit VPN und „Verbindungen ohne VPN blockieren“, keine Anmeldungen.	Signs of an attack or tampering on the network – avoid it or use only with a VPN and "Block connections without VPN", no logins.
+prüfen	check
+not yet valid|expired|abgelaufen|noch nicht gültig	not yet valid|expired|abgelaufen|noch nicht gültig
+nicht nötig	not needed
+Verschlüsselt den ganzen Verkehr bis zum VPN-Server – schützt vor Mitlesen im WLAN, gefälschtem DNS und ARP-Angriffen.	Encrypts all traffic up to the VPN server – protects against eavesdropping on the Wi-Fi, faked DNS and ARP attacks.
+Android-Einstellungen → VPN → Zahnrad → „Durchgehend aktives VPN“ und „Verbindungen ohne VPN blockieren“: fällt das VPN aus, geht nichts ungeschützt ins Netz.	Android settings → VPN → gear → "Always-on VPN" and "Block connections without VPN": if the VPN drops, nothing goes out unprotected.
+Namensauflösung verschlüsselt (DNS über TLS, z. B. one.one.one.one oder dns.google) – das Netz sieht nicht, welche Seiten aufgerufen werden, und kann sie nicht umleiten.	Encrypted name lookups (DNS over TLS, e.g. one.one.one.one or dns.google) – the network cannot see which sites are visited and cannot redirect them.
+Nur für Anonymität: Webseiten und VPN-Anbieter sehen nicht, wer du bist. Gegen ein unsicheres WLAN reicht ein VPN; Tor ist deutlich langsamer.	Only for anonymity: websites and VPN providers do not see who you are. Against an unsafe Wi-Fi a VPN is enough; Tor is much slower.
 Kein Gateway in diesem Netz	No gateway in this network
 Kein DNS-Server eingetragen	No DNS server configured
 Name auflösen	Resolve name
@@ -859,6 +920,19 @@ Fehler {0}	Error {0}
 {0} Bytes: keine Antwort	{0} bytes: no answer
 {0} Bytes: {1}	{0} bytes: {1}
 Kein Netz gewählt.	No network selected.
+WLAN und Router	Wi-Fi and router
+Kabel ({0})	Cable ({0})
+Kein Funk – niemand liest aus der Luft mit.	No radio – nobody can listen in over the air.
+Verschlüsselt bis zum Mobilfunkanbieter.	Encrypted up to the mobile operator.
+Anmeldeseite (Hotel, Café)	Login page (hotel, café)
+DNS und HTTPS nach der Anmeldung prüfen – die Login-Seite leitet alles um.	Check DNS and HTTPS after logging in – the login page redirects everything.
+Kein Internet	No Internet
+DNS und HTTPS können nicht geprüft werden.	DNS and HTTPS cannot be checked.
+. Das Handy fragt verschlüsselt (Privates DNS) – Apps sind geschützt.	. The phone asks encrypted (Private DNS) – apps are protected.
+ (Prüfung lief durch das VPN.)	 (Check ran through the VPN.)
+VPN aktiv	VPN active
+Der Verkehr des Handys geht verschlüsselt durch das VPN.	The phone's traffic goes encrypted through the VPN.
+Privates DNS aktiv	Private DNS active
 Keine Antwort. Manche Netze (Gäste-WLAN, Client-Isolation) blocken das, oder IPv6 ist aus.	No answer. Some networks (guest Wi-Fi, client isolation) block this, or IPv6 is off.
 Kein DNS-Server bekannt. Bitte einen eingeben, z. B. 1.1.1.1.	No DNS server known. Please enter one, e.g. 1.1.1.1.
 Ungültiger DNS-Server: {0}	Invalid DNS server: {0}
@@ -930,3 +1004,13 @@ Im Browser	Open in browser
 Freigaben	Shares
 Stream	Stream
 Remotedesktop	Remote desktop
+empfohlen	recommended
+optional	optional
+Gering	Low
+Mittel	Medium
+Hoch	High
+Sehr hoch	Very high
+Verbindungen ohne VPN blockieren	Block connections without VPN
+Privates DNS	Private DNS
+automatisch	automatic
+Name passt nicht zum Zertifikat	Name does not match the certificate

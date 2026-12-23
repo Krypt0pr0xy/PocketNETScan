@@ -71,6 +71,7 @@ Prüfungen: `junit:` = Testklasse in `app/src/test`, `host:` = Test in `tests/ru
 | T-10 | Wake-on-LAN mit gespeicherten Geräten | junit: CalcTest.wol, .wolOverUdp | ja |
 | T-11 | Aus dem Netzwerkscan direkt zu Ping, Web, SNMP-Ports, Wake-on-LAN | gerät | ja |
 | T-12 | SNMP-Werkzeug: Systeminfo, Laufzeit, Port-Tabelle (up/down/abgeschaltet, Speed, MAC, Beschreibung), v1/v2c | junit: SnmpTest (Referenzpaket, simulierter Switch, GETBULK/GETNEXT, falsche Community) | ja |
+| T-13 | Netz-Sicherheit (wie PocketAP): WLAN-Verschlüsselung, Fake-Hotspot, Router-MAC/ARP-Spoofing, DNS-Manipulation, abgefangenes HTTPS, mehrere IPv6-Router, Anmeldeseite, VPN/Privates DNS, Risikostufe 1–4 mit Empfehlungen | junit: NetSecurityTest | offen |
 
 ## L – LAN (eigener Treiber)
 

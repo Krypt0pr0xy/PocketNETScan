@@ -27,8 +27,8 @@ android {
         minSdk = 28
         targetSdk = 35
         // versionCode = major * 10000 + minor * 100 + patch
-        versionCode = 10900
-        versionName = "1.9.0"
+        versionCode = 11000
+        versionName = "1.10.0"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
         externalNativeBuild {
             cmake {

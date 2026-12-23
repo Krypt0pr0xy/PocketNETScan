@@ -30,6 +30,7 @@ import androidx.compose.material.icons.filled.Power
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Router
 import androidx.compose.material.icons.filled.Speed
+import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -58,6 +59,7 @@ import app.pocketnetscan.AppState
 import app.pocketnetscan.net.Hop
 import app.pocketnetscan.net.IcmpResult
 import app.pocketnetscan.net.InternetCheck
+import app.pocketnetscan.net.NetSecurity
 import app.pocketnetscan.net.Ipv4
 import app.pocketnetscan.net.V6
 import app.pocketnetscan.tr
@@ -67,6 +69,7 @@ enum class Tool(val label: String, val desc: String, val icon: ImageVector) {
     CONSOLE("Konsole", "Seriell (USB), SSH und Telnet für Switches und Router", Icons.Filled.Terminal),
     PING("Ping", "Einzeln oder dauernd, mit Grafik, Verlust und Jitter", Icons.Filled.NetworkPing),
     INTERNET("Internet-Check", "Gateway, DNS, Internet, Anmeldeseite, öffentliche IP", Icons.Filled.Public),
+    SECURITY("Netz-Sicherheit", "WLAN-Verschlüsselung, Fake-Hotspot, ARP-Spoofing, DNS- und HTTPS-Manipulation", Icons.Filled.Shield),
     TRACE("Traceroute", "Alle Router bis zum Ziel", Icons.Filled.Route),
     MTU("MTU-Test", "Größtes Paket ohne Fragmentierung", Icons.Filled.Height),
     IPV6("IPv6", "Eigene Adressen, Router, Geräte im Netz (Nachbarn)", Icons.Filled.Hub),
@@ -117,6 +120,7 @@ fun ToolsScreen(app: AppState) {
                 Tool.CONSOLE -> {}
                 Tool.PING -> pingTool(app)
                 Tool.INTERNET -> internetTool(app)
+                Tool.SECURITY -> securityTool(app)
                 Tool.TRACE -> traceTool(app)
                 Tool.MTU -> mtuTool(app)
                 Tool.IPV6 -> ipv6Tool(app)
@@ -267,6 +271,77 @@ private fun LazyListScope.internetTool(app: AppState) {
                         }
                         if (s.ms > 0) Text("${s.ms} ms", color = C.dim, fontFamily = Mono, fontSize = 12.sp)
                     }
+                }
+            }
+        }
+    }
+}
+
+// ---------------- network security ----------------
+private fun LazyListScope.securityTool(app: AppState) {
+    item {
+        val st by app.tools.security.collectAsState()
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(tr("Ist dieses Netz sicher (Hotel, Café, fremder Router)? Prüft WLAN-Verschlüsselung, Fake-Hotspots, ARP-Spoofing, gefälschtes DNS, abgefangenes HTTPS und IPv6-Router – wie die Netz-Sicherheit von PocketAP."), color = C.dim, fontSize = 12.sp)
+            StartStop(st.running, { app.tools.runSecurity() }, null, tr("Prüfen"))
+            if (st.running) {
+                LinearProgressIndicator(Modifier.fillMaxWidth(), color = C.accent, trackColor = C.line)
+                if (st.phase.isNotEmpty()) Text(st.phase, color = C.dim, fontSize = 12.sp)
+            }
+        }
+    }
+    item {
+        val st by app.tools.security.collectAsState()
+        val r = st.risk ?: return@item
+        val col = when (r.stage) { 1 -> C.good; 2 -> C.mid; 3 -> C.warm; else -> C.bad }
+        Card {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(st.network, color = C.dim, fontSize = 12.sp)
+                Text(tr("Risiko: {0}", tr(r.label)) + " (${r.stage}/4)", color = col, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                Text(tr(r.text), color = C.text, fontSize = 13.sp)
+                if (r.protectedStage != r.stage) Text(tr("Mit dem aktiven Schutz: {0}", tr(r.protectedLabel)), color = C.good, fontSize = 13.sp)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(if (st.known) tr("Vertrautes Netz (Zuhause, Büro)") else tr("Fremdes Netz"), color = C.dim, fontSize = 12.sp, modifier = Modifier.weight(1f))
+                    Button({ app.tools.setTrusted(st.key, !st.known) }, colors = ButtonDefaults.buttonColors(containerColor = C.cardHi, contentColor = C.text)) {
+                        Text(if (st.known) tr("Nicht mehr vertrauen") else tr("Als vertraut merken"), fontSize = 12.sp)
+                    }
+                }
+            }
+        }
+    }
+    item {
+        val st by app.tools.security.collectAsState()
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            for (i in st.items) Card {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    val (sym, col) = when (i.level) {
+                        NetSecurity.Level.OK -> "✓" to C.good
+                        NetSecurity.Level.INFO -> "i" to C.dim
+                        NetSecurity.Level.WARN -> "!" to C.mid
+                        NetSecurity.Level.BAD -> "✕" to C.bad
+                    }
+                    Text(sym, Modifier.width(26.dp), color = col, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                    Column(Modifier.weight(1f)) {
+                        Text(i.title, color = C.text, fontWeight = FontWeight.SemiBold)
+                        if (i.text.isNotEmpty()) Text(i.text, color = C.dim, fontSize = 12.sp)
+                    }
+                }
+            }
+        }
+    }
+    item {
+        val st by app.tools.security.collectAsState()
+        val r = st.risk ?: return@item
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(tr("Schutz"), color = C.text, fontWeight = FontWeight.SemiBold)
+            for (a in r.advice) Card {
+                Column {
+                    Row {
+                        Text(tr(a.title), color = C.text, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                        val nc = when (a.need) { "nötig" -> C.bad; "empfohlen" -> C.mid; "aktiv" -> C.good; else -> C.dim }
+                        Text(tr(a.need), color = nc, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    }
+                    Text(tr(a.text), color = C.dim, fontSize = 12.sp)
                 }
             }
         }
