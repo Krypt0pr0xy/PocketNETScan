@@ -41,6 +41,7 @@ Prüfungen: `junit:` = Testklasse in `app/src/test`, `host:` = Test in `tests/ru
 | N-15 | mDNS-Dienste pro Gerät (DNS-SD) mit Port und TXT, Apple-Modell | junit: DnsSdTest | ja |
 | N-16 | SNMP im Scan: Name, Beschreibung, Standort; Community einstellbar | junit: SnmpTest.scanMany, DeviceTypeTest.mergeSetsTypeAndSnmp | ja |
 | N-17 | Gerätetyp mit Symbol (vermutet) | junit: DeviceTypeTest.guesses | ja |
+| N-18 | Netzkarte: Handy, Netze, Router, Internet und Geräte als Graph (Ziehen, Zoomen, Antippen) | junit: NetMapTest, LayoutAuditTest | offen |
 
 ## P – Ports
 
