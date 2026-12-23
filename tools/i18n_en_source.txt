@@ -674,3 +674,14 @@ Bitte diesen Bericht teilen, damit der Fehler behoben werden kann.	Please share 
 Suche abgebrochen: {0}	Search stopped: {0}
 Bericht teilen	Share report
 Web/UPnP (Synology DSM, AirPlay am Mac)	Web/UPnP (Synology DSM, AirPlay on a Mac)
+{0} Geräte · {1} Netze	{0} devices · {1} networks
+Karte wird berechnet …	Calculating map …
+Vergrößern	Zoom in
+Verkleinern	Zoom out
+Alles zeigen	Show all
+Ziehen, Zoomen · Antippen hebt Verbindungen hervor · Linienstärke = offene Dienste	Drag, zoom · tap highlights connections · line width = open services
+Netzkarte	Network map
+Dieses Handy	This phone
+Liste	List
+Chromecast / Google TV	Chromecast / Google TV
+{0} Geräte · 1 Netz	{0} devices · 1 network

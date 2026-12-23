@@ -58,8 +58,14 @@ data class Host(
     val randomMac: Boolean get() = mac.isNotEmpty() && Mac.isRandom(mac)
 
     /** Best name to show: Bonjour, NetBIOS, UPnP, then reverse DNS. */
-    val displayName: String get() = mdns.removeSuffix(".local").ifEmpty { netbios }.ifEmpty { upnpName }.ifEmpty { snmpName }
+    val displayName: String get() = mdns.removeSuffix(".local").takeIf { !GENERIC_NAME.matches(it) }.orEmpty().ifEmpty { castName }
+        .ifEmpty { mdns.removeSuffix(".local") }.ifEmpty { netbios }.ifEmpty { upnpName }.ifEmpty { snmpName }
         .ifEmpty { services.firstOrNull { it.type != "_device-info._tcp" }?.instance ?: "" }.ifEmpty { name }
+
+    private val cast: MdnsService? get() = services.firstOrNull { it.type == "_googlecast._tcp" }
+    /** Chromecast / Google TV: name set by the user ("Wohnzimmer TV") and model ("Chromecast", "M387_QL"). */
+    val castName: String get() = cast?.txt?.get("fn") ?: ""
+    val castModel: String get() = cast?.txt?.get("md") ?: ""
 
     /** Apple model from mDNS device-info ("MacBookPro18,3"), else "". */
     val appleModel: String get() = services.firstOrNull { it.type == "_device-info._tcp" }?.txt?.get("model")
@@ -74,6 +80,8 @@ data class Host(
     val isSynology: Boolean get() = "synology" in "$vendor $upnpModel $upnpName $server".lowercase() || "_synology" in services.joinToString { it.type }
 
     companion object {
+        /** Host names that say nothing ("Android-3", "android-4f2a…", "ESP_12AB34"). */
+        private val GENERIC_NAME = Regex("(?i)(android|esp|localhost)[-_]?[0-9a-f]*")
         private val APPLE_MODEL = Regex("^(Mac|MacBook|iMac|Macmini|MacPro|iPhone|iPad|iPod|AppleTV|AudioAccessory)", RegexOption.IGNORE_CASE)
         private val APPLE_NAME = Regex("(macbook|imac|mac-?mini|mac-?pro|mac-?studio|iphone|ipad)", RegexOption.IGNORE_CASE)
     }

@@ -3,7 +3,7 @@ package app.pocketnetscan.net
 /** Rough kind of a device, guessed from everything the scan learned about it. */
 enum class DeviceType(val label: String) {
     ROUTER("Router / Gateway"), NETWORK("Switch / Access Point"), PRINTER("Drucker"), NAS("NAS / Speicher"),
-    CAMERA("Kamera"), MEDIA("TV / Medien"), WINDOWS("Windows-PC"), APPLE_COMPUTER("Mac"), PHONE("Handy / Tablet"),
+    CAMERA("Kamera"), CHROMECAST("Chromecast / Google TV"), MEDIA("TV / Medien"), WINDOWS("Windows-PC"), APPLE_COMPUTER("Mac"), PHONE("Handy / Tablet"),
     IOT("Smart Home"), SERVER("Linux / Server"), VIRTUAL("Virtuelle Maschine"), UNKNOWN("unbekannt");
 
     companion object {
@@ -46,6 +46,8 @@ enum class DeviceType(val label: String) {
                     anyOf(cameraVendors, v) -> CAMERA
                 // Smart-Home devices by name (Shelly, Tasmota, ESPHome …) before NetBIOS: Shelly Gen3 answers NetBIOS as well
                 anyOf(listOf("shelly", "tasmota", "esphome", "sonoff", "tuya", "espressif", "wled", "hue-bridge", "philips-hue"), names) -> IOT
+                // "Chromecast/1.x" in the SSDP server header or a _googlecast service: Chromecast, Google/Android TV with Cast
+                "chromecast" in upnp || "_googlecast._tcp" in types -> CHROMECAST
                 // Apple: model from _device-info or AirPlay, else the Bonjour name ("MacBook-Air-von-…") – before MEDIA,
                 // because every Mac offers AirPlay
                 apple.startsWith("appletv") || apple.startsWith("audioaccessory") -> MEDIA

@@ -217,6 +217,15 @@ Alles	All
 ARP	ARP
 LLDP/CDP	LLDP/CDP
 Eine IP	One IP
+Netzkarte	Network map
+{0} Geräte · 1 Netz	{0} devices · 1 network
+{0} Geräte · {1} Netze	{0} devices · {1} networks
+Karte wird berechnet …	Calculating map …
+Vergrößern	Zoom in
+Verkleinern	Zoom out
+Alles zeigen	Show all
+Details	Details
+Ziehen, Zoomen · Antippen hebt Verbindungen hervor · Linienstärke = offene Dienste	Drag, zoom · tap highlights connections · line width = open services
 Netzwerke des Handys	Networks of this phone
 Keine Netzwerkverbindung. WLAN verbinden oder USB-LAN-Adapter einstecken.	No network connection. Connect to Wi-Fi or plug in a USB LAN adapter.
 USB-Geräte	USB devices
@@ -231,6 +240,8 @@ Scannen	Scan
 MAC-Adressen: Dieses Android lässt Apps die ARP-Tabelle nicht lesen. MACs kommen hier nur von Windows-PCs und NAS (NetBIOS). Vollständiger ARP-Scan: USB-Adapter im Tab LAN übernehmen.	MAC addresses: this Android does not let apps read the ARP table. MACs only come from Windows PCs and NAS here (NetBIOS). Full ARP scan: take over a USB adapter in the LAN tab.
 Nur Netze scannen, für die du berechtigt bist.	Only scan networks you are authorised to scan.
 Geräte ({0})	Devices ({0})
+Liste	List
+Dieses Handy	This phone
 Schnittstelle	Interface
 Verbindung	Link
 {0} Mbit/s · Kanal {1}	{0} Mbit/s · channel {1}
@@ -271,7 +282,6 @@ Bonjour	Bonjour
 NetBIOS	NetBIOS
 UPnP	UPnP
 Weniger	Less
-Details	Details
 Kopiert	Copied
 Kopieren	Copy
 Keine App für {0} installiert	No app installed for {0}
@@ -301,7 +311,6 @@ Auto	Auto
 vor {0} s	{0} s ago
 Android hat den Scan abgelehnt (höchstens 4 Scans in 2 Minuten). Angezeigt werden die letzten Ergebnisse. Abschalten: Entwickleroptionen → „WLAN-Scan-Drosselung“.	Android refused the scan (at most 4 scans in 2 minutes). Showing the last results. To switch off: developer options → "Wi-Fi scan throttling".
 Alle	All
-Liste	List
 Kanäle	Channels
 Sortierung: {0}	Sort: {0}
 Empfohlene Kanäle (am wenigsten belegt): {0}	Recommended channels (least used): {0}
@@ -678,6 +687,7 @@ Switch / Access Point	Switch / access point
 Drucker	Printer
 NAS / Speicher	NAS / storage
 Kamera	Camera
+Chromecast / Google TV	Chromecast / Google TV
 TV / Medien	TV / media
 Windows-PC	Windows PC
 Mac	Mac
@@ -810,6 +820,7 @@ Ping (ICMP)	Ping (ICMP)
 TCP	TCP
 ARP-Tabelle	ARP table
 mDNS/Bonjour	mDNS/Bonjour
+android-4f2a…	android-4f2a…
 LAN (USB)	LAN (USB)
 LAN (eigener Treiber)	LAN (built-in driver)
 Mobilfunk	Mobile data

@@ -36,6 +36,7 @@ import androidx.compose.material.icons.filled.Router
 import androidx.compose.material.icons.filled.DeviceHub
 import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.filled.Tv
+import androidx.compose.material.icons.filled.Cast
 import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material3.Icon
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -71,6 +72,7 @@ import app.pocketnetscan.net.FoundBy
 import app.pocketnetscan.net.Host
 import app.pocketnetscan.net.Ipv4
 import app.pocketnetscan.net.NetLink
+import app.pocketnetscan.net.NetMap
 import app.pocketnetscan.net.Ports
 import app.pocketnetscan.net.UsbItem
 import app.pocketnetscan.net.WifiMath
@@ -91,6 +93,7 @@ fun NetworkScreen(app: AppState, onPortScan: (String) -> Unit) {
     var autoRange by rememberSaveable { mutableStateOf(true) }
     LaunchedEffect(link?.subnet) { if (autoRange || range.isEmpty()) link?.subnet?.let { range = it.toString() } }
     var open by remember { mutableStateOf<Long?>(null) }
+    var showMap by rememberSaveable { mutableStateOf(false) }
     // network cards start collapsed (one summary line), so the device list is visible right away
     var expanded by rememberSaveable { mutableStateOf(setOf<String>()) }
 
@@ -138,8 +141,27 @@ fun NetworkScreen(app: AppState, onPortScan: (String) -> Unit) {
                 Text(tr("Nur Netze scannen, für die du berechtigt bist."), color = C.dim, fontSize = 11.sp)
             }
         }
-        if (scan.hosts.isNotEmpty()) item { SectionTitle(tr("Geräte ({0})", scan.hosts.size)) }
-        itemsIndexed(scan.hosts, key = { _, h -> "h" + h.ip }) { i, h ->
+        if (scan.hosts.isNotEmpty()) item {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                SectionTitle(tr("Geräte ({0})", scan.hosts.size), Modifier.weight(1f))
+                Chip(tr("Liste"), !showMap) { showMap = false }
+                Spacer(Modifier.width(6.dp))
+                Chip(tr("Netzkarte"), showMap) { showMap = true }
+            }
+        }
+        if (showMap && scan.hosts.isNotEmpty()) item(key = "map") {
+            val hosts = scan.hosts
+            NetMapCard(key = listOf(hosts.map { it.ip to it.type }, links.map { it.id to it.ipv4 }, link?.id),
+                build = {
+                    val nets = links.map { l ->
+                        NetMap.Net(l.id, tr(l.kind.label) + if (l.ssid.isNotEmpty()) " · ${l.ssid}" else "",
+                            l.subnet?.toString() ?: l.iface, l.ipv4 != null, l.gateway)
+                    }
+                    NetMap.build(nets, hosts, link?.id, link?.ipv4, tr("Dieses Handy"))
+                },
+                onOpen = { ip -> showMap = false; open = ip })
+        }
+        if (!showMap) itemsIndexed(scan.hosts, key = { _, h -> "h" + h.ip }) { i, h ->
             HostRow(h, link, open == h.ip, first = i == 0, last = i == scan.hosts.lastIndex,
                 onClick = { open = if (open == h.ip) null else h.ip }, onPortScan = { onPortScan(h.address) },
                 onTool = { t, target -> app.openToolWith(t, target) }, note = prof.let { app.activeProfile()?.noteFor(h) },
@@ -195,13 +217,14 @@ private fun LinkCard(l: NetLink, selectedNow: Boolean, expanded: Boolean, onExpa
 /** Port tags shown in a collapsed device row. */
 private const val MAX_PORT_TAGS = 5
 
-private fun typeIcon(t: DeviceType): ImageVector = when (t) {
+internal fun typeIcon(t: DeviceType): ImageVector = when (t) {
     DeviceType.ROUTER -> Icons.Filled.Router
     DeviceType.NETWORK -> Icons.Filled.DeviceHub
     DeviceType.PRINTER -> Icons.Filled.Print
     DeviceType.NAS -> Icons.Filled.Storage
     DeviceType.CAMERA -> Icons.Filled.Videocam
     DeviceType.MEDIA -> Icons.Filled.Tv
+    DeviceType.CHROMECAST -> Icons.Filled.Cast
     DeviceType.WINDOWS -> Icons.Filled.DesktopWindows
     DeviceType.APPLE_COMPUTER -> Icons.Filled.LaptopMac
     DeviceType.PHONE -> Icons.Filled.PhoneAndroid
@@ -250,7 +273,7 @@ private fun HostRow(h: Host, link: NetLink?, open: Boolean, first: Boolean, last
                     val vendor = h.vendor.ifEmpty { if (h.randomMac) tr("private MAC") else "" }
                     // "IceWhale · IceWhale ZimaCube" → "IceWhale · ZimaCube"
                     val model = if (vendor.isNotEmpty() && h.upnpModel.startsWith(vendor, true)) h.upnpModel.substring(vendor.length).trim() else h.upnpModel
-                    val sub = listOf(if (title.isEmpty() && !known) "" else h.address, vendor, model, h.appleModel)
+                    val sub = listOf(if (title.isEmpty() && !known) "" else h.address, vendor, model, h.appleModel, h.castModel)
                         .filter { it.isNotEmpty() }.distinct().joinToString(" · ")
                     if (sub.isNotEmpty()) Text(sub, color = C.dim, fontSize = 12.sp)
                     if (note?.note?.isNotEmpty() == true) Text(note.note, color = C.warm, fontSize = 12.sp)

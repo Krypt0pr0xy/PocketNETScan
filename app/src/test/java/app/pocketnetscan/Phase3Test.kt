@@ -245,7 +245,7 @@ class DeviceTypeTest {
         assertEquals(DeviceType.PRINTER, DeviceType.guess(h(port = 9100)))
         assertEquals(DeviceType.NAS, DeviceType.guess(h(vendor = "Synology Incorporated")))
         assertEquals(DeviceType.CAMERA, DeviceType.guess(h(vendor = "Hangzhou Hikvision Digital Technology")))
-        assertEquals(DeviceType.MEDIA, DeviceType.guess(h(services = listOf("_googlecast._tcp"))))
+        assertEquals(DeviceType.CHROMECAST, DeviceType.guess(h(services = listOf("_googlecast._tcp"))))
         assertEquals(DeviceType.WINDOWS, DeviceType.guess(h(netbios = "DESKTOP-1")))
         assertEquals(DeviceType.IOT, DeviceType.guess(h(vendor = "Espressif")))
         assertEquals(DeviceType.NETWORK, DeviceType.guess(h(vendor = "Ubiquiti")))
@@ -268,6 +268,18 @@ class DeviceTypeTest {
             services = listOf(MdnsService("_device-info._tcp", "claudeWorkspace", txt = mapOf("model" to "MacSamba"))))
         assertEquals(DeviceType.SERVER, DeviceType.guess(samba))
         assertEquals(DeviceType.WINDOWS, DeviceType.guess(Host(ip, 1, FoundBy.PING, netbios = "DESKTOP-1", openPorts = listOf(445, 3389))))
+    }
+
+    /** Report 23.12.2026: "Chromecast/1.6.18" in the SSDP server header → Chromecast, name from the cast service. */
+    @Test fun chromecast() {
+        val tv = Host(ip, 1, FoundBy.MDNS, mdns = "Android-3.local", server = "Linux/4.9.237-1-6pre, UPnP/1.0, Chromecast/1.6.18",
+            services = listOf(MdnsService("_androidtvremote2._tcp", "M387_QL (3)", 6466),
+                MdnsService("_googlecast._tcp", "M387_QL-a058dbe593a", 8009, mapOf("fn" to "Wohnzimmer", "md" to "M387_QL"))))
+        assertEquals(DeviceType.CHROMECAST, DeviceType.guess(tv))
+        assertEquals("Wohnzimmer", tv.displayName)
+        assertEquals("M387_QL", tv.castModel)
+        assertEquals(DeviceType.CHROMECAST, DeviceType.guess(Host(ip, 1, FoundBy.SSDP, server = "Linux, UPnP/1.0, Chromecast/1.5")))
+        assertEquals("Wohnzimmer-PC", Host(ip, 1, FoundBy.MDNS, mdns = "Wohnzimmer-PC.local").displayName)
     }
 
     /** Report 23.12.2026: a MacBook (AirPlay receiver on port 5000) was shown as "TV" with a "Synology" tag. */

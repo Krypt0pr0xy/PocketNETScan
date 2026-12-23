@@ -9,6 +9,8 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
@@ -96,7 +98,16 @@ class LayoutAuditTest(private val screen: Screen) {
             visit(a, t.name.lowercase()) { a.tabRequest.value = t.ordinal }
         }
         // device details: open the first device of the list
-        visit(a, "net-details") { a.tabRequest.value = Tab.NET.ordinal; compose.waitForIdle(); compose.onNodeWithText("FRITZ!Box 7590").performClick() }
+        visit(a, "net-details") { a.tabRequest.value = Tab.NET.ordinal; compose.waitForIdle()
+            compose.onAllNodes(androidx.compose.ui.test.hasScrollToIndexAction()).onFirst().performScrollToNode(androidx.compose.ui.test.hasText("FRITZ!Box 7590"))
+            compose.onNodeWithText("FRITZ!Box 7590").performClick() }
+        // network map: switch the device list to the map
+        visit(a, "net-map") { a.tabRequest.value = Tab.NET.ordinal; compose.waitForIdle()
+            compose.onAllNodes(androidx.compose.ui.test.hasScrollToIndexAction()).onFirst().performScrollToNode(androidx.compose.ui.test.hasText(tr("Netzkarte")))
+            compose.onNodeWithText(tr("Netzkarte")).performClick()
+            compose.waitUntil(5000) { compose.onAllNodes(androidx.compose.ui.test.hasText(tr("Karte wird berechnet …"))).fetchSemanticsNodes().isEmpty() }
+            compose.onAllNodes(androidx.compose.ui.test.hasScrollToIndexAction()).onFirst().performScrollToNode(androidx.compose.ui.test.hasContentDescription(tr("Alles zeigen")))
+        }
         for (tool in Tool.entries) visit(a, "tool-" + tool.name.lowercase()) {
             a.openTool.value = tool; a.tabRequest.value = Tab.TOOLS.ordinal
         }
