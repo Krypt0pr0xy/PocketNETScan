@@ -143,7 +143,7 @@ object HttpCheck {
     }
 
     /** Delegates every decision to [inner] (rejects what it rejects) and keeps the chain and the reason. */
-    @android.annotation.SuppressLint("CustomX509TrustManager")
+    @Suppress("CustomX509TrustManager")  // lint: delegates to the system trust
     private class RecordingTrust(private val inner: X509TrustManager) : X509TrustManager {
         var chain: List<X509Certificate> = emptyList()
         var error = ""

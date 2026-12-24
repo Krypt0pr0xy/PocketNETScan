@@ -52,6 +52,21 @@
 
 Bedienung: [docs/BEDIENUNGSANLEITUNG.md](docs/BEDIENUNGSANLEITUNG.md)
 
+## 🐧 PC-Version (Linux)
+
+Dieselben Prüfungen mit eigener Oberfläche für den PC: Geräte und Netzkarte, WLAN-Liste (NetworkManager), Portscan,
+Werkzeuge, *Netzwerk komplett testen* und PDF-Berichte. Java ist im Paket enthalten (x86_64). Nicht dabei: Konsole,
+SNMP, iperf3, WLAN-Karte und der eigene USB-LAN-Treiber.
+
+```bash
+# Debian, Ubuntu, Mint
+sudo apt install ./PocketNETScan.deb
+# Arch, Manjaro, EndeavourOS
+sudo pacman -U PocketNETScan.pkg.tar.zst
+```
+
+Bauen: `scripts/build-linux.sh` (Ergebnis in `desktop/build/dist/`).
+
 ## Datenschutz
 
 Alles läuft und bleibt auf dem Handy. Internet nutzen nur die Werkzeuge, die es prüfen (Internet-Check,

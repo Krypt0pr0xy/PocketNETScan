@@ -846,3 +846,48 @@ Bericht löschen?	Delete report?
 PDF kann nicht geöffnet werden: {0}	PDF cannot be opened: {0}
 Gespeicherte Berichte	Saved reports
 PDF-Bericht anzeigen	Show PDF report
+# --- PC version (desktop/) ---
+NetworkManager (nmcli) fehlt – WLAN-Liste nicht möglich.	NetworkManager (nmcli) is missing – no Wi-Fi list possible.
+Keine WLANs gefunden (kein WLAN-Adapter oder ausgeschaltet).	No Wi-Fi networks found (no Wi-Fi adapter or switched off).
+Antwort von {0}: {1} ms, TTL {2}	Reply from {0}: {1} ms, TTL {2}
+Nicht erreichbar	Unreachable
+Nur IPv4	IPv4 only
+Magic Packet an {0} gesendet.	Magic packet sent to {0}.
+Der Verkehr des PCs geht verschlüsselt durch das VPN.	The PC's traffic goes encrypted through the VPN.
+DNS über TLS aktiv	DNS over TLS active
+Gerät	Device
+Netzwerke des PCs	Networks of this PC
+getrennt	disconnected
+Berichte	Reports
+Netzwerkbericht erstellen	Create network report
+Ordner öffnen	Open folder
+Der Bericht enthält die Netzwerke des PCs, den letzten Netzwerk- und Portscan und die WLAN-Liste. Berichte des Netzwerktests kommen auch hierher.	The report contains the networks of this PC, the last network and port scan and the Wi-Fi list. Reports of the network test are listed here too.
+Extern öffnen	Open externally
+Lädt …	Loading …
+Einstellungen	Settings
+Netzwerk-Werkzeugkasten für Linux – dieselben Prüfungen wie die Android-App.	Network toolbox for Linux – the same checks as the Android app.
+Ping-Socket (ohne root)	Ping socket (no root)
+Befehl ping	ping command
+nicht verfügbar (nmcli fehlt)	not available (nmcli is missing)
+Internet wird nur für Werkzeuge benutzt, die es prüfen (Internet-Check, Speedtest, Netz-Sicherheit). Keine Werbung, keine Analyse, keine Daten an Dritte.	The Internet is only used by tools that check it (Internet check, speed test, network security). No ads, no analytics, no data to third parties.
+Dauernd pingen	Ping continuously
+Verlust	Loss
+Ping-Sockets sind gesperrt (net.ipv4.ping_group_range): es wird der Befehl ping benutzt.	Ping sockets are blocked (net.ipv4.ping_group_range): the ping command is used.
+Name oder Adresse	Name or address
+DNS-Server (leer = vom Netz)	DNS server (empty = from the network)
+Zeit	Time
+autoritativ	authoritative
+Zertifikat ungültig: {0}	Certificate invalid: {0}
+Gültig bis	Valid until
+Aus dem letzten Netzwerkscan	From the last network scan
+Aktualisieren	Refresh
+Keine Netzwerkschnittstelle gefunden.	No network interface found.
+Suchen	Search
+Dieser PC	This PC
+verbunden	connected
+Dienste	Services
+Portscan	Port scan
+Web öffnen	Open web page
+Empfohlene Kanäle	Recommended channels
+‹versteckt›	‹hidden›
+{0} offen · {1} geschlossen · {2} gefiltert	{0} open · {1} closed · {2} filtered
